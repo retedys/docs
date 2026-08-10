@@ -8,10 +8,13 @@
     "light": "#00C37C",
     "dark": "#009E65"
   },
-  "favicon": "/help-favicon.png",
+  "favicon": {
+    "light": "/images/Logomark_on_black.png",
+    "dark": "/images/Logomark_on_black.png"
+  },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/images/Logomark.svg",
+    "dark": "/images/Logomark.svg"
   },
   "navbar": {
     "links": [],
@@ -126,7 +129,13 @@
     "options": ["copy", "view"]
   },
   "fonts": {
-    "family": "DM Sans",
+    "family": "Euclid Circular A",
     "weight": 400
+  },
+  "icons": {
+    "library": "tabler"
+  },
+  "background": {
+    "decoration": "grid"
   }
 }
