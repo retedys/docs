@@ -40,9 +40,9 @@ curl -X GET "https://api.docsorb.com/api/v1/policies?status=draft" \
       "board_id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
       "description": "Operational expectations and employee guidance",
       "category": "hr",
-      "risk_level": "medium",
       "tags": ["onboarding", "people-ops"],
       "owner_id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+      "versionId": "version_7d8c4cfe-a720-40ab-9496-4ed7fe72d8df",
       "version": "1.0",
       "status": "draft",
       "effective_from": null,
@@ -51,9 +51,7 @@ curl -X GET "https://api.docsorb.com/api/v1/policies?status=draft" \
       "ai_overview": "Core handbook for employee onboarding and daily operations.",
       "ai_key_points": ["Code of conduct", "Leave policy"],
       "content_html": "<p>Employee handbook draft</p>",
-      "content_json": {},
-      "stakeholder_ids": ["member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3"],
-      "audience_group_ids": ["group_59c93452-4e60-4113-bd03-f2bce9e82542"]
+      "content_json": {}
     }
   ]
 }
@@ -72,14 +70,13 @@ Required scope: `policies.write`
 | `name` | string | Yes | Policy name |
 | `board_id` | string | No | Board ID |
 | `description` | string | No | Policy description |
-| `category` | string | No | `security`, `privacy`, `hr`, `esg`, or `other` |
-| `risk_level` | string | No | `low`, `medium`, or `high` |
+| `category` | string | No | `security`, `privacy`, `hr`, `esg`, or `other`; unrecognized values fall back to `other` |
 | `tags` | string[] | No | Policy tags |
 | `owner_id` | string | No | Org member ID |
 | `version` | string | No | Defaults to `1.0` |
-| `status` | string | No | Defaults to `draft` |
+| `status` | string | No | Defaults to `draft`; allowed: `draft`, `in_review`, `approved`, `active`, `retired` |
 | `effective_from` | string | No | Effective date/time |
-| `primary_language` | string | No | Primary language code |
+| `primary_language` | string | No | Language code; defaults to `en` |
 | `framework_links` | JSON | No | Framework mapping data |
 | `ai_overview` | string | No | Summary text |
 | `ai_key_points` | JSON array | No | Key points |
@@ -101,7 +98,6 @@ curl -X POST "https://api.docsorb.com/api/v1/policies" \
     "board_id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
     "description": "Operational expectations and employee guidance",
     "category": "hr",
-    "risk_level": "medium",
     "tags": ["onboarding", "people-ops"],
     "owner_id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
     "status": "draft",
@@ -125,7 +121,6 @@ curl -X POST "https://api.docsorb.com/api/v1/policies" \
     "board_id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
     "description": "Operational expectations and employee guidance",
     "category": "hr",
-    "risk_level": "medium",
     "tags": ["onboarding", "people-ops"],
     "owner_id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
     "version": "1.0",
@@ -136,9 +131,7 @@ curl -X POST "https://api.docsorb.com/api/v1/policies" \
     "ai_overview": "Core handbook for employee onboarding and daily operations.",
     "ai_key_points": ["Code of conduct", "Leave policy"],
     "content_html": "<p>Employee handbook draft</p>",
-    "content_json": {},
-    "stakeholder_ids": ["member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3"],
-    "audience_group_ids": ["group_59c93452-4e60-4113-bd03-f2bce9e82542"]
+    "content_json": {}
   }
 }
 ```
@@ -180,7 +173,6 @@ curl -X GET "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-9
     "board_id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
     "description": "Operational expectations and employee guidance",
     "category": "hr",
-    "risk_level": "medium",
     "tags": ["onboarding", "people-ops"],
     "owner_id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
     "version": "1.0",
@@ -214,7 +206,6 @@ Supports partial updates across base policy fields and current version fields.
 | `name` |
 | `description` |
 | `category` |
-| `risk_level` |
 | `tags` |
 | `owner_id` |
 | `board_id` |
@@ -229,6 +220,8 @@ Supports partial updates across base policy fields and current version fields.
 | `stakeholder_ids` |
 | `audience_group_ids` |
 
+`stakeholder_ids` and `audience_group_ids` replace the full relation arrays.
+
 ### Example request
 
 ```bash
@@ -236,7 +229,7 @@ curl -X PATCH "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f
   -H "Authorization: Bearer <api_key>" \
   -H "Content-Type: application/json" \
   -d '{
-    "risk_level": "high",
+    "description": "Updated operational expectations",
     "status": "draft",
     "audience_group_ids": ["group_59c93452-4e60-4113-bd03-f2bce9e82542"]
   }'
@@ -248,9 +241,8 @@ curl -X PATCH "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f
 {
   "policy": {
     "id": "policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16",
-    "risk_level": "high",
-    "status": "draft",
-    "audience_group_ids": ["group_59c93452-4e60-4113-bd03-f2bce9e82542"]
+    "description": "Updated operational expectations",
+    "status": "draft"
   }
 }
 ```
@@ -320,12 +312,14 @@ Required scope: `policies.write`
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `type` | string | Yes | `minor` or `major` |
+| `type` | string | No | `minor` (default) or `major` |
 
 ### Behavior
 
-- `minor` copies the current version content forward.
-- `major` creates a fresh draft version.
+- `minor` copies the current version content forward (for example `1.0` → `1.1`).
+- `major` creates a fresh draft version (for example `1.1` → `2.0`).
+
+Returns `201 Created`.
 
 ### Example request
 
@@ -347,7 +341,9 @@ curl -X POST "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-
     "version": "1.1",
     "status": "draft",
     "effective_from": null
-  }
+  },
+  "previousVersion": "1.0",
+  "newVersion": "1.1"
 }
 ```
 
@@ -408,20 +404,13 @@ Required scope: `policies.write`
 
 - DocsOrb cannot delete the only remaining version.
 - If the deleted version is current, DocsOrb points the policy to the latest remaining version.
+- Returns an empty success response.
 
 ### Example request
 
 ```bash
 curl -X DELETE "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16/versions/1.1" \
   -H "Authorization: Bearer <api_key>"
-```
-
-### Example response
-
-```json
-{
-  "success": true
-}
 ```
 
 ## Publish a policy version

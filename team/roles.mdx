@@ -1,23 +1,35 @@
 ---
 title: "Roles & permissions"
-description: "Granular RBAC with presets"
+description: "Control who can do what with permission presets"
 ---
 
-## Default presets
+## How permissions work
 
-| Preset | Capabilities |
-|--------|--------------|
-| **Org Admin** | Full control: policies, boards, users, groups, integrations, reminders |
-| **Editor** | Create/edit policies and boards; see analytics; no billing/integrations |
-| **Employee** | See assigned boards; complete training; sign acknowledgments; use Ask |
-| **Legal Professional (Studio)** | Create/manage templates in separate workspace |
+Access in DocsOrb is permission-based. Each member gets a **preset** — a named bundle of permissions. DocsOrb ships with system presets, and you can build your own.
 
-## Granular permissions
+## System presets
 
-Permissions are granular (e.g. view policies, edit policies, view analytics, send reminders, view team compliance, manage users, manage integrations).
+| Preset | What it grants |
+| --- | --- |
+| **Org Admin** | Everything: policies, boards, campaigns, portal, analytics, AI governance, users, integrations, settings |
+| **Editor** | Create and edit policies and boards, work with tasks — without team or workspace administration |
+| **Employee** | Portal access only: view assigned boards, complete training, sign acknowledgments |
+
+## Key permissions
+
+The permissions you'll encounter most:
+
+| Permission | Controls |
+| --- | --- |
+| Policy **view / create / edit** | Seeing and authoring boards and policies |
+| Policy **review** | The review step of the [approval flow](/create/versions-and-approvals) |
+| Policy **approve** | Final sign-off and publishing |
+| **Manage users** | The admin areas: Users, Portal, Analytics, AI governance, Integrations, Settings |
+
+<Note>
+  Anyone whose permissions don't go beyond the employee baseline is treated as an **employee** and routed to the portal. Granting any editor-level permission gives them the full workspace.
+</Note>
 
 ## Custom presets
 
-Admins can create custom presets (e.g. "Manager": read policies + team analytics + send reminders) by combining permissions. Assign users one or more presets.
-
-{/* Placeholder: Roles / presets screenshot */}
+Create your own presets under **Users → Roles** — for example a "Reviewer" who can view and review policies but not approve them, or a "Policy Manager" with everything except user management. Assign presets from the Users page; changes apply immediately.

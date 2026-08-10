@@ -1,0 +1,161 @@
+---
+title: "Guardrails & Browser Shield API"
+description: "Export guardrails, evaluate content, and report AI discoveries."
+---
+
+These endpoints power [AI Guardrails](/ai/guardrails) enforcement and [AI Radar](/ai/radar) discovery. They are used primarily by the DocsOrb Browser Shield extension, and can also be used by custom enforcement integrations.
+
+> **Important:** All endpoints on this page require an **active DocsOrb subscription**. Without one they return `403 Forbidden` with the error code `subscription_required`.
+
+## Export guardrails
+
+`GET /guardrails`
+
+Required scope: `guardrails.read`
+
+Returns the company's active guardrails with their controls, linked AI tools, and linked policies. Fields in this export use camelCase (for example `scopeMode`, `aiTools`, `linkedPolicies`).
+
+### Example request
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/guardrails" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Example response
+
+```json
+{
+  "guardrails": [
+    {
+      "id": "guardrail_7f3e2a10-8c44-4b6e-9d20-1f5b6a7c8d9e",
+      "name": "No customer data in public AI tools",
+      "scopeMode": "linked_tools",
+      "aiTools": ["tool_5c2b0a17-9f6e-4a83-8f0f-4a2c1d9e7b21"],
+      "controls": [],
+      "linkedPolicies": []
+    }
+  ],
+  "exportedAt": "2026-08-10T12:00:00.000Z"
+}
+```
+
+## Record a guardrail event
+
+`POST /guardrail-events`
+
+Required scope: `guardrails.events.write`
+
+Records an enforcement event for [AI Analytics](/ai/analytics-and-spend). Field names are accepted in camelCase or snake_case.
+
+### Request body
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `guardrailId` | string | No | Guardrail that fired |
+| `controlId` | string | No | Specific control |
+| `aiToolId` | string | No | AI tool involved |
+| `riskType` | string | No | Risk classification |
+| `interventionPoint` | string | No | Where enforcement happened |
+| `outcome` | string | No | `blocked`, `allowed`, `approval_required`, `logged` (default), or `error` |
+| `actionTaken` | string | No | `block`, `require_approval`, `log_only` (default), `allow`, or `error` |
+| `message` | string | No | Human-readable context |
+| `actorMetadata`, `deviceMetadata`, `sessionMetadata`, `requestMetadata` | JSON | No | Context objects |
+| `occurredAt` | string | No | ISO datetime |
+
+Returns `201 Created` with `{ "event": { ... } }`.
+
+## Evaluate content against guardrails
+
+`POST /guardrails/evaluate`
+
+Required scope: `shield.evaluate`
+
+Evaluates a piece of content against the company's active guardrails and returns the enforcement decision. An enforcement event is recorded as part of the evaluation.
+
+### Request body
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `content` | string | Yes | The content to evaluate |
+| `interventionPoint` | string | No | `user_input` (default), `tool_call`, `tool_response`, or `output` |
+| `aiToolId` | string | No | AI tool context |
+| `catalogToolSlug` | string | No | Catalog tool context |
+| `locale` | string | No | Locale for user-facing messages |
+
+### Example response
+
+```json
+{
+  "allowed": false,
+  "outcome": "blocked",
+  "actionTaken": "block",
+  "interventionPoint": "user_input",
+  "matches": [],
+  "evaluatedAt": "2026-08-10T12:00:00.000Z",
+  "userMessage": "This content is blocked by your company's AI policy.",
+  "linkedPolicies": [],
+  "eventId": "event_9a1b2c3d-4e5f-6789-abcd-ef0123456789"
+}
+```
+
+## Get the Shield enforcement bundle
+
+`GET /shield/enforcement-bundle`
+
+Required scope: `shield.read`
+
+Returns everything a Browser Shield client needs to enforce locally: tools, guardrails, linked policies, coverage cases, and the discovery catalog.
+
+```json
+{
+  "exported_at": "2026-08-10T12:00:00.000Z",
+  "company_id": "company_uuid",
+  "discovery_enabled": true,
+  "tools": [],
+  "guardrails": [],
+  "linked_policies": [],
+  "coverage_cases": [],
+  "discovery_catalog": []
+}
+```
+
+## Report AI discoveries
+
+`POST /shield/discoveries`
+
+Required scope: `shield.discoveries.write`
+
+Reports observed AI tool usage to [AI Radar](/ai/radar). Accepts up to 200 discoveries per request and returns `202 Accepted`.
+
+### Request body
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `discoveries` | array | Yes | Array of discovery objects |
+| `discoveries[].observed_domain` | string | Yes | Domain where AI usage was observed |
+| `discoveries[].catalog_tool_slug` | string | No | Matching catalog tool |
+| `discoveries[].external_ref` | string | No | Client-side reference |
+| `discoveries[].observed_count` | number | No | Observation count |
+| `discoveries[].actor_count` | number | No | Distinct user count |
+| `discoveries[].confidence` | number | No | Detection confidence |
+| `discoveries[].first_observed_at` | string | No | ISO datetime |
+| `discoveries[].last_observed_at` | string | No | ISO datetime |
+
+### Example response
+
+```json
+{
+  "accepted": 2,
+  "applied": 2,
+  "discoveries": []
+}
+```
+
+## Disconnect a Shield client
+
+`POST /shield/auth/disconnect`
+
+Required scope: `shield.read`
+
+Revokes the calling API key. Returns `{ "success": true }`.

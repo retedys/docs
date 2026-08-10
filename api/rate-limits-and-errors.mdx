@@ -3,17 +3,17 @@ title: "Rate Limits and Errors"
 description: "Understand default rate limits, response headers, and common error shapes."
 ---
 
-DocsOrb enforces rate limiting across the external `/api/v1` surface at the company level.
+DocsOrb enforces rate limiting across the external `/api/v1` surface.
 
 ## Default rate limits
 
 | Window | Default limit |
 |--------|---------------|
-| Per minute | `300` requests per company |
-| Per hour | `5,000` requests per company |
-| Per day | `25,000` requests per company |
+| Per minute | `300` requests |
+| Per hour | `5,000` requests |
+| Per day | `25,000` requests |
 
-> **Note:** The current defaults apply at the company level across the full external API surface. The schema supports per-key overrides in the future, but that behavior should not be assumed today.
+> **Note:** Limits are configured at the company level, and usage is counted per API key. Per-key overrides are supported by the platform; contact DocsOrb if your integration needs higher limits.
 
 ## Rate-limit responses
 
@@ -21,12 +21,14 @@ When a request exceeds a limit, DocsOrb returns `429 Too Many Requests`.
 
 ### Response headers
 
+Rate-limit headers are included on authenticated requests:
+
 | Header | Description |
 |--------|-------------|
 | `x-ratelimit-limit` | Limit for the current window |
 | `x-ratelimit-remaining` | Remaining requests in the current window |
-| `x-ratelimit-reset` | Window reset timestamp |
-| `retry-after` | Seconds to wait before retrying |
+| `x-ratelimit-reset` | Seconds until the current window resets |
+| `retry-after` | Seconds to wait before retrying (on `429` responses) |
 
 ### Example `429 Too Many Requests`
 
@@ -36,7 +38,6 @@ When a request exceeds a limit, DocsOrb returns `429 Too Many Requests`.
   "message": "Rate limit exceeded",
   "data": {
     "requestId": "req_123",
-    "errorCode": "rate_limit_exceeded",
     "retryAfterSeconds": 18
   }
 }
@@ -46,7 +47,7 @@ When a request exceeds a limit, DocsOrb returns `429 Too Many Requests`.
 
 DocsOrb uses standard HTTP status codes. Error responses include a top-level `status` and `message`. Some responses also include a `data` object with machine-readable details.
 
-For auth and rate-limit errors, the response may include these fields:
+For auth, subscription, and rate-limit errors, the response may include these fields:
 
 | Field | Description |
 |-------|-------------|
@@ -63,10 +64,25 @@ For auth and rate-limit errors, the response may include these fields:
 | `201 Created` | Resource created successfully |
 | `400 Bad Request` | Request body or parameters were invalid |
 | `401 Unauthorized` | Missing, invalid, or expired API key |
-| `403 Forbidden` | API key is valid but lacks the required scope |
+| `403 Forbidden` | Valid key but missing scope, or an active subscription is required |
 | `404 Not Found` | Resource was not found |
 | `429 Too Many Requests` | Rate limit exceeded |
 | `500 Internal Server Error` | Unexpected server-side failure |
+
+## Subscription-gated endpoints
+
+Guardrails and Browser Shield endpoints require an active DocsOrb subscription. Without one, they return `403 Forbidden` with the error code `subscription_required`.
+
+```json
+{
+  "status": 403,
+  "message": "Active subscription required",
+  "data": {
+    "requestId": "req_123",
+    "errorCode": "subscription_required"
+  }
+}
+```
 
 ### Example `400 Bad Request`
 
@@ -74,14 +90,5 @@ For auth and rate-limit errors, the response may include these fields:
 {
   "status": 400,
   "message": "No valid update fields were provided"
-}
-```
-
-### Example `500 Internal Server Error`
-
-```json
-{
-  "status": 500,
-  "message": "Internal server error"
 }
 ```

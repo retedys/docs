@@ -1,30 +1,44 @@
 ---
 title: "Scopes"
-description: "Understand live and reserved scopes for company-scoped API keys."
+description: "Available scopes for company-scoped API keys."
 ---
 
 DocsOrb API keys are company-scoped and scope-based. Assign only the scopes your integration needs.
 
-## Live scopes
+## Core scopes
 
-These scopes are live today for the public external API:
+| Scope | Used for |
+|-------|----------|
+| `tasks.read` | Read task data |
+| `tasks.write` | Create and update tasks |
+| `tasks.delete` | Delete tasks |
+| `policy_boards.read` | Read policy boards |
+| `policy_boards.write` | Create, update, and delete policy boards |
+| `policies.read` | Read policies and policy versions |
+| `policies.write` | Create and update policies and draft versions |
+| `policies.publish` | Publish policy versions |
+| `acknowledgments.read` | Read acknowledgment campaigns and records |
+| `acknowledgments.write` | Create, update, and archive acknowledgment campaigns |
+| `users.read` | Read users and roles |
+| `users.write` | Invite users and manage roles |
+| `groups.read` | Read groups |
+| `groups.write` | Create, update, and delete groups |
 
-| Scope | Status | Used for |
-|-------|--------|----------|
-| `tasks.read` | Live | Read task data |
-| `tasks.write` | Live | Create and update tasks |
-| `tasks.delete` | Live | Delete tasks |
-| `policy_boards.read` | Live | Read policy boards |
-| `policy_boards.write` | Live | Create, update, and delete policy boards |
-| `policies.read` | Live | Read policies and policy versions |
-| `policies.write` | Live | Create and update policies and draft versions |
-| `policies.publish` | Live | Publish policy versions |
-| `acknowledgments.read` | Live | Read acknowledgment campaigns and records |
-| `acknowledgments.write` | Live | Create, update, and archive acknowledgment campaigns |
-| `users.read` | Live | Read users and roles |
-| `users.write` | Live | Invite users and manage roles |
-| `groups.read` | Live | Read groups |
-| `groups.write` | Live | Create, update, and delete groups |
+## AI governance scopes
+
+| Scope | Used for |
+|-------|----------|
+| `ai_tools.read` | Read the company AI tool inventory |
+| `ai_tools.write` | Create and update AI inventory tools |
+| `ai_tools.delete` | Archive AI inventory tools |
+| `ai_tool_catalog.read` | Search the global AI tool catalog |
+| `guardrails.read` | Export active guardrails |
+| `guardrails.events.write` | Record guardrail enforcement events |
+| `shield.read` | Read the Browser Shield enforcement bundle |
+| `shield.evaluate` | Evaluate content against guardrails |
+| `shield.discoveries.write` | Report AI tool discoveries to AI Radar |
+
+> **Note:** Guardrails and Browser Shield endpoints also require an active DocsOrb subscription. The `shield.*` and `guardrails.*` scopes are used primarily by the Browser Shield extension and custom enforcement integrations.
 
 ## API key presets
 
@@ -33,8 +47,8 @@ During API key creation, DocsOrb provides these presets:
 | Preset | Behavior |
 |--------|----------|
 | `Read-only` | Preselects all `.read` scopes |
-| `Read-write` | Preselects all `.read` and `.write` scopes |
-| `Full access` | Preselects every available scope, including delete and publish actions |
+| `Read-write` | Preselects all `.read` and `.write` scopes (excludes delete, publish, and evaluate scopes) |
+| `Full access` | Preselects every available scope |
 
 ## Scope errors
 

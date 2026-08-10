@@ -1,40 +1,37 @@
 ---
 title: "Policy documents"
-description: "Attach and manage policy source documents"
+description: "Attach files and link external documents to policies"
 ---
 
-## Document sources
+## Where policy content lives
 
-A policy can have **multiple documents**. Each document has a source type:
+A policy's content can come from more than one place, all managed from the **Policy** tab:
 
-| Source | Description |
-|--------|-------------|
-| DocsOrb storage | Created in DocsOrb or uploaded |
-| Google Drive | Linked from GDrive |
-| SharePoint | Linked from SharePoint |
-| OneDrive | Linked from OneDrive |
-| Notion | Linked from Notion |
-| Confluence | Linked from Confluence |
-| URL | Public URL (fetched and ingested) |
+| Source | How it works |
+| --- | --- |
+| **DocsOrb editor** | Written directly in the rich-text editor and stored in DocsOrb |
+| **File upload** | PDF or Word files uploaded to the policy |
+| **Google Drive** | A linked file — the document stays in Drive, DocsOrb references it |
+| **SharePoint** | A linked file — the document stays in SharePoint, DocsOrb references it |
 
-## Add documents
+<Note>
+  Linked files are **references, not copies**. DocsOrb doesn't duplicate the file into its own storage — access and edits continue to happen in Google Drive or SharePoint.
+</Note>
 
-### Create in DocsOrb
+## Upload a file
 
-Rich text editor (Tiptap). Optional AI assist to draft sections. Stored as `docsorb_storage`.
+From the **Policy** tab, upload a PDF or Word document. Set the document's language if your workspace uses multiple policy languages.
 
-### File upload
+## Link from an integration
 
-PDF, DOCX, Markdown, TXT. OCR for scanned PDFs. Each file = one document.
+With a [storage integration](/integrations/storage) connected:
 
-### Link from integration
+1. Open the **Policy** tab and choose **Link from Google Drive** (or SharePoint)
+2. Pick the file in the provider's file picker
+3. The document appears on the policy as a linked source
 
-Connect storage → pick files → DocsOrb imports. Optional `auto_sync` to re-import when source changes.
+Linking requires policy *edit* permission; connecting the integration itself is an admin action.
 
-### Public URL
+## Export
 
-Enter a public URL (PDF, HTML). DocsOrb fetches and ingests content.
-
-## Auto-sync
-
-When enabled, DocsOrb re-imports linked documents on change and regenerates training artefacts (overview, key points). Version may bump.
+You can export a policy as **PDF** or **Word** from the policy menu, and export a PDF copy to your connected storage provider.

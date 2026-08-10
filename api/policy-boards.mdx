@@ -55,7 +55,7 @@ Required scope: `policy_boards.write`
 | `primary_color` | string | No | Primary brand color |
 | `logo_url` | string | No | Logo asset URL |
 | `cover_image_url` | string | No | Cover image URL |
-| `status` | string | No | Board status |
+| `status` | string | No | Board status; defaults to `draft` |
 
 Returns `201 Created`.
 
@@ -181,6 +181,8 @@ curl -X PATCH "https://api.docsorb.com/api/v1/policy-boards/board_8a58d7aa-9807-
 Required scope: `policy_boards.write`
 
 Soft-deletes the board and returns a success payload.
+
+> **Warning:** Deleting a board also soft-deletes the policies on that board and cancels their open workflow tasks.
 
 ### Example request
 

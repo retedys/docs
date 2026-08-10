@@ -1,43 +1,25 @@
-# DocsOrb Documentation
+# DocsOrb Help Center
 
-Policy management docs for HR, LegalOps, FP&A, and employees.
+Customer-facing documentation for [DocsOrb](https://app.docsorb.com), published at [help.docsorb.com](https://help.docsorb.com). Built with [Mintlify](https://mintlify.com).
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Structure
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+- **Guides tab** — end-user help organised by lifecycle: Create (boards, policies, versions, documents, templates), Train (acknowledgments, training, portal), Track (analytics, tasks, activity), Team, AI governance (inventory, radar, guardrails, analytics, Browser Shield), and Workspace (settings, integrations, billing, ephemeral).
+- **API tab** — reference for the external DocsOrb API (`https://api.docsorb.com/api/v1`).
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+Navigation lives in `docs.json`.
 
-## Development
+## Local development
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
+```bash
 npm i -g mint
-```
-
-Run the following command at the root of your documentation, where your `docs.json` is located:
-
-```
 mint dev
 ```
 
-View your local preview at `http://localhost:3000`.
+Then open `http://localhost:3000`.
 
-## Publishing changes
+## Conventions
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+- Audience is the end customer: admins/editors for most pages, employees for the employee guide.
+- Only document shipped features. Roadmap items are marked as coming soon or omitted.
+- API pages must match the implemented `/api/v1` surface — don't document endpoints that don't exist.

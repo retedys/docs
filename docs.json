@@ -37,25 +37,28 @@
           {
             "group": "Create",
             "pages": [
-              "create/policies",
               "create/boards",
-              "create/templates",
-              "create/documents"
+              "create/policies",
+              "create/versions-and-approvals",
+              "create/documents",
+              "create/templates"
             ]
           },
           {
             "group": "Train",
             "pages": [
-              "train/dashboard",
-              "train/acknowledgments"
+              "train/acknowledgments",
+              "train/training",
+              "train/portal",
+              "train/employee-guide"
             ]
           },
           {
             "group": "Track",
             "pages": [
               "track/analytics",
-              "track/audit-trail",
-              "track/reminders"
+              "track/tasks",
+              "track/audit-trail"
             ]
           },
           {
@@ -67,10 +70,22 @@
             ]
           },
           {
-            "group": "Integrations",
+            "group": "AI governance",
             "pages": [
+              "ai/inventory",
+              "ai/radar",
+              "ai/guardrails",
+              "ai/analytics-and-spend",
+              "ai/browser-shield"
+            ]
+          },
+          {
+            "group": "Workspace",
+            "pages": [
+              "workspace/settings",
               "integrations/storage",
-              "integrations/billing"
+              "integrations/billing",
+              "workspace/ephemeral"
             ]
           }
         ]
@@ -81,18 +96,25 @@
         "hidden": true,
         "groups": [
           {
-            "group": "DocsOrb API",
+            "group": "Getting started",
             "pages": [
               "api/overview",
               "api/authentication",
               "api/rate-limits-and-errors",
+              "api/scopes"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
               "api/tasks",
-              "api/scopes",
               "api/policy-boards",
               "api/policies",
               "api/acknowledgments",
               "api/users-and-roles",
-              "api/groups"
+              "api/groups",
+              "api/ai-tools",
+              "api/guardrails-and-shield"
             ]
           }
         ]

@@ -1,9 +1,9 @@
 ---
 title: "Tasks API"
-description: "Reference for the live public Tasks endpoints in the DocsOrb API."
+description: "Reference for the Tasks endpoints in the DocsOrb API."
 ---
 
-The Tasks API is the currently supported public API surface in DocsOrb.
+Tasks are company-scoped work items used for policy operations and general workflows.
 
 ## Task object
 
@@ -26,6 +26,7 @@ The Tasks API is the currently supported public API surface in DocsOrb.
 | `completed_at` | string or null | ISO datetime |
 | `created_at` | string | ISO datetime |
 | `updated_at` | string | ISO datetime |
+| `object_number` | number | Human-friendly sequence number |
 | `linked_policy_id` | string or null | Linked policy ID |
 | `linked_policy_name` | string or null | Linked policy name |
 | `linked_template_id` | string or null | Linked template ID |
@@ -78,6 +79,7 @@ curl -X GET "https://api.docsorb.com/api/v1/tasks?status=pending" \
       "completed_at": null,
       "created_at": "2026-04-09T10:00:00.000Z",
       "updated_at": "2026-04-09T10:00:00.000Z",
+      "object_number": 42,
       "linked_policy_id": null,
       "linked_policy_name": null,
       "linked_template_id": null,
@@ -131,6 +133,7 @@ curl -X GET "https://api.docsorb.com/api/v1/tasks/task_uuid" \
     "completed_at": null,
     "created_at": "2026-04-09T10:00:00.000Z",
     "updated_at": "2026-04-09T10:00:00.000Z",
+    "object_number": 42,
     "linked_policy_id": null,
     "linked_policy_name": null,
     "linked_template_id": null,
@@ -205,6 +208,7 @@ curl -X POST "https://api.docsorb.com/api/v1/tasks" \
     "completed_at": null,
     "created_at": "2026-04-09T10:00:00.000Z",
     "updated_at": "2026-04-09T10:00:00.000Z",
+    "object_number": 43,
     "linked_policy_id": null,
     "linked_policy_name": null,
     "linked_template_id": null,
@@ -240,7 +244,6 @@ Required scope: `tasks.write`
 - If `status` is set to `completed`, DocsOrb automatically sets `completed_at`.
 - If `status` changes away from `completed`, DocsOrb clears `completed_at`.
 - If no valid update fields are provided, the API returns `400 Bad Request`.
-- Tasks with `type = policy_review` cannot have their status updated through this endpoint.
 
 ### Example request
 
@@ -276,7 +279,6 @@ Required scope: `tasks.delete`
 
 - Returns `{ "success": true }` on success.
 - Returns `404 Not Found` if the task does not exist.
-- Tasks with `type = policy_review` cannot be deleted through this endpoint.
 
 ### Example request
 

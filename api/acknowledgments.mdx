@@ -56,11 +56,11 @@ Required scope: `acknowledgments.write`
 | `description` | string | No | Campaign description |
 | `frequency` | string | Yes | `one_time`, `per_version`, or `recurring` |
 | `recurrence_config` | JSON | No | Recurrence rules |
-| `grace_period_days` | number | No | Grace period length |
-| `status` | string | No | Campaign status |
-| `start_date` | string | No | Start date/time |
-| `board_ids` | string[] | Yes | Board IDs included in the campaign |
-| `audience` | array | Yes | Array of `{ target_type, target_id }` |
+| `grace_period_days` | number | No | Grace period length; defaults to `30` |
+| `status` | string | No | Campaign status; defaults to `active` |
+| `start_date` | string | No | Start date/time; defaults to the current time |
+| `board_ids` | string[] | Yes | Non-empty array of board IDs included in the campaign |
+| `audience` | array | Yes | Non-empty array of `{ target_type, target_id }` |
 
 Returns `201 Created`.
 
@@ -132,7 +132,7 @@ Required scope: `acknowledgments.read`
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `period` | string | No | Reporting period filter |
+| `period` | string | No | Reporting period filter; defaults to `all` |
 
 ### Example request
 
@@ -161,7 +161,12 @@ curl -X GET "https://api.docsorb.com/api/v1/acknowledgments/campaign_30fc1ef3-1f
     }
   ],
   "records": [],
-  "pagination": {}
+  "pagination": {
+    "page": 1,
+    "per_page": 25,
+    "total": 0,
+    "total_pages": 0
+  }
 }
 ```
 
@@ -171,7 +176,7 @@ curl -X GET "https://api.docsorb.com/api/v1/acknowledgments/campaign_30fc1ef3-1f
 
 Required scope: `acknowledgments.write`
 
-Supports partial updates.
+Supports partial updates. `board_ids` and `audience` replace the full arrays.
 
 ### Allowed fields
 
@@ -217,7 +222,7 @@ curl -X PATCH "https://api.docsorb.com/api/v1/acknowledgments/campaign_30fc1ef3-
 
 Required scope: `acknowledgments.write`
 
-Archives the campaign instead of hard-deleting it.
+Archives the campaign (`status: archived`) instead of hard-deleting it.
 
 ### Example request
 
@@ -246,11 +251,11 @@ Returns paginated acknowledgment records plus pagination metadata.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `page` | number | No | Page number |
-| `per_page` | number | No | Records per page |
+| `page` | number | No | Page number; defaults to `1` |
+| `per_page` | number | No | Records per page; defaults to `25`, maximum `100` |
 | `policy_id` | string | No | Filter by policy ID |
 | `user_id` | string | No | Filter by user ID |
-| `period` | string | No | Reporting period filter |
+| `period` | string | No | Reporting period filter; defaults to `all` |
 
 ### Example request
 
@@ -264,6 +269,11 @@ curl -X GET "https://api.docsorb.com/api/v1/acknowledgments/campaign_30fc1ef3-1f
 ```json
 {
   "records": [],
-  "pagination": {}
+  "pagination": {
+    "page": 1,
+    "per_page": 50,
+    "total": 0,
+    "total_pages": 0
+  }
 }
 ```

@@ -15,7 +15,7 @@ https://api.docsorb.com/api/v1
 
 ## What is live today
 
-The public `/api/v1` surface now includes the main integration resource families.
+The public `/api/v1` surface includes these resource families:
 
 | Resource family | Status |
 |-----------------|--------|
@@ -27,8 +27,10 @@ The public `/api/v1` surface now includes the main integration resource families
 | Users | Live |
 | Roles | Live |
 | Groups | Live |
+| AI tools & catalog | Live |
+| Guardrails & Browser Shield | Live (active subscription required) |
 
-> **Important:** Do not assume support for OAuth, webhooks, pagination, or idempotency keys. Those behaviors are not documented because they are not currently implemented.
+> **Important:** Do not assume support for OAuth, webhooks, or idempotency keys on the REST API. Those behaviors are not documented because they are not currently implemented.
 
 ## API keys
 
@@ -37,6 +39,7 @@ DocsOrb uses company-scoped API keys for external API access.
 | Detail | Behavior |
 |--------|----------|
 | Where keys are created | `Settings -> API Keys` in the DocsOrb app |
+| Key format | Keys are prefixed `do_live_` |
 | Visibility | Keys are shown only once at creation time |
 | Expiry | If left blank, the key has no expiry |
 | Revocation | Keys can be revoked or deleted in the settings UI |
@@ -59,10 +62,10 @@ DocsOrb uses company-scoped API keys for external API access.
 | `x-request-id` | Unique request identifier returned on successful and failed external API requests |
 | `x-ratelimit-limit` | Current rate-limit ceiling for the active window |
 | `x-ratelimit-remaining` | Remaining requests in the active window |
-| `x-ratelimit-reset` | Window reset timestamp |
+| `x-ratelimit-reset` | Seconds until the active window resets |
 | `retry-after` | Seconds to wait before retrying after a `429` response |
 
-Use `x-request-id` when contacting DocsOrb support.
+Rate-limit headers are set after successful authentication. Use `x-request-id` when contacting DocsOrb support.
 
 ## Quick example
 
@@ -74,5 +77,5 @@ curl -X GET "https://api.docsorb.com/api/v1/tasks" \
 ## Next steps
 
 - See `/api/authentication` for auth and key behavior.
-- See `/api/tasks`, `/api/policies`, and the rest of the API section for endpoint references.
 - See `/api/scopes` for the currently available scopes.
+- See `/api/tasks`, `/api/policies`, and the rest of the API section for endpoint references.

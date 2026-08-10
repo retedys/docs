@@ -3,7 +3,7 @@ title: "Authentication"
 description: "Authenticate external API requests with a company-scoped API key."
 ---
 
-The DocsOrb API authenticates requests with a company-scoped API key created in the DocsOrb app under `Settings -> API Keys`.
+The DocsOrb API authenticates requests with a company-scoped API key created in the DocsOrb app under `Settings -> API Keys`. Keys are prefixed `do_live_`.
 
 ## Authenticate requests
 
@@ -43,6 +43,7 @@ Requests without a valid key return `401 Unauthorized`. Expired keys also return
 | `expired_api_key` | The API key exists but is expired |
 | `missing_scope` | The API key does not include the required scope |
 | `scope_lookup_failed` | DocsOrb could not resolve the required scope for the request |
+| `subscription_required` | The endpoint requires an active DocsOrb subscription |
 
 ### Example `401 Unauthorized`
 

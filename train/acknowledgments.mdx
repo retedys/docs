@@ -1,41 +1,47 @@
 ---
-title: "Acknowledgments"
-description: "Sign and track policy acknowledgments"
+title: "Acknowledgment campaigns"
+description: "Collect and track e-signatures on your policies"
 ---
 
-## When acknowledgment is required
+## What campaigns do
 
-If a policy has `ack_required = true`, employees must sign to acknowledge they've read it. A banner shows the deadline from the active campaign.
+An acknowledgment campaign asks a set of employees to read and e-sign the policies on one or more boards, and tracks who has and hasn't signed. Campaigns are how you prove — with signatures and timestamps — that people saw your policies.
 
-{/* Placeholder: Acknowledgment banner screenshot */}
+## Create a campaign
 
-## Signing flow
+Go to **Acknowledgments** → **New campaign**. The wizard has four steps:
 
-1. Employee clicks to sign
-2. Signature modal opens
-3. Employee types full name as e-signature
-4. System logs: user, policy id + version, timestamp
-5. Status moves to **Acknowledged**
+<Steps>
+  <Step title="Basics">
+    Name, description, frequency, and an optional **grace period** (days people have to sign before counting as overdue).
+  </Step>
+  <Step title="Boards">
+    Pick the boards the campaign covers. Only **published** boards can be selected. The campaign automatically covers all approved policies on those boards — including policies approved **after** the campaign starts.
+  </Step>
+  <Step title="Audience">
+    Choose groups and/or individual people. Group membership is dynamic: someone added to a group later is automatically included in the campaign.
+  </Step>
+  <Step title="Review">
+    Confirm the setup and launch.
+  </Step>
+</Steps>
 
-{/* Placeholder: Signature modal screenshot */}
+## Frequencies
 
-## Cadence options
+| Frequency | Employees sign |
+| --- | --- |
+| **One-time** | Once, and they're done |
+| **Per version** | Again each time a new version of a policy is published |
+| **Recurring** | On a schedule: monthly, quarterly, semi-annually, or yearly |
 
-| Cadence | When employee signs |
-|---------|---------------------|
-| Once | Sign once; done |
-| Yearly | Annual re-acknowledgment |
-| Monthly | Monthly re-acknowledgment |
-| Custom | Configurable schedule |
+<Tip>
+  Use **per version** for policies where the exact wording matters (codes of conduct, security policies) — it guarantees every employee has signed the current version.
+</Tip>
 
-## Acknowledgment campaigns
+## How employees sign
 
-Campaigns manage batches of acknowledgment requests:
+Employees see pending acknowledgments in the [portal](/train/employee-guide). They open the policy, read it, and sign with a typed e-signature. DocsOrb records the person, the policy version, and the timestamp.
 
-- Status: Draft → Active → Completed → Archived
-- Each campaign targets a policy version and audience
-- Individual status: Pending / Acknowledged / Expired
+## Track progress
 
-<Card title="Reminders" icon="bell" href="/track/reminders">
-  Auto and manual reminder settings.
-</Card>
+The campaign page shows completion metrics, per-policy progress, and each person's status. For recurring campaigns, use the **period filter** to view any past cycle. You can edit a running campaign or **archive** it when it's no longer needed — records are kept.

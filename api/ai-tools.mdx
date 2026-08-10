@@ -1,0 +1,168 @@
+---
+title: "AI Tools API"
+description: "Manage the company AI tool inventory and search the global catalog."
+---
+
+The AI Tools API manages your company's [AI Inventory](/ai/inventory) — the catalog of AI tools and their approval status. Tools marked `approved` appear on the employee portal's Allowed AI page.
+
+## Tool statuses and categories
+
+| Attribute | Values |
+|-----------|--------|
+| `status` | `under_review` (default), `approved`, `restricted`, `blocked`, `retired` |
+| `category` | `chat`, `code`, `meeting`, `search`, `automation`, `image`, `video`, `data`, `other` (default) |
+| `source` | `manual`, `discovered`, `catalog` |
+
+## List AI tools
+
+`GET /ai-tools`
+
+Required scope: `ai_tools.read`
+
+Returns the company's AI tool inventory, including nested catalog, owner, and enforcement details where available.
+
+### Query parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `search` | string | No | Search by name |
+| `status` | string | No | Filter by status |
+| `category` | string | No | Filter by category |
+
+### Example request
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/ai-tools?status=approved" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Example response
+
+```json
+{
+  "tools": [
+    {
+      "id": "tool_5c2b0a17-9f6e-4a83-8f0f-4a2c1d9e7b21",
+      "name": "ChatGPT",
+      "website_url": "https://chat.openai.com",
+      "status": "approved",
+      "source": "catalog",
+      "category": "chat",
+      "vendor": "OpenAI",
+      "description": "General-purpose AI assistant",
+      "owner_org_member_id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+      "data_processing_notes": "No customer data in prompts"
+    }
+  ]
+}
+```
+
+## Create an AI tool
+
+`POST /ai-tools`
+
+Required scope: `ai_tools.write`
+
+### Request body
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `name` | string | Yes | Tool name |
+| `website_url` | string | Yes | Tool website URL |
+| `catalog_tool_id` | string | No | Link to a global catalog entry |
+| `status` | string | No | Defaults to `under_review` |
+| `source` | string | No | `manual`, `discovered`, or `catalog` |
+| `category` | string | No | Defaults to `other` |
+| `vendor` | string | No | Vendor name |
+| `description` | string | No | Tool description |
+| `owner_org_member_id` | string | No | Owning org member |
+| `data_processing_notes` | string | No | Data handling notes |
+| `metadata` | JSON | No | Additional metadata |
+
+Returns `201 Created` with `{ "tool": { ... } }`.
+
+### Example request
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/ai-tools" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "ChatGPT",
+    "website_url": "https://chat.openai.com",
+    "category": "chat",
+    "vendor": "OpenAI",
+    "status": "under_review"
+  }'
+```
+
+## Get an AI tool
+
+`GET /ai-tools/{toolId}`
+
+Required scope: `ai_tools.read`
+
+Returns `{ "tool": { ... } }`. Returns `404` if not found.
+
+## Update an AI tool
+
+`PATCH /ai-tools/{toolId}`
+
+Required scope: `ai_tools.write`
+
+Supports partial updates across the same fields as creation — commonly used to change `status` as evaluation progresses.
+
+```bash
+curl -X PATCH "https://api.docsorb.com/api/v1/ai-tools/tool_5c2b0a17-9f6e-4a83-8f0f-4a2c1d9e7b21" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "approved"
+  }'
+```
+
+## Delete an AI tool
+
+`DELETE /ai-tools/{toolId}`
+
+Required scope: `ai_tools.delete`
+
+Soft-archives the tool and returns `{ "success": true }`.
+
+## Search the AI tool catalog
+
+`GET /ai-tool-catalog/search`
+
+Required scope: `ai_tool_catalog.read`
+
+Searches the global catalog of known AI tools, useful for linking inventory entries to catalog records.
+
+### Query parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `q` | string | No | Search query |
+| `limit` | number | No | Defaults to `20`, maximum `100` |
+
+### Example request
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/ai-tool-catalog/search?q=chatgpt" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Example response
+
+```json
+{
+  "tools": [
+    {
+      "id": "catalog_1b7a0e42-3d55-4f7c-8f21-6a1de0c9b3aa",
+      "slug": "chatgpt",
+      "name": "ChatGPT",
+      "vendor": "OpenAI",
+      "category": "chat"
+    }
+  ]
+}
+```

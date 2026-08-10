@@ -1,25 +1,33 @@
 ---
 title: "Storage integrations"
-description: "Connect Google Drive, SharePoint, and more"
+description: "Connect Google Drive and SharePoint to link policy documents"
 ---
 
-## Supported sources
+## Available integrations
 
-| Integration | Source type |
-|-------------|-------------|
-| Google Drive | `gdrive` |
-| Microsoft SharePoint | `sharepoint` |
-| Microsoft OneDrive | `onedrive` |
-| Notion | `notion` |
-| Confluence | `confluence` |
+DocsOrb currently connects to:
 
-## Setup
+| Integration | Connect via | Capabilities |
+| --- | --- | --- |
+| **Google Drive** | OAuth | Link files to policies, export policy PDFs to Drive |
+| **Microsoft SharePoint** | OAuth | Link files to policies, export policy PDFs to SharePoint |
 
-1. Org Admin connects integration (OAuth or API key)
-2. Storage provider stored in `storage_providers`
-3. When adding a policy document: file picker lists authorised folders/files
-4. On selection: DocsOrb fetches content, stores reference, optionally auto-syncs
+More integrations (Slack, Notion, Okta, and others) appear in the hub as **coming soon** — they're not connectable yet.
 
-## Auto-sync
+## Connect
 
-When enabled, DocsOrb re-imports when source changes and regenerates training artefacts.
+From **Integrations** (admin permission required):
+
+1. Pick Google Drive or SharePoint and click **Connect**
+2. Sign in with the account that has access to your policy documents and grant access
+3. The integration shows as connected and is available to policy editors
+
+## How linking works
+
+When someone adds a policy document from a connected integration, DocsOrb stores a **link to the file, not a copy**. The document stays in Google Drive or SharePoint under your existing access controls; DocsOrb references it from the policy.
+
+Editors with policy *edit* permission can link files and export policy PDFs back to the connected provider.
+
+<Card title="Policy documents" icon="file-lines" href="/create/documents">
+  All the ways to attach content to a policy.
+</Card>

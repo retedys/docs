@@ -1,46 +1,69 @@
 ---
 title: "Quickstart"
-description: "Create your first policy and board"
+description: "From empty workspace to published policies in six steps"
 ---
 
-## 1. Sign in
+This guide takes you from a fresh workspace to employees reading and acknowledging your first policies.
 
-Log in to DocsOrb with your organisation credentials.
+<Steps>
+  <Step title="Sign in and set up your company">
+    Sign in at [app.docsorb.com](https://app.docsorb.com) with email or Google. If you don't have a company yet, DocsOrb walks you through creating one — name, industry, and basic details. You can refine everything later in **Settings**.
+  </Step>
 
-{/* Placeholder: Login screenshot */}
+  <Step title="Create a policy board">
+    Boards are branded collections of policies (for example "Onboarding Essentials" or "Security & Privacy").
 
-## 2. Create a board
+    1. Go to **Policies** and click **New Board**
+    2. Start **blank** or pick a **template** that pre-fills the board with policies
+    3. Give it a name, description, and optional branding
 
-Boards group policies (e.g. "Onboarding Essentials", "Security & Privacy").
+    New boards start as **Draft** — employees can't see them yet.
+  </Step>
 
-1. Go to **Boards** → **New Board**
-2. Add title, description, and branding (optional)
-3. Save as Draft
+  <Step title="Add a policy">
+    Open your board and click **Add Policy**. You can:
 
-{/* Placeholder: Board creation screenshot */}
+    - **Create blank** — write it in the DocsOrb editor
+    - **Create from template** — start from a published policy template
+    - **Import from Google Drive or SharePoint** — link an existing file (requires a connected [integration](/integrations/storage))
 
-## 3. Add a policy
+    Each policy gets an **Overview** (summary and key points — write them or generate with AI), a **Policy** tab for the content and documents, and an optional **Training** tab.
+  </Step>
 
-Choose how to add a policy:
+  <Step title="Approve and publish">
+    Policies move through **Draft → In Review → Approved**. Once your policy content is ready, move it through review and approval, then set the board's status to **Published**.
 
-| Option | Use when |
-|--------|----------|
-| **From scratch** | Writing a new policy; AI can draft sections |
-| **From template** | Using a pre-built legal board template |
-| **File upload** | You have PDF, DOCX, or Markdown |
-| **Integration** | Policy lives in Google Drive, SharePoint, Notion, Confluence, or OneDrive |
+    <Warning>
+      Employees can only see boards that are **Published**. A Draft board is invisible to its audience, even if people are already assigned to it.
+    </Warning>
+  </Step>
 
-{/* Placeholder: Add policy dialog screenshot */}
+  <Step title="Invite your team and enable the portal">
+    1. Go to **Users** and invite people as **Editors** (work on policies) or **Employees** (read, train, acknowledge)
+    2. Optionally organise employees into **Groups** (departments, teams, locations)
+    3. Go to **Portal** and switch the employee portal on — customise the welcome text and branding while you're there
 
-## 4. Configure & publish
+    Employees who sign in are taken straight to the portal, where they see the published boards assigned to them.
+  </Step>
 
-- Set **risk level** (Low / Medium / High)
-- Enable **acknowledgment** and choose cadence (once, yearly, monthly)
-- Assign **audience** (groups: department, team, location)
-- Add policy to your board and **Publish** the board
+  <Step title="Run an acknowledgment campaign">
+    To collect signatures, go to **Acknowledgments** → **New campaign**. Pick the boards to cover, choose a frequency (one-time, per version, or recurring), select the audience, and launch. Track progress from the campaign page.
+  </Step>
+</Steps>
 
-{/* Placeholder: Policy settings screenshot */}
+## Where to next
 
-## 5. Employees complete training
-
-Employees see the **Dashboard** with only published Policy Boards assigned to them or their group. They complete training and sign acknowledgments. You can track progress and send reminders from the Track module.
+<CardGroup cols={2}>
+  <Card title="Boards" icon="table-columns" href="/create/boards">
+    Statuses, sharing, and branding.
+  </Card>
+  <Card title="Policies" icon="file-lines" href="/create/policies">
+    Authoring, versions, and approvals.
+  </Card>
+  <Card title="Acknowledgment campaigns" icon="signature" href="/train/acknowledgments">
+    Frequencies, audiences, and tracking.
+  </Card>
+  <Card title="Employee portal" icon="globe" href="/train/portal">
+    Set up the branded portal your employees see.
+  </Card>
+</CardGroup>
