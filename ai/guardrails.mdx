@@ -5,23 +5,41 @@ description: "Define and enforce rules for how AI tools are used"
 
 ## What guardrails are
 
-A **guardrail** is a bundle of controls describing how AI may be used — for example "no customer data in public chatbots". Guardrails connect your written policies to actual enforcement: link them to the AI tools they govern and the policies they implement.
+A **guardrail** is a bundle of controls describing how AI may be used — for example "no customer data in public chatbots". Guardrails connect your written policies to actual enforcement: link a guardrail to the published policies it implements, and every evaluation is recorded as an event you can analyse.
+
+## Guardrail lifecycle
+
+| Status | Meaning |
+| --- | --- |
+| **Draft** | Being configured — not enforced anywhere |
+| **Enforced** | Live — evaluated by Browser Shield and connected MCP clients |
+| **Paused** | Temporarily switched off, configuration kept |
+
+Archived guardrails can be restored or permanently deleted.
 
 ## Create a guardrail
 
 From **AI Guardrails** (admin permission required):
 
-1. Click **New guardrail** and name the bundle
-2. Add the controls it enforces
-3. **Link AI tools** from your [inventory](/ai/inventory) that the guardrail applies to
-4. **Link policies** so employees can trace a rule back to the policy behind it
+1. Click **Create guardrail** and name the bundle
+2. Configure its rules on the guardrail's detail page — including PII detection and tool scopes
+3. Choose **where it intervenes**: on the **user's input**, a **tool call**, a **tool response**, or the **AI output**
+4. **Link policies** so employees and auditors can trace a rule back to the policy behind it
+5. Set the status to **Enforced** when you're ready
 
-Use status and preset filters to keep larger guardrail libraries manageable.
+Use the status and preset filters to keep larger guardrail libraries manageable.
 
-## Enforcement
+## Where guardrails are enforced
 
-Guardrails are enforced in the browser by [Browser Shield](/ai/browser-shield) on AI sites your team visits. Every enforcement produces an event you can analyse.
+Guardrails are enforced in two places:
 
-<Card title="AI analytics & spend" icon="chart-line" href="/ai/analytics-and-spend">
+- **In the browser** — [Browser Shield](/ai/browser-shield) applies your enforced guardrails on AI websites your team visits
+- **Over MCP** — the **Export** tab exposes your guardrails as an **MCP Surface**. Connect AI clients (with one-click installs and OAuth sign-in) so agents and assistants check your guardrails for listing, evaluation, and event logging
+
+## Logs
+
+The **Logs** tab shows recent guardrail evaluations for quick inspection. For trends, filters, and exports, use [AI Analytics](/ai/analytics).
+
+<Card title="AI Analytics" icon="chart-line" href="/ai/analytics">
   See guardrail events over time, filtered by outcome, user, and tool.
 </Card>

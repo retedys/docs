@@ -79,8 +79,14 @@
               "ai/inventory",
               "ai/radar",
               "ai/guardrails",
-              "ai/analytics-and-spend",
+              "ai/analytics",
               "ai/browser-shield"
+            ]
+          },
+          {
+            "group": "Compliance",
+            "pages": [
+              "compliance/regulations"
             ]
           },
           {
@@ -96,7 +102,6 @@
       {
         "tab": "API",
         "icon": "code",
-        "hidden": true,
         "groups": [
           {
             "group": "Getting started",
