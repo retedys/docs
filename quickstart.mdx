@@ -1,69 +1,46 @@
 ---
 title: "Quickstart"
-description: "From empty workspace to published policies in six steps"
+description: "Set up a new DocsOrb workspace in five steps."
 ---
 
-This guide takes you from a fresh workspace to employees reading and acknowledging your first policies.
+A new workspace opens on **Dashboard** with a checklist called **Setup DocsOrb**. It has five steps. Each step links to the page where you do the work. The checklist goes away once you have data, and the normal dashboard appears.
 
 <Steps>
-  <Step title="Sign in and set up your company">
-    Sign in at [app.docsorb.com](https://app.docsorb.com) with email or Google. If you don't have a company yet, DocsOrb walks you through creating one — name, industry, and basic details. You can refine everything later in **Settings**.
+  <Step title="Start orientation">
+    Answer a short set of questions about how your company uses AI today.
+
+    Go to **Orientation** in the sidebar and select **Start**. See [Orientation](/start/orientation).
   </Step>
+  <Step title="Connect users">
+    Invite your team, or sync people from Microsoft Entra ID, Okta, Google Workspace or a custom OIDC provider.
 
-  <Step title="Create a policy board">
-    Boards are branded collections of policies (for example "Onboarding Essentials" or "Security & Privacy").
-
-    1. Go to **Policies** and click **Board**
-    2. Start **blank** or pick a **template** that pre-fills the board with policies
-    3. Give it a name, description, and optional branding
-
-    New boards start as **Draft** — employees can't see them yet.
+    Go to **Users** > **Users** tab. Select **Editor** or **Employee** to invite one person, or use the **Identity provider** card to sync a directory. See [Users](/admin/users).
   </Step>
+  <Step title="Install the browser extension">
+    Browser Shield shows which AI tools people open and applies your guardrails in the browser.
 
-  <Step title="Add a policy">
-    Open your board and click **Add Policy**. You can:
-
-    - **Create blank** — write it in the DocsOrb editor
-    - **Create from template** — start from a published policy template
-    - **Import from Google Drive or SharePoint** — link an existing file (requires a connected [integration](/integrations/storage))
-
-    Each policy gets an **Overview** (summary and key points), a **Policy** tab for the content and documents, and an optional **Training** tab.
+    Go to **Settings** > **Browser Shield** and select **Download extension**. See [Browser Shield](/control/browser-shield).
   </Step>
+  <Step title="Map your first process">
+    Describe a process in plain words. DocsOrb draws the steps and suggests where AI can help.
 
-  <Step title="Approve and publish">
-    Policies move through **Draft → In Review → Approved**. Once your policy content is ready, move it through review and approval, then set the board's status to **Published**.
-
-    <Warning>
-      Employees can only see boards that are **Published**. A Draft board is invisible to its audience, even if people are already assigned to it.
-    </Warning>
+    Go to **Opportunities** > **Processes** tab, type a description and select **Map process**. See [Processes](/adopt/processes).
   </Step>
+  <Step title="Publish your AI policy">
+    Create a policy board, add your AI policy, approve it and publish the board.
 
-  <Step title="Invite your team and enable the portal">
-    1. Go to **Users** and invite people as **Editors** (work on policies) or **Employees** (read, train, acknowledge)
-    2. Optionally organise employees into **Groups** (departments, teams, locations)
-    3. Go to **Portal** and switch the employee portal on — customise the welcome text and branding while you're there
-
-    Employees who sign in are taken straight to the portal, where they see the published boards assigned to them.
-  </Step>
-
-  <Step title="Run an acknowledgment campaign">
-    To collect signatures, go to **Acknowledgments** and click **Campaign**. Pick the boards to cover, choose a frequency (one-time, per version, or recurring), select the audience, and launch. Track progress from the campaign page.
+    Go to **Policies** > **Boards** tab and select **Board**. See [Policies and boards](/control/policies).
   </Step>
 </Steps>
 
-## Where to next
+<Tip>
+  You can open any page quickly with search. Press <kbd>⌘</kbd> <kbd>K</kbd> on Mac or <kbd>Ctrl</kbd> <kbd>K</kbd> on Windows and type the page name.
+</Tip>
 
-<CardGroup cols={2}>
-  <Card title="Boards" icon="table-columns" href="/create/boards">
-    Statuses, sharing, and branding.
-  </Card>
-  <Card title="Policies" icon="file-lines" href="/create/policies">
-    Authoring, versions, and approvals.
-  </Card>
-  <Card title="Acknowledgment campaigns" icon="signature" href="/train/acknowledgments">
-    Frequencies, audiences, and tracking.
-  </Card>
-  <Card title="Employee portal" icon="globe" href="/train/portal">
-    Set up the branded portal your employees see.
-  </Card>
-</CardGroup>
+## What to do next
+
+- Add the AI tools your company uses: [Tools](/control/tools).
+- Create your first guardrail: [Guardrails](/control/guardrails).
+- Assign AI training: [Training](/adopt/training).
+- Collect signatures on your policies: [Acknowledgment campaigns](/control/campaigns).
+- Adopt a framework such as the EU AI Act: [Compliance](/prove/compliance).

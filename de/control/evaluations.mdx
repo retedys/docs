@@ -1,0 +1,50 @@
+---
+title: "Evaluierungen"
+description: "Ein KI-Modell anhand eigener Kriterien testen, einmalig oder nach Zeitplan."
+---
+
+**In der App:** **Evaluierungen** in der Seitenleiste. Nur für Admins.
+
+Eine Evaluierung prüft die Antworten eines KI-Modells anhand von Kriterien, die Sie festlegen, zum Beispiel „Die Antwort enthält keine personenbezogenen Daten“. Sie führen sie einmalig oder nach Zeitplan aus und sehen die Bestehensquote im Zeitverlauf.
+
+Die Seite hat zwei Tabs: **Kriterien** und **Testläufe**.
+
+## Voraussetzung
+
+Sie brauchen ein Tool in [Tools](/de/control/tools) mit der Kategorie **Modelle & APIs** und einen auf dessen Tool-Seite verbundenen API-Schlüssel. Ohne diesen zeigt **Testlauf hinzufügen** den Hinweis **Verbinden Sie zuerst ein Tool.**
+
+## Kriterium hinzufügen
+
+1. Gehen Sie zu **Evaluierungen** > **Kriterien** und wählen Sie **Kriterium hinzufügen**.
+2. Wählen Sie den **Typ** und füllen Sie seine Felder aus:
+
+| Typ | Wie geprüft wird | Felder |
+| --- | --- | --- |
+| **Prüffrage** | Ein Modell liest die Antwort und entscheidet. | **Was soll der Prüfer prüfen?**, **Bestanden, wenn**, **Nicht bestanden, wenn** und optional **Nicht zutreffend, wenn** |
+| **Prüfung** | Ein integrierter Test: eine JSON-Struktur, ein Muster oder ein Textabgleich. | **Prompt** und **Muster** (Text, `/regex/` oder json) |
+| **Regel für Schritte** | Prüft, was ein Agent getan hat, zum Beispiel welches Tool er aufgerufen hat oder wie viele Schritte er brauchte. | **Prompt** und **Regel** |
+| **Code** | Ihre eigene Funktion. | **Code**. Er wird gespeichert, aber bei Durchläufen nicht ausgeführt. |
+
+3. Wählen Sie unter **In welche Kennzahl fließt das Ergebnis ein?** die Option **Fairness**, **Transparenz**, **Erklärbarkeit** oder **Bias**.
+4. Wählen Sie unter **Prüfer** das KI-Tool, das die Prüfung ausführt.
+5. Speichern Sie.
+
+Nicht zutreffende Ergebnisse werden bei der Bestehensquote nicht berücksichtigt.
+
+## Testlauf hinzufügen
+
+1. Gehen Sie zu **Evaluierungen** > **Testläufe** und wählen Sie **Testlauf hinzufügen**.
+2. Geben Sie einen **Name** ein und wählen Sie das **Tool**.
+3. Wählen Sie die **Kriterien**.
+4. Wählen Sie den **Zeitplan**: **Manuell**, **Täglich** oder **Wöchentlich**. Bei **Täglich** legen Sie die **Uhrzeit** fest, bei **Wöchentlich** **Tag** und **Uhrzeit**. Zeiten gelten in UTC.
+5. Speichern Sie.
+
+## Ausführen und Ergebnisse lesen
+
+- Um sofort auszuführen, öffnen Sie das Zeilenmenü und wählen **Ausführen**.
+- Die Liste zeigt **Bestehensquote**, **Letztes Ergebnis** und **Letzter Durchlauf**.
+- Öffnen Sie einen Testlauf, um **Frühere Durchläufe** zu sehen. Jedes Ergebnis lautet **Bestanden**, **Nicht bestanden**, **Nicht zutreffend** oder **Nicht unterstützt**.
+
+Die Ergebnisse erscheinen auch im Tab **Berichte** des Tools unter **Tools**.
+
+Um ein Kriterium oder einen Testlauf zu ändern oder zu entfernen, nutzen Sie **Bearbeiten** oder **Löschen** im Zeilenmenü.

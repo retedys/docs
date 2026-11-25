@@ -29,6 +29,7 @@ The public `/api/v1` surface includes these resource families:
 | Groups | Live |
 | AI tools & catalog | Live |
 | Guardrails & Browser Shield | Live (active subscription required) |
+| Training | Live (read-only) |
 
 > **Important:** Do not assume support for OAuth, webhooks, or idempotency keys on the REST API. Those behaviors are not documented because they are not currently implemented.
 
@@ -38,11 +39,11 @@ DocsOrb uses company-scoped API keys for external API access.
 
 | Detail | Behavior |
 |--------|----------|
-| Where keys are created | `Settings -> API Keys` in the DocsOrb app |
+| Where keys are created | **Developers** > **Create API key** in the DocsOrb app |
 | Key format | Keys are prefixed `do_live_` |
 | Visibility | Keys are shown only once at creation time |
-| Expiry | If left blank, the key has no expiry |
-| Revocation | Keys can be revoked or deleted in the settings UI |
+| Expiry | Choose a date, or **In 30 days**, **In 6 months**, **In 1 year** or **Unlimited** |
+| Revocation | Keys can be revoked or deleted in **Developers** > **Keys** |
 | Scope | Keys are company-scoped service account keys |
 | Logging | Successful and failed external API requests are logged for analytics |
 
@@ -76,6 +77,6 @@ curl -X GET "https://api.docsorb.com/api/v1/tasks" \
 
 ## Next steps
 
-- See `/api/authentication` for auth and key behavior.
-- See `/api/scopes` for the currently available scopes.
-- See `/api/tasks`, `/api/policies`, and the rest of the API section for endpoint references.
+- [Authentication](/api/authentication): auth and key behavior.
+- [Scopes](/api/scopes): the available scopes.
+- [Tasks](/api/tasks), [Policies](/api/policies) and the rest of the API section: endpoint references.

@@ -1,0 +1,89 @@
+---
+title: "Tools"
+description: "Eine Liste der KI-Tools Ihres Unternehmens führen: wer sie verantwortet und wofür sie genutzt werden dürfen."
+---
+
+**In der App:** **Tools** in der Seitenleiste. Nur für Admins.
+
+**Tools** ist Ihr KI-Inventar. Jedes Tool hat einen Status, einen Inhaber, Regeln dafür, welche Daten hinein dürfen, und seine Anwendungsfälle. Mitarbeitende sehen freigegebene Tools im Portal unter **Erlaubte KI**.
+
+## Tabs
+
+| Tab | Wofür |
+| --- | --- |
+| **Inventar** | Alle aktiven Tools. |
+| **Anwendungsfälle** | Wofür jedes Tool genutzt werden darf, mit Sensibilität und Risiko. |
+| **Archiviert** | Tools, die Sie nicht mehr nutzen. |
+| **Aktivität** | Änderungen an Tools. |
+
+## Tool hinzufügen
+
+1. Gehen Sie zu **Tools** und wählen Sie **KI-Tool hinzufügen**.
+2. Wählen Sie die Kategorie:
+   - **KI-Apps**: eigenständige Tools wie ChatGPT oder DeepL
+   - **KI in Software**: KI-Funktionen in Software, die Sie schon nutzen, etwa Copilot in Microsoft 365
+   - **Agenten**: KI, die Ihr Unternehmen selbst baut oder konfiguriert, etwa Custom GPTs oder KI-Schritte in Zapier
+   - **Modelle & APIs**: Modelle, die Ihre Entwickler nutzen, etwa die OpenAI API
+3. Geben Sie die Website-Adresse des Tools ein und wählen Sie **Abrufen**, oder wählen Sie ein Tool **aus dem Katalog**.
+4. Prüfen Sie die von DocsOrb ausgefüllten Angaben und speichern Sie.
+
+Tools aus dem DocsOrb-Katalog bringen Anbieterangaben bereits mit. Tools mit **Browser Shield bereit** kann [Browser Shield](/de/control/browser-shield) schützen.
+
+Tools lassen sich auch aus der [Erkennung](/de/control/discovery) und aus einem [Potenzial](/de/adopt/opportunities) hinzufügen.
+
+## Status
+
+| Status | Bedeutung |
+| --- | --- |
+| **Nicht geprüft** | Angelegt, aber noch nicht geprüft. |
+| **In Prüfung** | Wird geprüft. |
+| **Freigegeben** | Darf genutzt werden. Mitarbeitende sehen es unter **Erlaubte KI**. |
+| **Eingeschränkt** | Darf mit Einschränkungen genutzt werden. |
+| **Blockiert** | Nicht erlaubt. Browser Shield blockiert die Website. |
+| **Außer Betrieb** | Wird nicht mehr genutzt. |
+
+## Tool-Details
+
+Wählen Sie ein Tool, um es zu öffnen. Der Tab **Allgemein** enthält die wichtigsten Felder:
+
+- **Inhaber** und die **RACI**-Rollen: **Durchführend**, **Verantwortlich**, **Konsultiert**, **Informiert**. Sie können eine Person oder eine Gruppe zuweisen.
+- **Erlaubte Daten**: die sensibelsten Daten, die hinein dürfen: **Keine**, **Intern**, **Personenbezogen** oder **Sensibel**.
+- **Auftragsverarbeitungsvertrag (AVV/DPA)**: **Vorhanden**, **Nicht erforderlich**, **Fehlt** oder **Unbekannt**. Laden Sie das **AVV-Dokument** hoch.
+- **Datenstandort**: **EU**, **Außerhalb der EU** oder **Unbekannt**.
+- **Anbieter trainiert mit Daten**, **Rolle nach EU AI Act**, **Verknüpfte Schulung** und **Nächste Überprüfung**.
+
+Der zweite Tab enthält Felder für die Kategorie des Tools, zum Beispiel Tarif und SSO bei KI-Apps oder Autonomie und menschliche Prüfung bei Agenten.
+
+### Lücken
+
+DocsOrb markiert Tools mit **Kein Inhaber**, **Kein AVV / DPA**, **Daten außerhalb der EU** oder **Datenstandort unbekannt**. Mit dem Filter **Lücke** im Tab **Inventar** finden Sie diese. Sie erscheinen auch auf dem [Dashboard](/de/start/dashboard).
+
+## Risikoeinstufung (EU AI Act)
+
+Jedes Tool erhält über einige Fragen eine Risikoklasse:
+
+1. Könnte der Anwendungsfall Menschen manipulieren, Schwächen ausnutzen, Menschen sozial bewerten oder Biometrie auf verbotene Weise nutzen?
+2. Wird die KI für Entscheidungen über Menschen eingesetzt, etwa bei Einstellung, Kredit, Bildung oder Zugang zu grundlegenden Leistungen?
+3. Spricht ein Chatbot mit Personen außerhalb des Unternehmens, oder werden KI-Inhalte extern veröffentlicht?
+
+Das Ergebnis lautet **Verboten**, **Hoch**, **Transparenz**, **Minimal** oder **Rechtliche Prüfung nötig**. Bei **Hoch** zeigt DocsOrb die Checkliste **Hochrisiko-Pflichten** mit Feldern wie **Aufsichtsperson**, **Aufbewahrung der Protokolle (Monate)**, **Beschäftigte informiert am** und **Datenschutz-Folgenabschätzung (DSFA)**. Lautet das Ergebnis **Verboten**, schlägt DocsOrb **Tool blockieren** vor.
+
+## Anwendungsfälle
+
+Anwendungsfälle beschreiben, wofür ein Tool genutzt werden darf.
+
+1. Gehen Sie zu **Tools** > **Anwendungsfälle** und wählen Sie **Anwendungsfall hinzufügen**. Das geht auch im Tab **Anwendungsfälle** eines Tools.
+2. Wählen Sie das **KI-Tool**.
+3. Wählen Sie einen **Anwendungsfall aus Katalog**, um Sensibilität und Risiko vorzufüllen, oder **Benutzerdefiniert (ohne Katalog)**.
+4. Legen Sie **Datensensibilität** und Risiko fest und wählen Sie **Anwendungsfall speichern**.
+
+Anwendungsfälle sind **Ausstehend**, **Freigegeben** oder **Abgelehnt**. Mitarbeitende sehen freigegebene Anwendungsfälle im Portal neben dem jeweiligen Tool. Mit **Exportieren** laden Sie die gefilterte Liste herunter.
+
+## Tool archivieren oder löschen
+
+- **Archivieren**: Öffnen Sie im Tab **Inventar** das Zeilenmenü und wählen Sie **Archivieren**. Der Verlauf bleibt erhalten.
+- **Wiederherstellen** oder **Endgültig löschen**: Gehen Sie zum Tab **Archiviert** und nutzen Sie das Zeilenmenü. Löschen entfernt das Tool samt Verlauf und lässt sich nicht rückgängig machen.
+
+## Modelle: Evaluierungen und Berichte
+
+Bei Tools der Kategorie **Modelle & APIs** können Admins auf der Tool-Seite einen API-Schlüssel verbinden. Dann erscheinen zwei weitere Tabs: **Evaluierungen** und **Berichte**. Siehe [Evaluierungen](/de/control/evaluations).

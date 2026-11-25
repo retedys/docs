@@ -1,0 +1,82 @@
+---
+title: "API-Überblick"
+description: "Integrationen und Automatisierungen mit der externen DocsOrb-API bauen."
+---
+
+Die DocsOrb-API ist die externe API für Integrationen und Automatisierungen auf Unternehmensebene. Sie ist von den internen, sitzungsbasierten Routen von DocsOrb getrennt und richtet sich an technische Teams, die gegen Ihren DocsOrb-Arbeitsbereich entwickeln.
+
+## Basis-URL
+
+Nutzen Sie für alle Anfragen an die externe DocsOrb-API diese Basis-URL:
+
+```txt
+https://api.docsorb.com/api/v1
+```
+
+## Was heute verfügbar ist
+
+Die öffentliche Schnittstelle `/api/v1` umfasst diese Ressourcen:
+
+| Ressource | Status |
+|-----------|--------|
+| Aufgaben (Tasks) | Live |
+| Richtlinien-Boards | Live |
+| Richtlinien | Live |
+| Veröffentlichen von Richtlinienversionen | Live |
+| Bestätigungen | Live |
+| Benutzer | Live |
+| Rollen | Live |
+| Gruppen | Live |
+| KI-Tools & Katalog | Live |
+| Guardrails & Browser Shield | Live (aktives Abonnement erforderlich) |
+| Schulung | Live (nur lesend) |
+
+> **Wichtig:** Gehen Sie nicht davon aus, dass die REST-API OAuth, Webhooks oder Idempotenzschlüssel unterstützt. Diese sind nicht dokumentiert, weil sie derzeit nicht umgesetzt sind.
+
+## API-Schlüssel
+
+DocsOrb nutzt für den externen API-Zugriff API-Schlüssel, die an ein Unternehmen gebunden sind.
+
+| Detail | Verhalten |
+|--------|-----------|
+| Wo Schlüssel erstellt werden | **Entwickler** > **API-Schlüssel erstellen** in der DocsOrb-App |
+| Schlüsselformat | Schlüssel beginnen mit `do_live_` |
+| Sichtbarkeit | Schlüssel werden nur einmal beim Erstellen angezeigt |
+| Ablauf | Ein Datum wählen, oder **In 30 Tagen**, **In 6 Monaten**, **In 1 Jahr** oder **Unbegrenzt** |
+| Widerruf | Schlüssel lassen sich unter **Entwickler** > **Schlüssel** widerrufen oder löschen |
+| Geltungsbereich | Schlüssel sind Dienstkonto-Schlüssel eines Unternehmens |
+| Protokollierung | Erfolgreiche und fehlgeschlagene externe API-Anfragen werden für Analysen protokolliert |
+
+## Anfrage- und Antwort-Header
+
+### Anfrage-Header
+
+| Header | Wann erforderlich |
+|--------|-------------------|
+| `Authorization: Bearer <api_key>` | Bei jeder Anfrage |
+| `Content-Type: application/json` | Bei schreibenden Anfragen |
+
+### Antwort-Header
+
+| Header | Beschreibung |
+|--------|--------------|
+| `x-request-id` | Eindeutige Anfrage-ID, bei erfolgreichen und fehlgeschlagenen externen API-Anfragen |
+| `x-ratelimit-limit` | Aktuelle Obergrenze im aktiven Zeitfenster |
+| `x-ratelimit-remaining` | Verbleibende Anfragen im aktiven Zeitfenster |
+| `x-ratelimit-reset` | Sekunden bis zum Zurücksetzen des Zeitfensters |
+| `retry-after` | Sekunden bis zum nächsten Versuch nach einer `429`-Antwort |
+
+Rate-Limit-Header werden nach erfolgreicher Authentifizierung gesetzt. Nennen Sie die `x-request-id`, wenn Sie den DocsOrb-Support kontaktieren.
+
+## Kurzes Beispiel
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/tasks" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+## Nächste Schritte
+
+- [Authentifizierung](/de/api/authentication): Authentifizierung und Verhalten der Schlüssel.
+- [Scopes](/de/api/scopes): die verfügbaren Scopes.
+- [Aufgaben](/de/api/tasks), [Richtlinien](/de/api/policies) und die übrigen API-Seiten: Endpunkt-Referenzen.

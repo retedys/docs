@@ -1,0 +1,50 @@
+---
+title: "Browser Shield"
+description: "Die Browser-Erweiterung, die Guardrails auf KI-Websites durchsetzt und meldet, welche KI-Tools genutzt werden."
+---
+
+**In der App:** **Einstellungen** > **Browser Shield**. Nur für Admins.
+
+Browser Shield ist eine Erweiterung für Chromium-Browser wie Chrome und Edge. Sie erledigt zwei Dinge:
+
+- **Guardrails durchsetzen**: Sie prüft Prompts auf KI-Websites gegen Ihre durchgesetzten [Guardrails](/de/control/guardrails), bevor sie gesendet werden.
+- **KI-Tools finden**: Ist **KI-Erkennung** aktiv, gleicht sie besuchte Websites mit bekannten KI-Tools ab und meldet sie an die [Erkennung](/de/control/discovery). Seiteninhalte werden nie gelesen.
+
+## Browser Shield installieren
+
+1. Gehen Sie zu **Einstellungen** > **Browser Shield**.
+2. Wählen Sie **Erweiterung herunterladen**. Sie erhalten eine ZIP-Datei.
+3. Entpacken Sie die Datei.
+4. Öffnen Sie in Chrome `chrome://extensions`, schalten Sie den **Entwicklermodus** ein und wählen Sie **Entpackte Erweiterung laden**. Wählen Sie den entpackten Ordner.
+5. Wählen Sie in DocsOrb **Erneut prüfen**.
+
+Die Erweiterung verbindet sich selbst mit Ihrem Arbeitsbereich. Ein Token ist nicht nötig.
+
+<Note>
+  Für viele Rechner kann Ihre IT die Erweiterung mit einem Geräteverwaltungs-Tool installieren, über die Chrome- oder Edge-Richtlinie für zwangsinstallierte Erweiterungen.
+</Note>
+
+## Verbindungsstatus
+
+**Einstellungen** > **Browser Shield** zeigt einen dieser Zustände:
+
+| Zustand | Was zu tun ist |
+| --- | --- |
+| **Erweiterung nicht installiert** | Wie oben beschrieben installieren. |
+| **Erweiterung erkannt** | Sie verbindet sich gleich selbst. Mit **Verbinden** geht es sofort. |
+| **Verbunden** | Nichts. Sie sehen **Arbeitsbereich**, **Angemeldet als**, **Synchronisierte Guardrails** und **Zuletzt synchronisiert**. |
+| **Verbunden mit** einem anderen Arbeitsbereich | Wählen Sie **Zu diesem Arbeitsbereich wechseln**. |
+
+Um die Erweiterung von diesem Arbeitsbereich zu trennen, wählen Sie **Trennen**.
+
+## Voraussetzungen für den Schutz
+
+1. Legen Sie ChatGPT oder andere **Shield-fähige** Tools in [Tools](/de/control/tools) mit dem Status **Freigegeben** an.
+2. Erstellen Sie Guardrails für diese Tools und setzen Sie sie auf **Durchgesetzt**.
+3. Tools mit dem Status **Blockiert** lassen sich bei aktivem Browser Shield gar nicht öffnen.
+
+Unter **Abdeckung** zeigt jedes Tool **Geschützt**, **Teilweise** oder **Nicht geschützt**.
+
+## KI-Erkennung
+
+Schalten Sie **KI-Erkennung** auf derselben Seite ein oder aus. Ist sie aktiv, erscheinen Funde unter **Erkennung** > **AI Radar** mit der Quelle **Browser**.

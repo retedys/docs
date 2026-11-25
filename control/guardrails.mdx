@@ -1,0 +1,98 @@
+---
+title: "Guardrails"
+description: "Set rules for what may go into AI tools and what may come out."
+---
+
+**In the app:** **Guardrails** in the sidebar. Admins only.
+
+A guardrail is a set of checks that runs when someone uses an AI tool. For example, it can block a prompt that contains customer personal data. Guardrails are applied by [Browser Shield](/control/browser-shield) and by AI clients connected over MCP, the SDK or the API. See [Connect guardrails](/control/connect-guardrails).
+
+The page has two tabs: **Logs** (opens first) and **Guardrails**.
+
+## Create a guardrail
+
+1. Go to **Guardrails** and select **Create guardrail**.
+2. Choose how to start:
+   - **Create blank**: you add the checks yourself.
+   - **Create from framework**: start from a framework you adopted in [Compliance](/prove/compliance). The framework's controls are added for you.
+3. Enter a **Name** and an optional **Description**. For **Create from framework**, choose the **Framework**.
+4. Select **Create guardrail**.
+
+The guardrail opens. It starts as **Draft**, so it is not applied yet.
+
+## Set up the checks
+
+Open the guardrail and go to the **Rules** tab. Changes are saved automatically.
+
+### Detections
+
+Turn on the checks this guardrail runs:
+
+| Detection | What it catches |
+| --- | --- |
+| **Jailbreak** | Attempts to make the AI ignore its rules. |
+| **Indirect Prompt Injection** | Hidden instructions in documents or web pages that the AI reads. |
+| **Sensitive Data** | Personal data, credentials and secrets. Choose the types under **Sensitive data types**. |
+| **Blocklist** | Words you do not allow. Choose built-in categories and severity under **Predefined high-risk terms**, and add your own under **Organization-specific terms**. |
+
+### Where and how it acts
+
+For each detection, choose the **Intervention points**:
+
+| Point | When the check runs |
+| --- | --- |
+| **User input** | Before the prompt goes to the AI. |
+| **Tool call** | Before the AI calls a tool. |
+| **Tool response** | When a tool answers the AI. |
+| **AI Output** | Before the AI answer is shown. |
+
+Then choose the **Action**: **Block & Log**, **Log only** or **Allow**. Select **Use same action for all** or **Customize per point**.
+
+### Framework and controls
+
+Under **Framework**, you can apply a framework to the guardrail. The **Controls** list then shows which regulatory controls the guardrail covers. These controls show the guardrail as evidence in [Compliance](/prove/compliance). Applying a framework replaces the current detections.
+
+## Link policies
+
+Go to the **Policies** tab of the guardrail.
+
+1. Turn on the published policies that this guardrail enforces.
+2. DocsOrb turns the policy text into rules. They appear under **Translated guardrail rules**.
+3. Choose the intervention points and action for these rules.
+
+Select **Refresh** on a policy to translate it again after you changed it. Only policies on published boards can be linked.
+
+## Choose which tools it covers
+
+Go to the **Scope** tab. Under **Applies to**, choose **All AI Tools** or **Selected tools**. With **Selected tools**, pick tools from your inventory. **Add Shield-ready tools** adds every tool that Browser Shield can protect.
+
+## Turn the guardrail on
+
+At the top of the guardrail page, change the status:
+
+| Status | Meaning |
+| --- | --- |
+| **Draft** | Not applied. |
+| **Enforced** | Applied everywhere the guardrail is connected. |
+| **Paused** | Not applied. Settings are kept. |
+
+To rename the guardrail or change its description, select the pencil icon next to the name.
+
+## Archive, restore or delete
+
+On **Guardrails** > **Guardrails**, open the row menu:
+
+- **Archive**: the guardrail stops being applied and is no longer sent to connected clients.
+- Filter by **Archived** to find it again, then select **Restore** (it returns to its previous status) or **Delete permanently**.
+
+## Logs
+
+**Guardrails** > **Logs** shows every guardrail event: time, user, outcome, guardrail, control or risk, AI tool and message.
+
+- Filter by **Date range**, **Outcome**, **Guardrail**, **User**, **AI tool** and **Risk type**.
+- Outcomes are **Blocked**, **Allowed**, **Logged** and **Approval Required**.
+- **False block** marks events that a user reported as wrongly blocked.
+
+To download events as a CSV file, go to [Reports](/prove/reports) and use **Guardrail events**.
+
+The **Logs** tab inside a single guardrail shows changes to that guardrail's settings.

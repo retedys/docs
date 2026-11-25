@@ -1,0 +1,48 @@
+---
+title: "Entwickler"
+description: "API-Schlüssel erstellen, KI-Clients verbinden und verbundene Apps ansehen."
+---
+
+**In der App:** **Entwickler** in der Seitenleiste. Nur für Admins.
+
+Die Seite hat drei Tabs:
+
+| Tab | Wofür |
+| --- | --- |
+| **Verbinden** | Guardrails über MCP, SDK, API oder Browser Shield verbinden. Siehe [Guardrails verbinden](/de/control/connect-guardrails). |
+| **Schlüssel** | API-Schlüssel erstellen und verwalten. |
+| **Apps** | Über MCP verbundene KI-Clients. |
+
+Mit **Hilfe-Dokumentation** oben öffnen Sie diese Hilfe. Für Entwickler gibt es die [API-Referenz](/de/api/overview).
+
+## API-Schlüssel erstellen
+
+1. Gehen Sie zu **Entwickler** und wählen Sie **API-Schlüssel erstellen**.
+2. Geben Sie einen **Name (nur intern)** ein.
+3. Wählen Sie unter **Läuft ab am** ein Datum oder **In 30 Tagen**, **In 6 Monaten**, **In 1 Jahr** oder **Unbegrenzt**.
+4. Wählen Sie unter **Scope** eine Vorlage: **DocsOrb SDK**, **Nur lesen**, **Lesen und schreiben** oder **Vollzugriff**. Unter **Erweitert** wählen Sie einzelne Scopes. Siehe [Scopes](/de/api/scopes).
+5. Wählen Sie **Schlüssel erstellen**.
+
+In **Mit Ihrem Entwickler teilen** wählen Sie:
+
+- einen einmaligen sicheren Link, der 24 Stunden gültig ist, oder
+- **Schlüssel direkt kopieren**.
+
+Der Schlüssel wird nur einmal angezeigt. Wenn Sie ihn verlieren, erstellen Sie einen neuen und widerrufen den alten.
+
+## Schlüssel verwalten
+
+Gehen Sie zu **Entwickler** > **Schlüssel**.
+
+- Die Karten oben zeigen **Anfragen (30 T.)**, **Erfolgsquote (30 T.)** und **Ratenbegrenzungen (30 T.)**.
+- Filtern Sie die Liste nach Status: **Aktiv**, **Widerrufen** oder **Abgelaufen**.
+- Öffnen Sie das Zeilenmenü:
+  - **Ansehen**: Scopes, letzte Nutzung und Anzahl der Anfragen. Der Tab **Analysen** zeigt die Nutzung im Zeitverlauf.
+  - **Widerrufen**: Der Schlüssel funktioniert sofort nicht mehr und lässt sich nicht reaktivieren.
+  - **Löschen**: entfernt den Schlüssel und seine Scopes. Anfrageprotokolle bleiben für die Analyse erhalten.
+
+## Verbundene Apps
+
+Gehen Sie zu **Entwickler** > **Apps**. **Verbundene MCP-Apps** listet jeden über MCP verbundenen KI-Client, wer ihn verbunden hat und wann er zuletzt genutzt wurde.
+
+Mit **Zugriff widerrufen** trennen Sie eine App. Sie verliert sofort den Zugriff auf Guardrails. Die Person kann sie später erneut verbinden.

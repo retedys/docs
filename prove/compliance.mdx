@@ -1,0 +1,69 @@
+---
+title: "Compliance"
+description: "Choose the frameworks that apply to you, track their controls and link evidence."
+---
+
+**In the app:** **Compliance** in the sidebar. Admins only.
+
+Compliance shows how your company meets AI regulations and standards, such as the EU AI Act. A **framework** is a regulation or standard. Its **requirements** map to **controls**: the things your company does to meet them. You link **evidence** to each control.
+
+The page has three tabs: **Controls**, **Frameworks** and **Context**.
+
+## 1. Set your company context
+
+Start here. Your answers decide which controls apply to you.
+
+1. Go to **Compliance** > **Context**.
+2. Answer the questions, for example: how your company uses AI (**We use AI from other companies**, **We build or train our own**, or **Both**), whether you operate in the EU, and whether the AI processes personal data.
+3. Select **Update answers** to change them later.
+
+The **Statement of Applicability** below lists each AI control, whether it **Applies**, and the **Reason**. To override one, select it, mark it and save. Select **Use derived** to go back to the automatic value.
+
+## 2. Adopt a framework
+
+1. Go to **Compliance** > **Frameworks**.
+2. Find the framework. Use the search and the filters for status and jurisdiction.
+3. Open its menu and select **Adopt framework**. Or select **View coverage** to look at it first, then select **Adopt**.
+
+The framework's AI controls are added to the **Controls** tab. Frameworks marked **License required** need an extra license. Select **Unlock** to request it.
+
+On the framework page you can:
+
+- see each **Requirement** with its status: **Covered**, **Implemented**, **In progress**, **Gap** or **Out of AI scope**
+- **Exclude** a requirement that does not apply, or **Include** it again
+- select **Adopt remaining** to add controls that are not adopted yet
+- select **Un-adopt** to remove the framework. Controls that only this framework uses are deleted, including their evidence and progress. Controls shared with other adopted frameworks stay.
+
+## 3. Work on controls
+
+Go to **Compliance** > **Controls**. Each row shows **Effectiveness**, **Control**, **Domain**, **Regulations** and **Status**. The line above the table tells you how many AI controls still need work.
+
+Select **Show non-AI controls** to also see controls that DocsOrb does not run, for the full picture of a regulation.
+
+Open a control to set:
+
+| Field | Values |
+| --- | --- |
+| Status | **Not implemented**, **Partial**, **Implemented**, **Verified** |
+| **Enforcement** | **Documented**, **Communicated**, **Monitored**, **Enforced**, **Verified** |
+| **Owner** | A person in your company |
+| **Review frequency** | How often to check it |
+| **Maturity** and **Notes** | Free description |
+
+**Mapped requirements** shows which framework requirements this control covers.
+
+## 4. Link evidence
+
+1. Open a control.
+2. Under **Evidence**, select **Add evidence**.
+3. Choose the **Evidence type**: **Policy**, **Acknowledgment campaign**, **Training**, **Guardrail**, **Guardrail detection** or **Manual file / link**.
+4. Choose the **Source**, or for a manual file enter the **File name** and an optional **Link** and **Description**.
+5. Save.
+
+Linked policies, campaigns, training and guardrails update live. **Computed effectiveness** shows how many evidence sources are healthy, for example when a campaign has a high signature rate.
+
+Guardrails created **from framework** link to controls automatically. See [Guardrails](/control/guardrails).
+
+## Export for an audit
+
+Go to [Reports](/prove/reports) and download the **Audit pack**.

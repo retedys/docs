@@ -1,0 +1,296 @@
+---
+title: "Aufgaben-API"
+description: "Referenz der Aufgaben-Endpunkte (Tasks) der DocsOrb-API."
+---
+
+Aufgaben (Tasks) sind Arbeitsaufträge eines Unternehmens, zum Beispiel für Richtlinien-Prüfungen und allgemeine Abläufe.
+
+## Aufgabenobjekt
+
+| Feld | Typ | Hinweise |
+|-------|------|-------|
+| `id` | string | Aufgaben-ID |
+| `company_id` | string | Unternehmens-ID |
+| `title` | string | Titel der Aufgabe |
+| `description` | string oder null | Beschreibung der Aufgabe |
+| `type` | string | Beispiel: `manual`, `policy_review` |
+| `status` | string | Beispiel: `pending`, `completed` |
+| `priority` | string | Beispiel: `low`, `medium`, `high` |
+| `assigned_to` | string oder null | Auth-Benutzer-ID |
+| `assigned_by` | string oder null | ID der zuweisenden Person, falls vorhanden |
+| `assignee_id` | string oder null | DocsOrb-Mitglieds-ID |
+| `section_id` | string oder null | ID des zugehörigen Abschnitts |
+| `reference_type` | string oder null | Typ der externen Referenz |
+| `reference_id` | string oder null | ID der externen Referenz |
+| `due_date` | string oder null | ISO-Zeitstempel |
+| `completed_at` | string oder null | ISO-Zeitstempel |
+| `created_at` | string | ISO-Zeitstempel |
+| `updated_at` | string | ISO-Zeitstempel |
+| `object_number` | number | Lesbare laufende Nummer |
+| `linked_policy_id` | string oder null | ID der verknüpften Richtlinie |
+| `linked_policy_name` | string oder null | Name der verknüpften Richtlinie |
+| `linked_template_id` | string oder null | ID der verknüpften Vorlage |
+| `linked_template_name` | string oder null | Name der verknüpften Vorlage |
+| `linked_template_type` | string oder null | Typ der verknüpften Vorlage |
+
+## Aufgaben auflisten
+
+`GET /tasks`
+
+Erforderlicher Scope: `tasks.read`
+
+Gibt die Aufgaben des aufrufenden Unternehmens zurück, neueste zuerst nach `created_at`.
+
+### Query-Parameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `status` | string | Nein | Nach Aufgabenstatus filtern |
+| `section_id` | string | Nein | Nach Abschnitts-ID filtern |
+| `assigned_to` | string | Nein | Nach Auth-Benutzer-ID filtern |
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/tasks?status=pending" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "tasks": [
+    {
+      "id": "uuid",
+      "company_id": "uuid",
+      "title": "Review handbook update",
+      "description": "Follow up with legal",
+      "type": "manual",
+      "status": "pending",
+      "priority": "medium",
+      "assigned_to": "auth-user-uuid",
+      "assigned_by": null,
+      "assignee_id": "org-member-uuid",
+      "section_id": null,
+      "reference_type": null,
+      "reference_id": null,
+      "due_date": "2026-04-20T00:00:00.000Z",
+      "completed_at": null,
+      "created_at": "2026-04-09T10:00:00.000Z",
+      "updated_at": "2026-04-09T10:00:00.000Z",
+      "object_number": 42,
+      "linked_policy_id": null,
+      "linked_policy_name": null,
+      "linked_template_id": null,
+      "linked_template_name": null,
+      "linked_template_type": null
+    }
+  ]
+}
+```
+
+## Einzelne Aufgabe abrufen
+
+`GET /tasks/{taskId}`
+
+Erforderlicher Scope: `tasks.read`
+
+Gibt eine Aufgabe anhand ihrer ID zurück. Antwortet mit `404`, wenn die Aufgabe nicht existiert.
+
+### Pfadparameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `taskId` | string | Ja | Aufgaben-ID |
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/tasks/task_uuid" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "task": {
+    "id": "uuid",
+    "company_id": "uuid",
+    "title": "Review handbook update",
+    "description": "Follow up with legal",
+    "type": "manual",
+    "status": "pending",
+    "priority": "medium",
+    "assigned_to": "auth-user-uuid",
+    "assigned_by": null,
+    "assignee_id": "org-member-uuid",
+    "section_id": null,
+    "reference_type": null,
+    "reference_id": null,
+    "due_date": null,
+    "completed_at": null,
+    "created_at": "2026-04-09T10:00:00.000Z",
+    "updated_at": "2026-04-09T10:00:00.000Z",
+    "object_number": 42,
+    "linked_policy_id": null,
+    "linked_policy_name": null,
+    "linked_template_id": null,
+    "linked_template_name": null,
+    "linked_template_type": null
+  }
+}
+```
+
+## Aufgabe erstellen
+
+`POST /tasks`
+
+Erforderlicher Scope: `tasks.write`
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `title` | string | Ja | Titel der Aufgabe |
+| `description` | string | Nein | Beschreibung der Aufgabe |
+| `type` | string | Nein | Standard: `manual` |
+| `status` | string | Nein | Standard: `pending` |
+| `priority` | string | Nein | Standard: `medium` |
+| `assigned_to` | string | Nein | Auth-Benutzer-ID |
+| `assignee_id` | string | Nein | DocsOrb-Mitglieds-ID |
+| `section_id` | string | Nein | ID des zugehörigen Abschnitts |
+| `reference_type` | string | Nein | Typ der externen Referenz |
+| `reference_id` | string | Nein | ID der externen Referenz |
+| `due_date` | string | Nein | ISO-Zeitstempel |
+
+> **Wichtig:** Beim Erstellen über die externe API ist eine zuständige Person Pflicht. Geben Sie `assigned_to` oder `assignee_id` an.
+>
+> Sind beide angegeben, hat `assignee_id` Vorrang. `assignee_id` muss die ID eines aktiven DocsOrb-Mitglieds des Unternehmens sein. `assigned_to` sollte eine Auth-Benutzer-ID sein.
+
+Antwortet mit `201 Created`.
+
+### Beispielanfrage
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/tasks" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Review handbook update",
+    "description": "Follow up with legal",
+    "priority": "high",
+    "assignee_id": "org-member-uuid",
+    "due_date": "2026-04-20T00:00:00.000Z"
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "task": {
+    "id": "uuid",
+    "company_id": "uuid",
+    "title": "Review handbook update",
+    "description": "Follow up with legal",
+    "type": "manual",
+    "status": "pending",
+    "priority": "high",
+    "assigned_to": "auth-user-uuid",
+    "assigned_by": null,
+    "assignee_id": "org-member-uuid",
+    "section_id": null,
+    "reference_type": null,
+    "reference_id": null,
+    "due_date": "2026-04-20T00:00:00.000Z",
+    "completed_at": null,
+    "created_at": "2026-04-09T10:00:00.000Z",
+    "updated_at": "2026-04-09T10:00:00.000Z",
+    "object_number": 43,
+    "linked_policy_id": null,
+    "linked_policy_name": null,
+    "linked_template_id": null,
+    "linked_template_name": null,
+    "linked_template_type": null
+  }
+}
+```
+
+## Aufgabe ändern
+
+`PATCH /tasks/{taskId}`
+
+Erforderlicher Scope: `tasks.write`
+
+### Erlaubte Felder
+
+| Feld |
+|-------|
+| `title` |
+| `description` |
+| `status` |
+| `priority` |
+| `section_id` |
+| `assigned_to` |
+| `assignee_id` |
+| `due_date` |
+| `reference_type` |
+| `reference_id` |
+
+### Verhalten
+
+- Wird `status` auf `completed` gesetzt, setzt DocsOrb `completed_at` automatisch.
+- Wechselt `status` von `completed` weg, leert DocsOrb `completed_at`.
+- Werden keine gültigen Felder übergeben, antwortet die API mit `400 Bad Request`.
+
+### Beispielanfrage
+
+```bash
+curl -X PATCH "https://api.docsorb.com/api/v1/tasks/task_uuid" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "completed",
+    "priority": "low"
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "task": {
+    "id": "uuid",
+    "status": "completed",
+    "completed_at": "2026-04-09T10:10:00.000Z"
+  }
+}
+```
+
+## Aufgabe löschen
+
+`DELETE /tasks/{taskId}`
+
+Erforderlicher Scope: `tasks.delete`
+
+### Verhalten
+
+- Antwortet bei Erfolg mit `{ "success": true }`.
+- Antwortet mit `404 Not Found`, wenn die Aufgabe nicht existiert.
+
+### Beispielanfrage
+
+```bash
+curl -X DELETE "https://api.docsorb.com/api/v1/tasks/task_uuid" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "success": true
+}
+```

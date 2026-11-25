@@ -1,0 +1,50 @@
+---
+title: "Evaluations"
+description: "Test an AI model against your own criteria, once or on a schedule."
+---
+
+**In the app:** **Evaluations** in the sidebar. Admins only.
+
+An evaluation checks the answers of an AI model against criteria you define, for example "the answer does not include personal data". You run it once or on a schedule and see the pass rate over time.
+
+The page has two tabs: **Criteria** and **Trial Runs**.
+
+## Before you start
+
+You need a tool in [Tools](/control/tools) with the category **Models & APIs**, and an API key connected on that tool's page. Without it, **Add trial run** shows **Connect a tool first.**
+
+## Add a criterion
+
+1. Go to **Evaluations** > **Criteria** and select **Add criterion**.
+2. Choose the **Type** and fill in its fields:
+
+| Type | How it checks | Fields |
+| --- | --- | --- |
+| **Judge question** | A model reads the answer and decides. | **What should the judge check?**, **It passes when**, **It fails when**, and optionally **It does not apply when** |
+| **Check** | A built-in test: a JSON shape, a pattern or a text match. | **Prompt** and **Pattern** (text, `/regex/` or json) |
+| **Rule on steps** | Checks what an agent did, for example which tool it called or how many steps it took. | **Prompt** and **Rule** |
+| **Code** | Your own function. | **Code**. It is stored, but runs do not execute it. |
+
+3. Under **Result feeds into which metric**, choose **Fairness**, **Transparency**, **Explainability** or **Bias**.
+4. Under **Judge**, choose the AI tool that runs the check.
+5. Save.
+
+Results that do not apply are left out of the pass rate.
+
+## Add a trial run
+
+1. Go to **Evaluations** > **Trial Runs** and select **Add trial run**.
+2. Enter a **Name** and choose the **Tool**.
+3. Select the **Criteria** to use.
+4. Choose the **Schedule**: **Manual**, **Daily** or **Weekly**. For **Daily**, set the **Time**. For **Weekly**, set the **Day** and **Time**. Times are in UTC.
+5. Save.
+
+## Run and read results
+
+- To run now, open the row menu and select **Run**.
+- The list shows **Pass rate**, **Last result** and **Last run**.
+- Open a trial run to see **Previous runs**. Each result is **Pass**, **Fail**, **Does not apply** or **Unsupported**.
+
+Results also show on the tool's **Reports** tab in **Tools**.
+
+To change or remove a criterion or trial run, use **Edit** or **Delete** in the row menu.

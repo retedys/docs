@@ -1,0 +1,62 @@
+---
+title: "Benutzer"
+description: "Personen einladen, aus Ihrem Verzeichnis synchronisieren, ändern oder entfernen."
+---
+
+**In der App:** **Benutzer** > Tab **Benutzer**. Nur für Admins.
+
+**Benutzer** hat drei Tabs: **Benutzer**, **Gruppen** und **Rollen**. Diese Seite beschreibt den Tab **Benutzer**. Die anderen finden Sie unter [Rollen und Gruppen](/de/admin/roles-and-groups).
+
+Der Tab **Benutzer** listet **Bearbeiter** und **Mitarbeiter** in zwei Abschnitten, jeweils mit eigener Suche.
+
+## Eine Person einladen
+
+1. Gehen Sie zu **Benutzer** > Tab **Benutzer**.
+2. Wählen Sie **Bearbeiter**, um jemanden einzuladen, der Richtlinien verwaltet, oder **Mitarbeiter** für jemanden, der sie liest und unterschreibt.
+3. Geben Sie die **E-Mail** ein, prüfen Sie die **Rolle** und wählen Sie **Einladung senden**.
+
+Die Person erhält eine E-Mail. Bis sie annimmt, lautet ihr Status **Einladung gesendet**. Läuft die Einladung ab, steht dort **Einladung abgelaufen**. Nach dem Beitritt lautet er **Benutzer registriert**.
+
+Um eine Einladung zurückzuziehen, öffnen Sie das Zeilenmenü und wählen **Einladung widerrufen**.
+
+## Personen aus einem Verzeichnis synchronisieren
+
+Nutzen Sie die Karten oben im Tab **Benutzer**.
+
+| Karte | Wofür |
+| --- | --- |
+| **DocsOrb-Benutzer** | Personen, die Sie in DocsOrb einladen und verwalten. |
+| **Identitätsanbieter** | Microsoft Entra ID, Okta oder Google Workspace. |
+| **Eigener OIDC-Anbieter** | Jeder andere OpenID-Connect-Anbieter. |
+
+### Verzeichnis verbinden
+
+1. Wählen Sie die Karte **Identitätsanbieter** und den Anbieter.
+2. Melden Sie sich an:
+   - **Microsoft Entra ID** und **Google Workspace**: mit einem Admin-Konto anmelden und den Zugriff bestätigen.
+   - **Okta**: **Okta-Domain** und **API-Token** eingeben.
+   - **Eigener OIDC-Anbieter**: Karte **Eigener OIDC-Anbieter** wählen und **Aussteller-URL**, **Client-ID** und **Client-Secret** eingeben.
+
+### Personen aus dem Verzeichnis hinzufügen
+
+1. Öffnen Sie den verbundenen Anbieter und wählen Sie **Synchronisieren**. DocsOrb lädt das aktuelle Verzeichnis. Noch wird niemand hinzugefügt.
+2. Suchen und wählen Sie die Personen aus. Sie können bis zu 200 auf einmal hinzufügen. Die Liste zeigt die ersten 2.000 Personen.
+3. Wählen Sie unter **Rolle auswählen** die Rolle, die sie bei der ersten Anmeldung erhalten.
+4. Schalten Sie **Einladungs-E-Mail senden** ein oder aus.
+5. Wählen Sie **Einladungen senden**.
+
+Jede Person zeigt **Nicht hinzugefügt**, **Hinzugefügt** oder **Angenommen**. Wählen Sie erneut **Synchronisieren**, um neue Personen zu übernehmen.
+
+Um die Synchronisierung zu beenden, wählen Sie **Trennen**. Bereits hinzugefügte Personen und ausstehende Einladungen bleiben.
+
+## Namen oder Rolle ändern
+
+1. Öffnen Sie das Zeilenmenü und wählen Sie **Bearbeiten**.
+2. Ändern Sie in **Mitglied bearbeiten** Namen oder Rolle und speichern Sie.
+
+## Person entfernen
+
+1. Öffnen Sie das Zeilenmenü und wählen Sie **Entfernen**.
+2. Bestätigen Sie.
+
+DocsOrb entfernt dabei auch Board-Freigaben, Gruppenmitgliedschaften und Richtlinien-Zuständigkeiten der Person. Das lässt sich nicht rückgängig machen.

@@ -3,7 +3,7 @@ title: "Authentication"
 description: "Authenticate external API requests with a company-scoped API key."
 ---
 
-The DocsOrb API authenticates requests with a company-scoped API key created in the DocsOrb app under `Settings -> API Keys`. Keys are prefixed `do_live_`.
+The DocsOrb API authenticates requests with a company-scoped API key created in the DocsOrb app under **Developers** > **Create API key**. Keys are prefixed `do_live_`.
 
 ## Authenticate requests
 
@@ -23,10 +23,10 @@ curl -X GET "https://api.docsorb.com/api/v1/tasks" \
 | Behavior | Details |
 |----------|---------|
 | Key type | Company-scoped service account key |
-| Creation location | `Settings -> API Keys` |
+| Creation location | **Developers** > **Create API key** |
 | One-time visibility | The key value is shown only once at creation time |
-| Expiry | Leaving expiry blank creates a key with no expiry |
-| Rotation | Revoke or delete keys from the settings UI |
+| Expiry | Choose a date or **Unlimited** when you create the key |
+| Rotation | Revoke or delete keys in **Developers** > **Keys** |
 
 > **Important:** Store API keys securely. If you lose the key value after creation, create a new key and revoke the old one.
 

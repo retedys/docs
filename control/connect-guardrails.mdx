@@ -1,0 +1,56 @@
+---
+title: "Connect guardrails"
+description: "Apply your guardrails in AI clients over MCP, the SDK, the API or Browser Shield."
+---
+
+**In the app:** **Developers** > **Connect** tab. You can also select **Connect** at the top of **Guardrails**. Admins only.
+
+Guardrails only take effect where they are connected. Choose one or more of these methods.
+
+| Method | Use it for |
+| --- | --- |
+| **MCP** | AI assistants and coding tools such as Claude, ChatGPT, Cursor or VS Code. |
+| **SDK** | Your own apps written in JavaScript or TypeScript. |
+| **API** | Any other system. You export guardrails and send events back. |
+| **Browser Shield** | AI websites that people open in Chrome or Edge. |
+
+## MCP
+
+1. Go to **Developers** > **Connect** and select **MCP**.
+2. Pick your client: **Cursor**, **VS Code**, **Claude Code**, **Claude Desktop**, **Codex CLI**, **Gemini CLI**, **Windsurf**, **ChatGPT** or **Other**.
+3. Follow the step shown for that client:
+   - Select **Add to** followed by the client name, for example **Add to Cursor**, to install in one click, or
+   - **Copy command** and run it in a terminal, or
+   - **Copy configuration** and paste it into the client's MCP settings.
+
+If the button does not open your client, select **Copy MCP URL** and add it by hand.
+
+The first time the client uses DocsOrb, it asks you to connect. You sign in and approve the permissions in the browser. You do not need an API key.
+
+To see or remove connected clients, go to **Developers** > **Apps**. Select **Revoke access** to disconnect a client.
+
+## SDK
+
+1. Go to **Developers** > **Connect** and select **SDK**.
+2. Select **Create API key**. The key gets the scope it needs.
+3. Install the package and create a client. Copy the code from the app so the address is right for your workspace.
+
+```bash
+pnpm add @docsorb/sdk
+```
+
+```ts
+import { createClient } from "@docsorb/sdk"
+
+const docsorb = createClient("https://sdk.docsorb.com", key)
+```
+
+## API
+
+1. Go to **Developers** > **Connect** and select **API**.
+2. Select **Create API key**. The key gets the scopes `guardrails.read` and `guardrails.events.write`.
+3. Use the API to export active guardrails and send events back. See [Guardrails and Browser Shield API](/api/guardrails-and-shield).
+
+## Browser Shield
+
+Select **Browser Shield** to download the extension and connect it to this workspace. See [Browser Shield](/control/browser-shield).

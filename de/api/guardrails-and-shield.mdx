@@ -1,0 +1,193 @@
+---
+title: "Guardrails- und Browser-Shield-API"
+description: "Guardrails exportieren, Inhalte prüfen, bereinigen und anonymisieren und erkannte KI-Tools melden."
+---
+
+Diese Endpunkte setzen [Guardrails](/de/control/guardrails) durch und versorgen das AI Radar in der [Erkennung](/de/control/discovery). Sie werden vor allem von der Browser-Shield-Erweiterung genutzt und stehen auch eigenen Enforcement-Integrationen offen.
+
+> **Wichtig:** Alle Endpunkte auf dieser Seite erfordern ein **aktives DocsOrb-Abonnement**. Ohne Abonnement antworten sie mit `403 Forbidden` und dem Fehlercode `subscription_required`.
+
+## Guardrails exportieren
+
+`GET /guardrails`
+
+Erforderlicher Scope: `guardrails.read`
+
+Gibt die aktiven Guardrails des Unternehmens mit ihren Kontrollen, verknüpften KI-Tools und Richtlinien zurück. Die Felder in diesem Export sind in camelCase (zum Beispiel `scopeMode`, `aiTools`, `linkedPolicies`).
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/guardrails" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "guardrails": [
+    {
+      "id": "guardrail_7f3e2a10-8c44-4b6e-9d20-1f5b6a7c8d9e",
+      "name": "No customer data in public AI tools",
+      "scopeMode": "linked_tools",
+      "aiTools": ["tool_5c2b0a17-9f6e-4a83-8f0f-4a2c1d9e7b21"],
+      "controls": [],
+      "linkedPolicies": []
+    }
+  ],
+  "exportedAt": "2026-08-10T12:00:00.000Z"
+}
+```
+
+## Guardrail-Ereignis erfassen
+
+`POST /guardrail-events`
+
+Erforderlicher Scope: `guardrails.events.write`
+
+Erfasst ein Enforcement-Ereignis. Ereignisse erscheinen unter **Guardrails** > **Protokolle**. Feldnamen werden in camelCase oder snake_case akzeptiert.
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `guardrailId` | string | Nein | Ausgelöste Guardrail |
+| `controlId` | string | Nein | Bestimmte Kontrolle |
+| `aiToolId` | string | Nein | Beteiligtes KI-Tool |
+| `riskType` | string | Nein | Risikoeinstufung |
+| `interventionPoint` | string | Nein | Wo eingegriffen wurde |
+| `outcome` | string | Nein | `blocked`, `allowed`, `approval_required`, `logged` (Standard) oder `error` |
+| `actionTaken` | string | Nein | `block`, `require_approval`, `log_only` (Standard), `allow` oder `error` |
+| `message` | string | Nein | Lesbarer Kontext |
+| `actorMetadata`, `deviceMetadata`, `sessionMetadata`, `requestMetadata` | JSON | Nein | Kontextobjekte |
+| `occurredAt` | string | Nein | ISO-Zeitstempel |
+
+Antwortet mit `201 Created` und `{ "event": { ... } }`.
+
+## Inhalte gegen Guardrails prüfen
+
+`POST /guardrails/evaluate`
+
+Erforderlicher Scope: `shield.evaluate`
+
+Prüft einen Inhalt gegen die aktiven Guardrails des Unternehmens und gibt die Entscheidung zurück. Dabei wird ein Enforcement-Ereignis erfasst.
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `content` | string | Ja | Der zu prüfende Inhalt |
+| `interventionPoint` | string | Nein | `user_input` (Standard), `tool_call`, `tool_response` oder `output` |
+| `aiToolId` | string | Nein | KI-Tool-Kontext |
+| `catalogToolSlug` | string | Nein | Katalog-Tool-Kontext |
+| `locale` | string | Nein | Sprache für Meldungen an Benutzer |
+
+### Beispielantwort
+
+```json
+{
+  "allowed": false,
+  "outcome": "blocked",
+  "actionTaken": "block",
+  "interventionPoint": "user_input",
+  "matches": [],
+  "evaluatedAt": "2026-08-10T12:00:00.000Z",
+  "userMessage": "This content is blocked by your company's AI policy.",
+  "linkedPolicies": [],
+  "eventId": "event_9a1b2c3d-4e5f-6789-abcd-ef0123456789"
+}
+```
+
+## Inhalte bereinigen oder anonymisieren
+
+`POST /guardrails/sanitize`
+
+`POST /guardrails/anonymize`
+
+Erforderlicher Scope: `shield.evaluate`
+
+Beide Endpunkte prüfen den Inhalt wie `POST /guardrails/evaluate` und geben zusätzlich eine umgeschriebene Fassung ohne sensible Daten zurück. Die britischen Schreibweisen `/guardrails/sanitise` und `/guardrails/anonymise` funktionieren ebenfalls.
+
+| Endpunkt | Ersetzung |
+|----------|-------------|
+| `sanitize` | Jeder Treffer wird durch seinen Typ ersetzt, zum Beispiel `[EMAIL]`. |
+| `anonymize` | Jeder Wert wird durch ein nummeriertes Token ersetzt. Gleiche Werte erhalten dasselbe Token. `mapping` listet jedes Token mit seinem Originalwert, sodass Sie den Text später wiederherstellen können. |
+
+### Anfragetext
+
+Dieselben Felder wie bei `POST /guardrails/evaluate`.
+
+### Antwort
+
+Die Felder der Prüfung, plus:
+
+| Feld | Typ | Beschreibung |
+|-------|------|-------------|
+| `text` | string | Der umgeschriebene Inhalt |
+| `changed` | boolean | `true`, wenn etwas ersetzt wurde |
+| `replacements` | array | Jede Ersetzung mit `type`, `replacement`, `start` und `end` |
+| `mapping` | array | Nur bei `anonymize`: jedes `token` mit `type` und Originalwert `original`. Bei `sanitize` leer. |
+
+> **Wichtig:** `mapping` enthält die ursprünglichen sensiblen Werte. Speichern Sie es sicher oder verwerfen Sie es.
+
+## Enforcement-Bundle von Browser Shield abrufen
+
+`GET /shield/enforcement-bundle`
+
+Erforderlicher Scope: `shield.read`
+
+Gibt alles zurück, was ein Browser-Shield-Client zur lokalen Durchsetzung braucht: Tools, Guardrails, verknüpfte Richtlinien, Abdeckungsfälle und den Erkennungskatalog.
+
+```json
+{
+  "exported_at": "2026-08-10T12:00:00.000Z",
+  "company_id": "company_uuid",
+  "discovery_enabled": true,
+  "tools": [],
+  "guardrails": [],
+  "linked_policies": [],
+  "coverage_cases": [],
+  "discovery_catalog": []
+}
+```
+
+## Erkannte KI-Tools melden
+
+`POST /shield/discoveries`
+
+Erforderlicher Scope: `shield.discoveries.write`
+
+Meldet beobachtete KI-Tool-Nutzung an das AI Radar in der [Erkennung](/de/control/discovery). Nimmt bis zu 200 Funde pro Anfrage an und antwortet mit `202 Accepted`.
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `discoveries` | array | Ja | Liste von Fund-Objekten |
+| `discoveries[].observed_domain` | string | Ja | Domain, auf der KI-Nutzung beobachtet wurde |
+| `discoveries[].catalog_tool_slug` | string | Nein | Passendes Katalog-Tool |
+| `discoveries[].external_ref` | string | Nein | Referenz des Clients |
+| `discoveries[].observed_count` | number | Nein | Anzahl der Beobachtungen |
+| `discoveries[].actor_count` | number | Nein | Anzahl verschiedener Benutzer |
+| `discoveries[].confidence` | number | Nein | Sicherheit der Erkennung |
+| `discoveries[].first_observed_at` | string | Nein | ISO-Zeitstempel |
+| `discoveries[].last_observed_at` | string | Nein | ISO-Zeitstempel |
+
+### Beispielantwort
+
+```json
+{
+  "accepted": 2,
+  "applied": 2,
+  "discoveries": []
+}
+```
+
+## Browser-Shield-Client trennen
+
+`POST /shield/auth/disconnect`
+
+Erforderlicher Scope: `shield.read`
+
+Widerruft den aufrufenden API-Schlüssel. Antwortet mit `{ "success": true }`.

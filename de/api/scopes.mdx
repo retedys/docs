@@ -1,0 +1,75 @@
+---
+title: "Scopes"
+description: "Verfügbare Scopes für unternehmensgebundene API-Schlüssel."
+---
+
+DocsOrb-API-Schlüssel sind an ein Unternehmen gebunden und arbeiten mit Scopes. Vergeben Sie nur die Scopes, die Ihre Integration braucht.
+
+## Grundlegende Scopes
+
+| Scope | Wofür |
+|-------|-------|
+| `tasks.read` | Aufgaben lesen |
+| `tasks.write` | Aufgaben erstellen und ändern |
+| `tasks.delete` | Aufgaben löschen |
+| `policy_boards.read` | Richtlinien-Boards lesen |
+| `policy_boards.write` | Richtlinien-Boards erstellen, ändern und löschen |
+| `policies.read` | Richtlinien und Richtlinienversionen lesen |
+| `policies.write` | Richtlinien und Entwurfsversionen erstellen und ändern |
+| `policies.publish` | Richtlinienversionen veröffentlichen |
+| `acknowledgments.read` | Bestätigungskampagnen und -nachweise lesen |
+| `acknowledgments.write` | Bestätigungskampagnen erstellen, ändern und archivieren |
+| `users.read` | Benutzer und Rollen lesen |
+| `users.write` | Benutzer einladen und Rollen verwalten |
+| `groups.read` | Gruppen lesen |
+| `groups.write` | Gruppen erstellen, ändern und löschen |
+
+## Scopes für KI-Governance
+
+| Scope | Wofür |
+|-------|-------|
+| `ai_tools.read` | Das KI-Tool-Inventar des Unternehmens lesen |
+| `ai_tools.write` | Tools im KI-Inventar erstellen und ändern |
+| `ai_tools.delete` | Tools im KI-Inventar archivieren |
+| `ai_tool_catalog.read` | Den globalen KI-Tool-Katalog durchsuchen |
+| `guardrails.read` | Aktive Guardrails exportieren |
+| `guardrails.events.write` | Guardrail-Ereignisse erfassen |
+| `shield.read` | Das Enforcement-Bundle von Browser Shield lesen |
+| `shield.evaluate` | Inhalte gegen Guardrails prüfen, bereinigen und anonymisieren |
+| `shield.discoveries.write` | Erkannte KI-Tools an AI Radar (**Erkennung**) melden |
+
+> **Hinweis:** Guardrails- und Browser-Shield-Endpunkte erfordern zusätzlich ein aktives DocsOrb-Abonnement. Die Scopes `shield.*` und `guardrails.*` nutzen vor allem die Browser-Shield-Erweiterung und eigene Enforcement-Integrationen.
+
+## Scopes für Schulung
+
+| Scope | Wofür |
+|-------|-------|
+| `training.read` | Schulungspakete, Zuweisungen, Lernfortschritt und Nachweise lesen. Siehe [Schulungs-API](/de/api/training). |
+| `training.learn` | Quizfragen aus zugewiesenen KI-Kompetenzpaketen über den DocsOrb-Schulungs-MCP-Server beantworten. Die Antworten zählen zum Fortschritt der Person. |
+
+## Vorlagen für API-Schlüssel
+
+Wenn Sie unter **Entwickler** > **API-Schlüssel erstellen** einen Schlüssel anlegen, bietet DocsOrb diese Vorlagen:
+
+| Vorlage | Verhalten |
+|---------|-----------|
+| **DocsOrb SDK** | Wählt `shield.evaluate` für Prüfen, Bereinigen und Anonymisieren über das SDK |
+| **Nur lesen** | Wählt alle `.read`-Scopes vor |
+| **Lesen und schreiben** | Wählt alle `.read`- und `.write`-Scopes vor (ohne Lösch-, Veröffentlichungs- und Prüf-Scopes) |
+| **Vollzugriff** | Wählt alle verfügbaren Scopes vor |
+
+## Fehler bei Scopes
+
+Ist eine Anfrage authentifiziert, fehlt dem Schlüssel aber der nötige Scope, antwortet DocsOrb mit `403 Forbidden`.
+
+```json
+{
+  "status": 403,
+  "message": "Missing required scope",
+  "data": {
+    "requestId": "req_123",
+    "errorCode": "missing_scope",
+    "requiredScope": "tasks.delete"
+  }
+}
+```

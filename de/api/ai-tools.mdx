@@ -1,0 +1,168 @@
+---
+title: "KI-Tools-API"
+description: "Das KI-Tool-Inventar verwalten und den globalen Katalog durchsuchen."
+---
+
+Die KI-Tools-API verwaltet das KI-Inventar Ihres Unternehmens, in der App unter [Tools](/de/control/tools), mit dem Freigabestatus jedes Tools. Tools mit `approved` erscheinen im Mitarbeiterportal unter **Erlaubte KI**.
+
+## Status und Kategorien
+
+| Attribut | Werte |
+|-----------|--------|
+| `status` | `under_review` (Standard), `approved`, `restricted`, `blocked`, `retired` |
+| `category` | `chat`, `code`, `meeting`, `search`, `automation`, `image`, `video`, `data`, `other` (Standard) |
+| `source` | `manual`, `discovered`, `catalog` |
+
+## KI-Tools auflisten
+
+`GET /ai-tools`
+
+Erforderlicher Scope: `ai_tools.read`
+
+Gibt das KI-Tool-Inventar des Unternehmens zurück, wo vorhanden mit Katalog-, Inhaber- und Enforcement-Angaben.
+
+### Query-Parameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `search` | string | Nein | Nach Name suchen |
+| `status` | string | Nein | Nach Status filtern |
+| `category` | string | Nein | Nach Kategorie filtern |
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/ai-tools?status=approved" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "tools": [
+    {
+      "id": "tool_5c2b0a17-9f6e-4a83-8f0f-4a2c1d9e7b21",
+      "name": "ChatGPT",
+      "website_url": "https://chat.openai.com",
+      "status": "approved",
+      "source": "catalog",
+      "category": "chat",
+      "vendor": "OpenAI",
+      "description": "General-purpose AI assistant",
+      "owner_org_member_id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+      "data_processing_notes": "No customer data in prompts"
+    }
+  ]
+}
+```
+
+## KI-Tool erstellen
+
+`POST /ai-tools`
+
+Erforderlicher Scope: `ai_tools.write`
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `name` | string | Ja | Name des Tools |
+| `website_url` | string | Ja | Website-URL des Tools |
+| `catalog_tool_id` | string | Nein | Verknüpfung mit einem Eintrag im globalen Katalog |
+| `status` | string | Nein | Standard: `under_review` |
+| `source` | string | Nein | `manual`, `discovered` oder `catalog` |
+| `category` | string | Nein | Standard: `other` |
+| `vendor` | string | Nein | Name des Anbieters |
+| `description` | string | Nein | Beschreibung des Tools |
+| `owner_org_member_id` | string | Nein | Verantwortliches Mitglied |
+| `data_processing_notes` | string | Nein | Hinweise zum Umgang mit Daten |
+| `metadata` | JSON | Nein | Weitere Metadaten |
+
+Antwortet mit `201 Created` und `{ "tool": { ... } }`.
+
+### Beispielanfrage
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/ai-tools" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "ChatGPT",
+    "website_url": "https://chat.openai.com",
+    "category": "chat",
+    "vendor": "OpenAI",
+    "status": "under_review"
+  }'
+```
+
+## KI-Tool abrufen
+
+`GET /ai-tools/{toolId}`
+
+Erforderlicher Scope: `ai_tools.read`
+
+Gibt `{ "tool": { ... } }` zurück. Antwortet mit `404`, wenn das Tool nicht existiert.
+
+## KI-Tool ändern
+
+`PATCH /ai-tools/{toolId}`
+
+Erforderlicher Scope: `ai_tools.write`
+
+Unterstützt Teiländerungen an denselben Feldern wie beim Erstellen, zum Beispiel um `status` im Lauf der Prüfung zu ändern.
+
+```bash
+curl -X PATCH "https://api.docsorb.com/api/v1/ai-tools/tool_5c2b0a17-9f6e-4a83-8f0f-4a2c1d9e7b21" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "approved"
+  }'
+```
+
+## KI-Tool löschen
+
+`DELETE /ai-tools/{toolId}`
+
+Erforderlicher Scope: `ai_tools.delete`
+
+Archiviert das Tool und gibt `{ "success": true }` zurück.
+
+## KI-Tool-Katalog durchsuchen
+
+`GET /ai-tool-catalog/search`
+
+Erforderlicher Scope: `ai_tool_catalog.read`
+
+Durchsucht den globalen Katalog bekannter KI-Tools, etwa um Inventareinträge mit Katalogeinträgen zu verknüpfen.
+
+### Query-Parameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `q` | string | Nein | Suchbegriff |
+| `limit` | number | Nein | Standard: `20`, höchstens `100` |
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/ai-tool-catalog/search?q=chatgpt" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "tools": [
+    {
+      "id": "catalog_1b7a0e42-3d55-4f7c-8f21-6a1de0c9b3aa",
+      "slug": "chatgpt",
+      "name": "ChatGPT",
+      "vendor": "OpenAI",
+      "category": "chat"
+    }
+  ]
+}
+```

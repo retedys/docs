@@ -1,0 +1,51 @@
+---
+title: "Discovery"
+description: "Find the AI tools people use, then add them to your inventory, block them or ignore them."
+---
+
+**In the app:** **Discovery** in the sidebar. Admins only.
+
+Discovery collects AI tools that people use but that are not yet in your [inventory](/control/tools). This is often called shadow AI. You decide what happens to each one.
+
+The page has two tabs: **AI Radar** and **Blocked**. A **Live** badge next to the title means at least one source is sending data.
+
+## Sources
+
+The top of the **AI Radar** tab shows where findings come from.
+
+| Source | How it finds AI tools | How to set it up |
+| --- | --- | --- |
+| **Browser** | Browser Shield sees which AI websites people open. | Install Browser Shield. See [Browser Shield](/control/browser-shield). |
+| **Code** | Scans GitHub or GitLab repositories for AI libraries and services. | Select the **Code** card, then **Connect to GitHub** or **Connect to GitLab**. |
+
+### Scan code repositories
+
+1. Go to **Discovery** > **AI Radar** and select the **Code** card.
+2. Select **Connect to GitHub** or **Connect to GitLab** and sign in. DocsOrb only gets read access.
+3. Choose the repositories to scan. The list shows the 100 most recently updated.
+4. Select **Scan now**. Keep the window open until the scan finishes.
+
+Turn on **Enable auto-scan** to scan again every 7 days. To stop scanning, select **Disconnect**. Results from earlier scans stay.
+
+## Triage findings
+
+Under **AI Radar**, each row shows the **Tool**, **Visits**, **Last seen** and **Sources**. Select a tool name to see what it is for, typical use, its public policies and a risk rating.
+
+For each tool, choose one action:
+
+| Action | What happens |
+| --- | --- |
+| **Add to Inventory** | The tool is added to **Tools** for review and approval. |
+| **Block** | Browser Shield stops people from opening the tool's website. The tool moves to the **Blocked** tab. |
+| **Ignore** | The tool no longer shows on AI Radar. |
+
+After an action, select **Undo** in the message if you made a mistake.
+
+The world map shows where the discovered tools are based, compared to your headquarters.
+
+## Unblock a tool
+
+1. Go to **Discovery** > **Blocked**.
+2. Select **Unblock** on the tool.
+
+Browser Shield allows the website again, and the tool returns to AI Radar for triage.

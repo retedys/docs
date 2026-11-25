@@ -1,8 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "DocsOrb",
-  "description": "Policy management for HR, LegalOps, and compliance teams",
+  "name": "DocsOrb Help",
+  "description": "Help for DocsOrb Eigen and DocsOrb Zentral",
   "colors": {
     "primary": "#009E65",
     "light": "#00C37C",
@@ -20,117 +20,448 @@
     "links": [],
     "primary": {
       "type": "button",
-      "label": "Go to DocsOrb",
+      "label": "DocsOrb App",
       "href": "https://app.docsorb.com"
     }
   },
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "Guides",
-        "icon": "file-lines",
-        "groups": [
+        "language": "en",
+        "default": true,
+        "tabs": [
           {
-            "group": "Getting started",
-            "pages": [
-              "index",
-              "onboarding",
-              "quickstart"
+            "tab": "Guides",
+            "icon": "book",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "index",
+                  "quickstart",
+                  "start/navigation",
+                  "start/eigen-and-zentral",
+                  "start/orientation",
+                  "start/dashboard"
+                ]
+              },
+              {
+                "group": "Adopt",
+                "pages": [
+                  "adopt/processes",
+                  "adopt/opportunities",
+                  "adopt/training",
+                  "adopt/portal"
+                ]
+              },
+              {
+                "group": "Control",
+                "pages": [
+                  "control/discovery",
+                  "control/tools",
+                  "control/guardrails",
+                  "control/connect-guardrails",
+                  "control/browser-shield",
+                  "control/policies",
+                  "control/approvals-and-versions",
+                  "control/campaigns",
+                  "control/evaluations"
+                ]
+              },
+              {
+                "group": "Prove",
+                "pages": [
+                  "prove/compliance",
+                  "prove/reports"
+                ]
+              },
+              {
+                "group": "Admin",
+                "pages": [
+                  "admin/users",
+                  "admin/roles-and-groups",
+                  "admin/integrations",
+                  "admin/developers",
+                  "admin/settings",
+                  "admin/whitelabel"
+                ]
+              },
+              {
+                "group": "Account",
+                "pages": [
+                  "account/sign-in",
+                  "account/profile-and-security"
+                ]
+              },
+              {
+                "group": "For employees",
+                "pages": [
+                  "employees/portal"
+                ]
+              }
             ]
           },
           {
-            "group": "Create",
-            "pages": [
-              "create/boards",
-              "create/policies",
-              "create/versions-and-approvals",
-              "create/documents",
-              "create/templates"
-            ]
-          },
-          {
-            "group": "Train",
-            "pages": [
-              "train/acknowledgments",
-              "train/training",
-              "train/portal",
-              "train/employee-guide"
-            ]
-          },
-          {
-            "group": "Track",
-            "pages": [
-              "track/analytics",
-              "track/tasks",
-              "track/audit-trail"
-            ]
-          },
-          {
-            "group": "Team",
-            "pages": [
-              "team/users",
-              "team/roles",
-              "team/groups"
-            ]
-          },
-          {
-            "group": "AI governance",
-            "pages": [
-              "ai/inventory",
-              "ai/radar",
-              "ai/guardrails",
-              "ai/analytics",
-              "ai/browser-shield"
-            ]
-          },
-          {
-            "group": "Compliance",
-            "pages": [
-              "compliance/regulations"
-            ]
-          },
-          {
-            "group": "Workspace",
-            "pages": [
-              "workspace/settings",
-              "integrations/storage",
-              "workspace/ephemeral"
+            "tab": "API",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "api/overview",
+                  "api/authentication",
+                  "api/rate-limits-and-errors",
+                  "api/scopes"
+                ]
+              },
+              {
+                "group": "Resources",
+                "pages": [
+                  "api/tasks",
+                  "api/policy-boards",
+                  "api/policies",
+                  "api/acknowledgments",
+                  "api/users-and-roles",
+                  "api/groups",
+                  "api/ai-tools",
+                  "api/guardrails-and-shield",
+                  "api/training"
+                ]
+              }
             ]
           }
         ]
       },
       {
-        "tab": "API",
-        "icon": "code",
-        "groups": [
+        "language": "de",
+        "tabs": [
           {
-            "group": "Getting started",
-            "pages": [
-              "api/overview",
-              "api/authentication",
-              "api/rate-limits-and-errors",
-              "api/scopes"
+            "tab": "Anleitungen",
+            "icon": "book",
+            "groups": [
+              {
+                "group": "Erste Schritte",
+                "pages": [
+                  "de/index",
+                  "de/quickstart",
+                  "de/start/navigation",
+                  "de/start/eigen-and-zentral",
+                  "de/start/orientation",
+                  "de/start/dashboard"
+                ]
+              },
+              {
+                "group": "Einführen",
+                "pages": [
+                  "de/adopt/processes",
+                  "de/adopt/opportunities",
+                  "de/adopt/training",
+                  "de/adopt/portal"
+                ]
+              },
+              {
+                "group": "Kontrollieren",
+                "pages": [
+                  "de/control/discovery",
+                  "de/control/tools",
+                  "de/control/guardrails",
+                  "de/control/connect-guardrails",
+                  "de/control/browser-shield",
+                  "de/control/policies",
+                  "de/control/approvals-and-versions",
+                  "de/control/campaigns",
+                  "de/control/evaluations"
+                ]
+              },
+              {
+                "group": "Nachweisen",
+                "pages": [
+                  "de/prove/compliance",
+                  "de/prove/reports"
+                ]
+              },
+              {
+                "group": "Verwaltung",
+                "pages": [
+                  "de/admin/users",
+                  "de/admin/roles-and-groups",
+                  "de/admin/integrations",
+                  "de/admin/developers",
+                  "de/admin/settings",
+                  "de/admin/whitelabel"
+                ]
+              },
+              {
+                "group": "Konto",
+                "pages": [
+                  "de/account/sign-in",
+                  "de/account/profile-and-security"
+                ]
+              },
+              {
+                "group": "Für Mitarbeitende",
+                "pages": [
+                  "de/employees/portal"
+                ]
+              }
             ]
           },
           {
-            "group": "Resources",
-            "pages": [
-              "api/tasks",
-              "api/policy-boards",
-              "api/policies",
-              "api/acknowledgments",
-              "api/users-and-roles",
-              "api/groups",
-              "api/ai-tools",
-              "api/guardrails-and-shield"
+            "tab": "API",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "Erste Schritte",
+                "pages": [
+                  "de/api/overview",
+                  "de/api/authentication",
+                  "de/api/rate-limits-and-errors",
+                  "de/api/scopes"
+                ]
+              },
+              {
+                "group": "Ressourcen",
+                "pages": [
+                  "de/api/tasks",
+                  "de/api/policy-boards",
+                  "de/api/policies",
+                  "de/api/acknowledgments",
+                  "de/api/users-and-roles",
+                  "de/api/groups",
+                  "de/api/ai-tools",
+                  "de/api/guardrails-and-shield",
+                  "de/api/training"
+                ]
+              }
             ]
           }
         ]
       }
     ]
   },
+  "redirects": [
+    {
+      "source": "/onboarding",
+      "destination": "/start/navigation"
+    },
+    {
+      "source": "/create/boards",
+      "destination": "/control/policies"
+    },
+    {
+      "source": "/create/policies",
+      "destination": "/control/policies"
+    },
+    {
+      "source": "/create/documents",
+      "destination": "/control/policies"
+    },
+    {
+      "source": "/create/templates",
+      "destination": "/control/policies"
+    },
+    {
+      "source": "/create/versions-and-approvals",
+      "destination": "/control/approvals-and-versions"
+    },
+    {
+      "source": "/train/acknowledgments",
+      "destination": "/control/campaigns"
+    },
+    {
+      "source": "/train/training",
+      "destination": "/adopt/training"
+    },
+    {
+      "source": "/train/portal",
+      "destination": "/adopt/portal"
+    },
+    {
+      "source": "/train/employee-guide",
+      "destination": "/employees/portal"
+    },
+    {
+      "source": "/track/analytics",
+      "destination": "/adopt/portal"
+    },
+    {
+      "source": "/track/tasks",
+      "destination": "/control/approvals-and-versions"
+    },
+    {
+      "source": "/track/audit-trail",
+      "destination": "/start/navigation"
+    },
+    {
+      "source": "/team/users",
+      "destination": "/admin/users"
+    },
+    {
+      "source": "/team/roles",
+      "destination": "/admin/roles-and-groups"
+    },
+    {
+      "source": "/team/groups",
+      "destination": "/admin/roles-and-groups"
+    },
+    {
+      "source": "/ai/inventory",
+      "destination": "/control/tools"
+    },
+    {
+      "source": "/ai/radar",
+      "destination": "/control/discovery"
+    },
+    {
+      "source": "/ai/guardrails",
+      "destination": "/control/guardrails"
+    },
+    {
+      "source": "/ai/analytics",
+      "destination": "/control/guardrails"
+    },
+    {
+      "source": "/ai/analytics-and-spend",
+      "destination": "/control/guardrails"
+    },
+    {
+      "source": "/ai/browser-shield",
+      "destination": "/control/browser-shield"
+    },
+    {
+      "source": "/compliance/regulations",
+      "destination": "/prove/compliance"
+    },
+    {
+      "source": "/workspace/settings",
+      "destination": "/admin/settings"
+    },
+    {
+      "source": "/workspace/ephemeral",
+      "destination": "/admin/settings"
+    },
+    {
+      "source": "/integrations/storage",
+      "destination": "/admin/integrations"
+    },
+    {
+      "source": "/integrations/billing",
+      "destination": "/admin/settings"
+    },
+    {
+      "source": "/de/onboarding",
+      "destination": "/de/start/navigation"
+    },
+    {
+      "source": "/de/create/boards",
+      "destination": "/de/control/policies"
+    },
+    {
+      "source": "/de/create/policies",
+      "destination": "/de/control/policies"
+    },
+    {
+      "source": "/de/create/documents",
+      "destination": "/de/control/policies"
+    },
+    {
+      "source": "/de/create/templates",
+      "destination": "/de/control/policies"
+    },
+    {
+      "source": "/de/create/versions-and-approvals",
+      "destination": "/de/control/approvals-and-versions"
+    },
+    {
+      "source": "/de/train/acknowledgments",
+      "destination": "/de/control/campaigns"
+    },
+    {
+      "source": "/de/train/training",
+      "destination": "/de/adopt/training"
+    },
+    {
+      "source": "/de/train/portal",
+      "destination": "/de/adopt/portal"
+    },
+    {
+      "source": "/de/train/employee-guide",
+      "destination": "/de/employees/portal"
+    },
+    {
+      "source": "/de/track/analytics",
+      "destination": "/de/adopt/portal"
+    },
+    {
+      "source": "/de/track/tasks",
+      "destination": "/de/control/approvals-and-versions"
+    },
+    {
+      "source": "/de/track/audit-trail",
+      "destination": "/de/start/navigation"
+    },
+    {
+      "source": "/de/team/users",
+      "destination": "/de/admin/users"
+    },
+    {
+      "source": "/de/team/roles",
+      "destination": "/de/admin/roles-and-groups"
+    },
+    {
+      "source": "/de/team/groups",
+      "destination": "/de/admin/roles-and-groups"
+    },
+    {
+      "source": "/de/ai/inventory",
+      "destination": "/de/control/tools"
+    },
+    {
+      "source": "/de/ai/radar",
+      "destination": "/de/control/discovery"
+    },
+    {
+      "source": "/de/ai/guardrails",
+      "destination": "/de/control/guardrails"
+    },
+    {
+      "source": "/de/ai/analytics",
+      "destination": "/de/control/guardrails"
+    },
+    {
+      "source": "/de/ai/analytics-and-spend",
+      "destination": "/de/control/guardrails"
+    },
+    {
+      "source": "/de/ai/browser-shield",
+      "destination": "/de/control/browser-shield"
+    },
+    {
+      "source": "/de/compliance/regulations",
+      "destination": "/de/prove/compliance"
+    },
+    {
+      "source": "/de/workspace/settings",
+      "destination": "/de/admin/settings"
+    },
+    {
+      "source": "/de/workspace/ephemeral",
+      "destination": "/de/admin/settings"
+    },
+    {
+      "source": "/de/integrations/storage",
+      "destination": "/de/admin/integrations"
+    },
+    {
+      "source": "/de/integrations/billing",
+      "destination": "/de/admin/settings"
+    }
+  ],
   "contextual": {
-    "options": ["copy", "view"]
+    "options": [
+      "copy",
+      "view"
+    ]
   },
   "fonts": {
     "family": "Euclid Circular A",

@@ -1,0 +1,98 @@
+---
+title: "Guardrails"
+description: "Regeln dafür festlegen, was in KI-Tools hinein- und was herausgehen darf."
+---
+
+**In der App:** **Guardrails** in der Seitenleiste. Nur für Admins.
+
+Eine Guardrail ist eine Reihe von Prüfungen, die bei der Nutzung eines KI-Tools laufen. Sie kann zum Beispiel einen Prompt blockieren, der personenbezogene Kundendaten enthält. Guardrails werden von [Browser Shield](/de/control/browser-shield) und von KI-Clients durchgesetzt, die über MCP, das SDK oder die API verbunden sind. Siehe [Guardrails verbinden](/de/control/connect-guardrails).
+
+Die Seite hat zwei Tabs: **Protokolle** (öffnet zuerst) und **Guardrails**.
+
+## Guardrail erstellen
+
+1. Gehen Sie zu **Guardrails** und wählen Sie **Guardrail erstellen**.
+2. Wählen Sie, wie Sie starten:
+   - **Leer erstellen**: Sie fügen die Prüfungen selbst hinzu.
+   - **Aus Framework erstellen**: Sie starten mit einem Framework, das Sie unter [Compliance](/de/prove/compliance) übernommen haben. Dessen Kontrollen werden übernommen.
+3. Geben Sie einen **Name** und optional eine **Beschreibung** ein. Bei **Aus Framework erstellen** wählen Sie das **Framework**.
+4. Wählen Sie **Guardrail erstellen**.
+
+Die Guardrail öffnet sich. Sie startet als **Entwurf** und wird noch nicht durchgesetzt.
+
+## Prüfungen einrichten
+
+Öffnen Sie die Guardrail und gehen Sie zum Tab **Regeln**. Änderungen werden automatisch gespeichert.
+
+### Erkennungen
+
+Schalten Sie die Prüfungen ein, die diese Guardrail ausführt:
+
+| Erkennung | Was sie erkennt |
+| --- | --- |
+| **Jailbreak** | Versuche, die KI ihre Regeln ignorieren zu lassen. |
+| **Indirekte Prompt-Injection** | Versteckte Anweisungen in Dokumenten oder Webseiten, die die KI liest. |
+| **Sensible Daten** | Personenbezogene Daten, Zugangsdaten und Geheimnisse. Die Typen wählen Sie unter **Sensible Datentypen**. |
+| **Sperrliste** | Wörter, die Sie nicht zulassen. Wählen Sie integrierte Kategorien und Schweregrade unter **Vordefinierte Hochrisikobegriffe** und ergänzen Sie eigene unter **Organisationsspezifische Begriffe**. |
+
+### Wo und wie sie eingreift
+
+Wählen Sie für jede Erkennung die **Eingriffspunkte**:
+
+| Punkt | Wann die Prüfung läuft |
+| --- | --- |
+| **Benutzereingabe** | Bevor der Prompt an die KI geht. |
+| **Tool-Aufruf** | Bevor die KI ein Tool aufruft. |
+| **Tool-Antwort** | Wenn ein Tool der KI antwortet. |
+| **KI-Ausgabe** | Bevor die Antwort der KI angezeigt wird. |
+
+Wählen Sie dann die **Aktion**: **Blockieren & protokollieren**, **Nur protokollieren** oder **Zulassen**. Wählen Sie **Gleiche Aktion für alle** oder **Pro Punkt anpassen**.
+
+### Framework und Kontrollen
+
+Unter **Framework** können Sie ein Framework auf die Guardrail anwenden. Die Liste **Kontrollen** zeigt dann, welche regulatorischen Kontrollen die Guardrail abdeckt. Diese Kontrollen führen die Guardrail unter [Compliance](/de/prove/compliance) als Nachweis. Das Anwenden eines Frameworks ersetzt die aktuellen Erkennungen.
+
+## Richtlinien verknüpfen
+
+Gehen Sie zum Tab **Richtlinien** der Guardrail.
+
+1. Schalten Sie die veröffentlichten Richtlinien ein, die diese Guardrail durchsetzt.
+2. DocsOrb übersetzt den Richtlinientext in Regeln. Sie erscheinen unter **Übersetzte Guardrail-Regeln**.
+3. Wählen Sie Eingriffspunkte und Aktion für diese Regeln.
+
+Wählen Sie bei einer Richtlinie **Aktualisieren**, um sie nach einer Änderung neu zu übersetzen. Nur Richtlinien auf veröffentlichten Boards lassen sich verknüpfen.
+
+## Abgedeckte Tools wählen
+
+Gehen Sie zum Tab **Umfang**. Wählen Sie unter **Gilt für** die Option **Alle KI-Tools** oder **Ausgewählte Tools**. Bei **Ausgewählte Tools** wählen Sie Tools aus Ihrem Inventar. **Shield-fähige Tools hinzufügen** fügt alle Tools hinzu, die Browser Shield schützen kann.
+
+## Guardrail einschalten
+
+Ändern Sie oben auf der Guardrail-Seite den Status:
+
+| Status | Bedeutung |
+| --- | --- |
+| **Entwurf** | Wird nicht durchgesetzt. |
+| **Durchgesetzt** | Wird überall durchgesetzt, wo die Guardrail verbunden ist. |
+| **Pausiert** | Wird nicht durchgesetzt. Die Einstellungen bleiben erhalten. |
+
+Um die Guardrail umzubenennen oder die Beschreibung zu ändern, wählen Sie das Stiftsymbol neben dem Namen.
+
+## Archivieren, wiederherstellen oder löschen
+
+Öffnen Sie unter **Guardrails** > **Guardrails** das Zeilenmenü:
+
+- **Archivieren**: Die Guardrail wird nicht mehr durchgesetzt und nicht mehr an verbundene Clients gesendet.
+- Filtern Sie nach **Archiviert**, um sie wiederzufinden. Wählen Sie dann **Wiederherstellen** (sie erhält ihren vorherigen Status zurück) oder **Endgültig löschen**.
+
+## Protokolle
+
+**Guardrails** > **Protokolle** zeigt jedes Guardrail-Ereignis: Zeit, Benutzer, Ergebnis, Guardrail, Kontrolle oder Risiko, KI-Tool und Nachricht.
+
+- Filtern Sie nach **Zeitraum**, **Ergebnis**, **Guardrail**, **Benutzer**, **KI-Tool** und **Risikotyp**.
+- Ergebnisse sind **Blockiert**, **Zugelassen**, **Protokolliert** und **Freigabe erforderlich**.
+- **Fehlblockierung** markiert Ereignisse, die jemand als fälschlich blockiert gemeldet hat.
+
+Um Ereignisse als CSV-Datei herunterzuladen, gehen Sie zu [Berichte](/de/prove/reports) und nutzen **Guardrail-Ereignisse**.
+
+Der Tab **Protokolle** innerhalb einer einzelnen Guardrail zeigt Änderungen an deren Einstellungen.

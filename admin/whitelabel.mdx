@@ -1,0 +1,44 @@
+---
+title: "Whitelabel"
+description: "Run DocsOrb under your own brand name, logo, colours and domain. Zentral only."
+---
+
+**In the app:** **Settings** > **Whitelabel** (under **Enterprise**). Only shown in companies with [DocsOrb Zentral](/start/eigen-and-zentral), and only to admins.
+
+Whitelabel changes how the whole app looks: the sidebar, buttons, sign-in page and browser tab. To change only the employee portal, use **Settings** > **Portal Branding** instead.
+
+## Brand name
+
+Enter your **Brand name**. It replaces "DocsOrb" in the app, for example above **Eigen** and **Zentral** in the world switcher.
+
+## Logos
+
+Under **Logos**, upload a **Logo** and a **Favicon** (the icon in the browser tab). Use PNG, JPG or WebP, up to 5 MB. Select **Change** or **Delete** to replace or remove an image.
+
+## Colours
+
+Under **Colors**:
+
+| Setting | Where it applies |
+| --- | --- |
+| **Sidebar** | Background of the sidebar. Text and highlight shades are set for you so the menu stays readable. |
+| **Buttons** | Filled and outlined buttons, and links. Red buttons for delete actions stay red. |
+| **Auth background** | Background of the sign-in pages. |
+
+Each colour has a **Light mode** and a **Dark mode** value. For the sidebar, turn on **Use a different color in dark mode** to set them separately.
+
+## Legal links
+
+Under **Legal**, choose what **Terms of use** and **Privacy policy** link to: **DocsOrb** (the default) or a **Custom URL**. Enter a full address that starts with `https://`.
+
+## Custom domain
+
+Run the app on your own address, for example `app.yourcompany.com`.
+
+1. Under **Custom domain**, enter the domain and select **Connect**.
+2. DocsOrb shows two DNS records: a **CNAME** and a **TXT** record. Add both at your DNS provider. Use **Copy to clipboard** to copy the **Key** and **Value**.
+3. Select **Verify records now**.
+
+The status changes from **Waiting** to **Connected** once both records are found. DNS changes can take some time. If a record is missing, DocsOrb shows **CNAME not found** or **TXT not found**.
+
+To stop using the domain, select **Disconnect**.

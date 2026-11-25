@@ -1,0 +1,50 @@
+---
+title: "Browser Shield"
+description: "The browser extension that applies guardrails on AI websites and reports which AI tools people use."
+---
+
+**In the app:** **Settings** > **Browser Shield**. Admins only.
+
+Browser Shield is an extension for Chromium browsers such as Chrome and Edge. It does two things:
+
+- **Applies guardrails**: it checks prompts on AI websites against your enforced [guardrails](/control/guardrails) before they are sent.
+- **Finds AI tools**: with **AI Discovery** on, it matches the websites people visit against known AI tools and reports them to [Discovery](/control/discovery). It does not read page content.
+
+## Install Browser Shield
+
+1. Go to **Settings** > **Browser Shield**.
+2. Select **Download extension**. You get a ZIP file.
+3. Unzip the file.
+4. In Chrome, open `chrome://extensions`, turn on **Developer mode** and select **Load unpacked**. Choose the unzipped folder.
+5. Back in DocsOrb, select **Check again**.
+
+The extension connects to your workspace by itself. You do not need a token.
+
+<Note>
+  For many computers, your IT team can install the extension with a device management tool, using the Chrome or Edge policy for force-installed extensions.
+</Note>
+
+## Connection status
+
+**Settings** > **Browser Shield** shows one of these states:
+
+| State | What to do |
+| --- | --- |
+| **Extension not installed** | Install it as described above. |
+| **Extension detected** | It connects within a moment. Select **Connect** to do it now. |
+| **Connected** | Nothing. You see the **Workspace**, who it is **Signed in as**, **Guardrails synced** and **Last synced**. |
+| **Connected to** another workspace | Select **Switch to this workspace**. |
+
+To disconnect the extension from this workspace, select **Disconnect**.
+
+## Requirements for protection
+
+1. Add ChatGPT or other **Shield-ready** tools to [Tools](/control/tools) with the status **Approved**.
+2. Create guardrails that cover those tools and set them to **Enforced**.
+3. Tools with the status **Blocked** cannot be opened at all while Browser Shield is on.
+
+Under **Coverage**, each tool shows **Protected**, **Partial** or **Not protected**.
+
+## AI Discovery
+
+Turn **AI Discovery** on or off on the same page. When on, findings appear in **Discovery** > **AI Radar** with the source **Browser**.

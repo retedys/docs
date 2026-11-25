@@ -1,0 +1,62 @@
+---
+title: "Users"
+description: "Invite people, sync them from your directory, and change or remove them."
+---
+
+**In the app:** **Users** > **Users** tab. Admins only.
+
+**Users** has three tabs: **Users**, **Groups** and **Roles**. This page covers the **Users** tab. See [Roles and groups](/admin/roles-and-groups) for the others.
+
+The **Users** tab lists **Editors** and **Employees** in two sections, each with its own search.
+
+## Invite one person
+
+1. Go to **Users** > **Users** tab.
+2. Select **Editor** to invite someone who manages policies, or **Employee** to invite someone who reads and signs them.
+3. Enter the **Email**, check the **Role**, and select **Send Invitation**.
+
+The person gets an email. Until they accept, their status is **Invitation sent**. If the invitation runs out, the status is **Invitation expired**. Once they join, it is **User signed up**.
+
+To cancel an invitation, open the row menu and select **Revoke Invitation**.
+
+## Sync people from a directory
+
+Use the cards at the top of the **Users** tab.
+
+| Card | Use it for |
+| --- | --- |
+| **DocsOrb users** | People you invite and manage in DocsOrb. |
+| **Identity provider** | Microsoft Entra ID, Okta or Google Workspace. |
+| **Custom OIDC** | Any other OpenID Connect provider. |
+
+### Connect a directory
+
+1. Select the **Identity provider** card and choose the provider.
+2. Sign in:
+   - **Microsoft Entra ID** and **Google Workspace**: sign in with an admin account and approve access.
+   - **Okta**: enter your **Okta domain** and an **API token**.
+   - **Custom OIDC**: select the **Custom OIDC** card and enter the **Issuer URL**, **Client ID** and **Client secret**.
+
+### Add people from the directory
+
+1. Open the connected provider and select **Sync**. DocsOrb loads the current directory. Nobody is added yet.
+2. Search and select the people to add. You can add up to 200 at a time. The list shows the first 2,000 people.
+3. Under **Select a role**, choose the role they get at their first sign-in.
+4. Turn **Send invite email** on or off.
+5. Select **Send invites**.
+
+Each person shows **Not added**, **Added** or **Accepted**. Run **Sync** again to pick up new people.
+
+To stop syncing, select **Disconnect**. People already added stay, including pending invitations.
+
+## Change a person's name or role
+
+1. Open the row menu and select **Edit**.
+2. In **Edit Member**, change the name or role and save.
+
+## Remove a person
+
+1. Open the row menu and select **Remove**.
+2. Confirm.
+
+DocsOrb also removes their board sharing, group memberships and policy stakeholder roles. This cannot be undone.

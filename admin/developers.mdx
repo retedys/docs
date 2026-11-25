@@ -1,0 +1,48 @@
+---
+title: "Developers"
+description: "Create API keys, connect AI clients and see connected apps."
+---
+
+**In the app:** **Developers** in the sidebar. Admins only.
+
+The page has three tabs:
+
+| Tab | What it is for |
+| --- | --- |
+| **Connect** | Connect guardrails over MCP, SDK, API or Browser Shield. See [Connect guardrails](/control/connect-guardrails). |
+| **Keys** | Create and manage API keys. |
+| **Apps** | AI clients connected over MCP. |
+
+Select **Help docs** at the top to open this help. For developers, see the [API reference](/api/overview).
+
+## Create an API key
+
+1. Go to **Developers** and select **Create API key**.
+2. Enter a **Name (internal use only)**.
+3. Under **Expires on**, pick a date or choose **In 30 days**, **In 6 months**, **In 1 year** or **Unlimited**.
+4. Under **Scope**, choose a preset: **DocsOrb SDK**, **Read-only**, **Read-write** or **Full access**. Open **Advanced** to pick single scopes. See [Scopes](/api/scopes).
+5. Select **Create key**.
+
+In **Share with your developer**, choose one:
+
+- Create a one-time secure link that is valid for 24 hours, or
+- **Copy key directly**.
+
+The key is shown only once. If you lose it, create a new key and revoke the old one.
+
+## Manage keys
+
+Go to **Developers** > **Keys**.
+
+- The cards at the top show **Requests (30d)**, **Success rate (30d)** and **Rate limit hits (30d)**.
+- Filter the list by status: **Active**, **Revoked** or **Expired**.
+- Open the row menu:
+  - **View**: see the key's scopes, last use and request counts. The **Analytics** tab shows usage over time.
+  - **Revoke**: the key stops working at once and cannot be turned on again.
+  - **Delete**: removes the key and its scopes. Request logs stay for analytics.
+
+## Connected apps
+
+Go to **Developers** > **Apps**. **Connected MCP Apps** lists each AI client connected over MCP, who connected it and when it was last used.
+
+Select **Revoke access** to disconnect an app. It loses access to guardrails at once. The user can connect it again later.

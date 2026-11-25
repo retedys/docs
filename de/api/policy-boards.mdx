@@ -1,0 +1,200 @@
+---
+title: "Richtlinien-Boards-API"
+description: "Richtlinien-Boards über die DocsOrb-API erstellen, lesen, ändern und als gelöscht markieren."
+---
+
+Richtlinien-Boards sind Sammlungen eines Unternehmens, mit denen Richtlinien und Schulungsabläufe organisiert werden. Alle folgenden Endpunkte wirken nur im DocsOrb-Arbeitsbereich des aufrufenden Unternehmens.
+
+> **Hinweis:** Die unten gezeigten `boardId`-Werte sind Platzhalter-UUIDs.
+
+## Richtlinien-Boards auflisten
+
+`GET /policy-boards`
+
+Erforderlicher Scope: `policy_boards.read`
+
+Gibt nur nicht gelöschte Richtlinien-Boards des aufrufenden Unternehmens zurück.
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/policy-boards" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "boards": [
+    {
+      "id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
+      "name": "Employee Onboarding",
+      "description": "Core onboarding policies for new hires",
+      "primary_color": "#009E65",
+      "logo_url": "https://assets.example.com/docsorb/onboarding-logo.png",
+      "cover_image_url": "https://assets.example.com/docsorb/onboarding-cover.png",
+      "status": "published"
+    }
+  ]
+}
+```
+
+## Richtlinien-Board erstellen
+
+`POST /policy-boards`
+
+Erforderlicher Scope: `policy_boards.write`
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `name` | string | Ja | Name des Boards |
+| `description` | string | Nein | Beschreibung des Boards |
+| `primary_color` | string | Nein | Hauptfarbe |
+| `logo_url` | string | Nein | URL des Logos |
+| `cover_image_url` | string | Nein | URL des Titelbilds |
+| `status` | string | Nein | Board-Status; Standard: `draft` |
+
+Antwortet mit `201 Created`.
+
+### Beispielanfrage
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/policy-boards" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Employee Onboarding",
+    "description": "Core onboarding policies for new hires",
+    "primary_color": "#009E65",
+    "status": "draft"
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "board": {
+    "id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
+    "name": "Employee Onboarding",
+    "description": "Core onboarding policies for new hires",
+    "primary_color": "#009E65",
+    "logo_url": null,
+    "cover_image_url": null,
+    "status": "draft"
+  }
+}
+```
+
+## Einzelnes Richtlinien-Board abrufen
+
+`GET /policy-boards/{boardId}`
+
+Erforderlicher Scope: `policy_boards.read`
+
+Gibt ein Board des aufrufenden Unternehmens zurück, einschließlich `policy_count`.
+
+### Pfadparameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `boardId` | string | Ja | ID des Richtlinien-Boards |
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/policy-boards/board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "board": {
+    "id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
+    "name": "Employee Onboarding",
+    "description": "Core onboarding policies for new hires",
+    "primary_color": "#009E65",
+    "logo_url": null,
+    "cover_image_url": null,
+    "status": "published",
+    "policy_count": 12
+  }
+}
+```
+
+## Richtlinien-Board ändern
+
+`PATCH /policy-boards/{boardId}`
+
+Erforderlicher Scope: `policy_boards.write`
+
+Unterstützt Teiländerungen.
+
+### Erlaubte Felder
+
+| Feld |
+|-------|
+| `name` |
+| `description` |
+| `primary_color` |
+| `logo_url` |
+| `cover_image_url` |
+| `status` |
+
+### Beispielanfrage
+
+```bash
+curl -X PATCH "https://api.docsorb.com/api/v1/policy-boards/board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "description": "Core onboarding and compliance policies",
+    "status": "published"
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "board": {
+    "id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
+    "name": "Employee Onboarding",
+    "description": "Core onboarding and compliance policies",
+    "primary_color": "#009E65",
+    "logo_url": null,
+    "cover_image_url": null,
+    "status": "published"
+  }
+}
+```
+
+## Richtlinien-Board löschen
+
+`DELETE /policy-boards/{boardId}`
+
+Erforderlicher Scope: `policy_boards.write`
+
+Markiert das Board als gelöscht und gibt eine Erfolgsmeldung zurück.
+
+> **Achtung:** Beim Löschen eines Boards werden auch dessen Richtlinien als gelöscht markiert und ihre offenen Workflow-Aufgaben abgebrochen.
+
+### Beispielanfrage
+
+```bash
+curl -X DELETE "https://api.docsorb.com/api/v1/policy-boards/board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "success": true
+}
+```

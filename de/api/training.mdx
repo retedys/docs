@@ -1,0 +1,136 @@
+---
+title: "Schulungs-API"
+description: "Schulungspakete, Zuweisungen, Lernfortschritt und Nachweise nach Artikel 4 lesen."
+---
+
+Die Schulungs-Endpunkte sind nur lesend. Sie liefern dieselben Daten wie **Schulung** in der App. Quiz-Lösungen werden nie zurückgegeben.
+
+Alle Endpunkte brauchen den Scope `training.read`.
+
+## Gemeinsame Query-Parameter
+
+| Parameter | Genutzt von | Beschreibung |
+|-----------|---------|-------------|
+| `locale` | packs, assignments, evidence | `en` (Standard) oder `de`. Sprache von Titeln und Zusammenfassungen. |
+| `pack_id` | assignments, progress, evidence | Nach ID des Schulungspakets (UUID) filtern. |
+| `member_email` | progress, evidence | Nach E-Mail einer teilnehmenden Person filtern. |
+| `page` | progress, evidence | Seitennummer. Standard `1`. |
+| `per_page` | progress, evidence | Ergebnisse pro Seite. Standard `25`, höchstens `100`. |
+
+Seitenweise Antworten enthalten:
+
+```json
+"pagination": { "page": 1, "per_page": 25, "total": 120, "total_pages": 5 }
+```
+
+## Schulungspakete auflisten
+
+`GET /training/packs`
+
+Gibt die veröffentlichten Pakete Ihrer Bibliothek zurück.
+
+### Paketobjekt
+
+| Feld | Typ | Hinweise |
+|-------|------|-------|
+| `id` | string | Paket-ID |
+| `slug` | string | Fester Paketschlüssel |
+| `stage` | number | `1`, `2` oder `3` |
+| `track` | string | Pfad, zu dem das Paket gehört |
+| `isOptional` | boolean | Optionales Paket |
+| `version` | number | Aktuelle Version |
+| `changeType` | string | `major` oder `minor` |
+| `publishedAt` | string oder null | ISO-Zeitstempel |
+| `estimatedMinutes` | number | Geschätzte Dauer |
+| `locale` | string | Sprache des Inhalts |
+| `title` | string | Titel des Pakets |
+| `summary` | string | Kurzbeschreibung |
+| `modules` | array | Module mit `id`, `title`, `estimatedMinutes`, `optional`, `disabled` und `blockCount` |
+
+```bash
+curl "https://api.docsorb.com/api/v1/training/packs?locale=de" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+## Zuweisungen auflisten
+
+`GET /training/assignments`
+
+Optionaler Filter: `pack_id`.
+
+### Zuweisungsobjekt
+
+| Feld | Typ | Hinweise |
+|-------|------|-------|
+| `id` | string | Zuweisungs-ID |
+| `packId` | string | Paket-ID |
+| `packSlug` | string | Paketschlüssel |
+| `packStage` | number | `1`, `2` oder `3` |
+| `packTitle` | string oder null | Titel des Pakets |
+| `targetType` | string | `all`, `group` oder `role` |
+| `targetId` | string oder null | Gruppen- oder Rollen-ID |
+| `targetName` | string oder null | Gruppen- oder Rollenname |
+| `dueAt` | string oder null | ISO-Zeitstempel |
+| `reminderDays` | number[] | Tage vor dem Fälligkeitsdatum, an denen erinnert wird |
+| `createdAt` | string | ISO-Zeitstempel |
+
+Antwort: `{ "assignments": [ ... ] }`
+
+## Lernfortschritt auflisten
+
+`GET /training/progress`
+
+Optionale Filter: `member_email`, `group_id`, `pack_id`, plus Seitennummerierung.
+
+### Teilnehmerobjekt
+
+| Feld | Typ | Hinweise |
+|-------|------|-------|
+| `orgMemberId` | string | DocsOrb-Mitglieds-ID |
+| `name` | string oder null | Anzeigename |
+| `email` | string oder null | E-Mail |
+| `groupIds` | string[] | Gruppen der Person |
+| `xp` | number | Erfahrungspunkte |
+| `level` | string | Schlüssel der Kompetenzstufe |
+| `packsCompleted` | number | Abgeschlossene Pakete |
+| `lastActivityAt` | string oder null | ISO-Zeitstempel |
+| `packs` | array | Pro Paket: `packId`, `packSlug`, `assigned`, `dueAt`, `overdue`, `status` (`not_started`, `in_progress`, `completed`), `completedAt` |
+
+Antwort: `{ "learners": [ ... ], "pagination": { ... } }`
+
+## Nachweise auflisten
+
+`GET /training/evidence`
+
+Eine Zeile pro Teilnahme. Nutzen Sie sie als Nachweis nach Artikel 4 des EU AI Act.
+
+Optionale Filter: `pack_id`, `member_email`, `from` und `to` (ISO-Datum, nach Beginn filtern), `locale`, plus Seitennummerierung.
+
+### Nachweisobjekt
+
+| Feld | Typ | Hinweise |
+|-------|------|-------|
+| `orgMemberId` | string | DocsOrb-Mitglieds-ID |
+| `name` | string oder null | Anzeigename |
+| `email` | string oder null | E-Mail |
+| `packId` | string | Paket-ID |
+| `packSlug` | string | Paketschlüssel |
+| `packTitle` | string oder null | Titel des Pakets |
+| `packVersion` | number | Absolvierte Version |
+| `cycle` | number | Durchlauf, bei Auffrischungen |
+| `status` | string | `in_progress`, `completed` oder `superseded` |
+| `qualifies` | boolean | Auf der neuesten Hauptversion oder später abgeschlossen |
+| `startedAt` | string | ISO-Zeitstempel |
+| `completedAt` | string oder null | ISO-Zeitstempel |
+| `activeSeconds` | number | Aktive Lernzeit |
+| `xp` | number | Erhaltene Erfahrungspunkte |
+| `attempts` | number | Anzahl der Versuche |
+| `firstTryScore` | number oder null | Durchschnittliche Punktzahl beim ersten Versuch, oder null, wenn nichts bewertet wurde |
+| `certificateCode` | string oder null | Prüfcode des Zertifikats |
+
+Antwort: `{ "evidence": [ ... ], "pagination": { ... } }`
+
+```bash
+curl "https://api.docsorb.com/api/v1/training/evidence?from=2026-01-01&per_page=100" \
+  -H "Authorization: Bearer <api_key>"
+```

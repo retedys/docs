@@ -1,0 +1,442 @@
+---
+title: "Richtlinien-API"
+description: "Richtlinien, Versionen und Veröffentlichung über die DocsOrb-API verwalten."
+---
+
+Richtlinien gehören zu einem Unternehmen. Antworten kombinieren die Grundfelder der Richtlinie mit Feldern der aktuellen oder angefragten Version, wo angegeben.
+
+> **Wichtig:** Gelöschte Richtlinien werden nur als gelöscht markiert. Das Veröffentlichen einer Version ist ein eigener Schritt, getrennt vom Bearbeiten des Entwurfs.
+
+## Richtlinien auflisten
+
+`GET /policies`
+
+Erforderlicher Scope: `policies.read`
+
+Gibt die Richtlinien des aufrufenden Unternehmens zurück. Die Antwort kombiniert Grundfelder mit Feldern der aktuellen Version.
+
+### Query-Parameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `board_id` | string | Nein | Nach Board-ID filtern |
+| `status` | string | Nein | Nach Status der aktuellen Version filtern |
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/policies?status=draft" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "policies": [
+    {
+      "id": "policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16",
+      "name": "Employee Handbook",
+      "board_id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
+      "description": "Operational expectations and employee guidance",
+      "category": "hr",
+      "tags": ["onboarding", "people-ops"],
+      "owner_id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+      "versionId": "version_7d8c4cfe-a720-40ab-9496-4ed7fe72d8df",
+      "version": "1.0",
+      "status": "draft",
+      "effective_from": null,
+      "primary_language": "en",
+      "framework_links": [],
+      "ai_overview": "Core handbook for employee onboarding and daily operations.",
+      "ai_key_points": ["Code of conduct", "Leave policy"],
+      "content_html": "<p>Employee handbook draft</p>",
+      "content_json": {}
+    }
+  ]
+}
+```
+
+## Richtlinie erstellen
+
+`POST /policies`
+
+Erforderlicher Scope: `policies.write`
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `name` | string | Ja | Name der Richtlinie |
+| `board_id` | string | Nein | Board-ID |
+| `description` | string | Nein | Beschreibung der Richtlinie |
+| `category` | string | Nein | `security`, `privacy`, `hr`, `esg` oder `other`; unbekannte Werte werden zu `other` |
+| `tags` | string[] | Nein | Tags der Richtlinie |
+| `owner_id` | string | Nein | Mitglieds-ID |
+| `version` | string | Nein | Standard: `1.0` |
+| `status` | string | Nein | Standard: `draft`; allowed: `draft`, `in_review`, `approved`, `active`, `retired` |
+| `effective_from` | string | Nein | Gültig ab (Datum/Uhrzeit) |
+| `primary_language` | string | Nein | Sprachcode; Standard: `en` |
+| `framework_links` | JSON | Nein | Zuordnung zu Frameworks |
+| `ai_overview` | string | Nein | Zusammenfassung |
+| `ai_key_points` | JSON array | Nein | Kernpunkte |
+| `content_html` | string | Nein | HTML-Inhalt |
+| `content_json` | JSON | Nein | Strukturierter Inhalt |
+| `stakeholder_ids` | string[] | Nein | Vollständige Liste der Mitglieds-IDs der Beteiligten |
+| `audience_group_ids` | string[] | Nein | Vollständige Liste der Gruppen-IDs der Zielgruppe |
+
+Antwortet mit `201 Created`.
+
+### Beispielanfrage
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/policies" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Employee Handbook",
+    "board_id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
+    "description": "Operational expectations and employee guidance",
+    "category": "hr",
+    "tags": ["onboarding", "people-ops"],
+    "owner_id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+    "status": "draft",
+    "primary_language": "en",
+    "ai_overview": "Core handbook for employee onboarding and daily operations.",
+    "ai_key_points": ["Code of conduct", "Leave policy"],
+    "content_html": "<p>Employee handbook draft</p>",
+    "content_json": {},
+    "stakeholder_ids": ["member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3"],
+    "audience_group_ids": ["group_59c93452-4e60-4113-bd03-f2bce9e82542"]
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "policy": {
+    "id": "policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16",
+    "name": "Employee Handbook",
+    "board_id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
+    "description": "Operational expectations and employee guidance",
+    "category": "hr",
+    "tags": ["onboarding", "people-ops"],
+    "owner_id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+    "version": "1.0",
+    "status": "draft",
+    "effective_from": null,
+    "primary_language": "en",
+    "framework_links": [],
+    "ai_overview": "Core handbook for employee onboarding and daily operations.",
+    "ai_key_points": ["Code of conduct", "Leave policy"],
+    "content_html": "<p>Employee handbook draft</p>",
+    "content_json": {}
+  }
+}
+```
+
+## Einzelne Richtlinie abrufen
+
+`GET /policies/{policyId}`
+
+Erforderlicher Scope: `policies.read`
+
+Ohne `version` gibt DocsOrb die aktuelle Version zurück.
+
+### Pfadparameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `policyId` | string | Ja | Richtlinien-ID |
+
+### Query-Parameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `version` | string | Nein | Versionsbezeichnung wie `1.0` |
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16?version=1.0" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "policy": {
+    "id": "policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16",
+    "name": "Employee Handbook",
+    "board_id": "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb",
+    "description": "Operational expectations and employee guidance",
+    "category": "hr",
+    "tags": ["onboarding", "people-ops"],
+    "owner_id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+    "version": "1.0",
+    "status": "draft",
+    "effective_from": null,
+    "primary_language": "en",
+    "framework_links": [],
+    "ai_overview": "Core handbook for employee onboarding and daily operations.",
+    "ai_key_points": ["Code of conduct", "Leave policy"],
+    "content_html": "<p>Employee handbook draft</p>",
+    "content_json": {}
+  },
+  "versionId": "version_7d8c4cfe-a720-40ab-9496-4ed7fe72d8df",
+  "stakeholders": ["member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3"],
+  "audience": ["group_59c93452-4e60-4113-bd03-f2bce9e82542"]
+}
+```
+
+## Richtlinie ändern
+
+`PATCH /policies/{policyId}`
+
+Erforderlicher Scope: `policies.write`
+
+Unterstützt Teiländerungen an Grundfeldern und Feldern der aktuellen Version.
+
+### Unterstützte Felder
+
+| Feld |
+|-------|
+| `name` |
+| `description` |
+| `category` |
+| `tags` |
+| `owner_id` |
+| `board_id` |
+| `effective_from` |
+| `primary_language` |
+| `framework_links` |
+| `ai_overview` |
+| `ai_key_points` |
+| `content_html` |
+| `content_json` |
+| `status` |
+| `stakeholder_ids` |
+| `audience_group_ids` |
+
+`stakeholder_ids` und `audience_group_ids` ersetzen die jeweilige Liste vollständig.
+
+### Beispielanfrage
+
+```bash
+curl -X PATCH "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "description": "Updated operational expectations",
+    "status": "draft",
+    "audience_group_ids": ["group_59c93452-4e60-4113-bd03-f2bce9e82542"]
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "policy": {
+    "id": "policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16",
+    "description": "Updated operational expectations",
+    "status": "draft"
+  }
+}
+```
+
+## Richtlinie löschen
+
+`DELETE /policies/{policyId}`
+
+Erforderlicher Scope: `policies.write`
+
+Markiert die Richtlinie als gelöscht und gibt eine Erfolgsmeldung zurück.
+
+### Beispielanfrage
+
+```bash
+curl -X DELETE "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "success": true
+}
+```
+
+## Richtlinienversionen auflisten
+
+`GET /policies/{policyId}/versions`
+
+Erforderlicher Scope: `policies.read`
+
+Gibt die Versionsdaten der Richtlinie zurück.
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16/versions" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "versions": [
+    {
+      "id": "version_7d8c4cfe-a720-40ab-9496-4ed7fe72d8df",
+      "version": "1.0",
+      "status": "draft",
+      "effective_from": null,
+      "created_at": "2026-04-09T10:00:00.000Z",
+      "updated_at": "2026-04-09T10:00:00.000Z"
+    }
+  ]
+}
+```
+
+## Richtlinienversion erstellen
+
+`POST /policies/{policyId}/versions`
+
+Erforderlicher Scope: `policies.write`
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `type` | string | Nein | `minor` (Standard) oder `major` |
+
+### Verhalten
+
+- `minor` übernimmt den Inhalt der aktuellen Version (zum Beispiel `1.0` → `1.1`).
+- `major` erstellt eine neue, leere Entwurfsversion (zum Beispiel `1.1` → `2.0`).
+
+Antwortet mit `201 Created`.
+
+### Beispielanfrage
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16/versions" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "minor"
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "version": {
+    "id": "version_1ccf6bb7-6c90-4f09-b1ce-2792ba979f32",
+    "version": "1.1",
+    "status": "draft",
+    "effective_from": null
+  },
+  "previousVersion": "1.0",
+  "newVersion": "1.1"
+}
+```
+
+## Richtlinienversion ändern
+
+`PATCH /policies/{policyId}/versions/{version}`
+
+Erforderlicher Scope: `policies.write`
+
+Nur Entwurfsversionen lassen sich direkt bearbeiten.
+
+### Unterstützte Felder
+
+| Feld |
+|-------|
+| `effective_from` |
+| `primary_language` |
+| `framework_links` |
+| `ai_overview` |
+| `ai_key_points` |
+| `content_html` |
+| `content_json` |
+| `status` |
+| `version` |
+
+### Beispielanfrage
+
+```bash
+curl -X PATCH "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16/versions/1.1" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ai_overview": "Updated handbook summary for v1.1",
+    "status": "draft"
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "version": {
+    "id": "version_1ccf6bb7-6c90-4f09-b1ce-2792ba979f32",
+    "version": "1.1",
+    "status": "draft",
+    "ai_overview": "Updated handbook summary for v1.1"
+  }
+}
+```
+
+## Richtlinienversion löschen
+
+`DELETE /policies/{policyId}/versions/{version}`
+
+Erforderlicher Scope: `policies.write`
+
+### Verhalten
+
+- Die letzte verbleibende Version kann nicht gelöscht werden.
+- Ist die gelöschte Version die aktuelle, setzt DocsOrb die neueste verbleibende Version als aktuell.
+- Antwortet mit einer leeren Erfolgsantwort.
+
+### Beispielanfrage
+
+```bash
+curl -X DELETE "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16/versions/1.1" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+## Richtlinienversion veröffentlichen
+
+`POST /policies/{policyId}/versions/{version}/publish`
+
+Erforderlicher Scope: `policies.publish`
+
+Markiert die Version als freigegeben und setzt sie als aktuelle Version der Richtlinie.
+
+### Beispielanfrage
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/policies/policy_97d0f0ea-bca9-429f-9ca8-bb629c3dff16/versions/1.1/publish" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "version": {
+    "id": "version_1ccf6bb7-6c90-4f09-b1ce-2792ba979f32",
+    "version": "1.1",
+    "status": "approved",
+    "effective_from": "2026-05-01T00:00:00.000Z"
+  }
+}
+```

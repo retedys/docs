@@ -1,0 +1,56 @@
+---
+title: "Guardrails verbinden"
+description: "Guardrails in KI-Clients über MCP, das SDK, die API oder Browser Shield durchsetzen."
+---
+
+**In der App:** **Entwickler** > Tab **Verbinden**. Alternativ oben unter **Guardrails** die Schaltfläche **Verbinden**. Nur für Admins.
+
+Guardrails wirken nur dort, wo sie verbunden sind. Wählen Sie eine oder mehrere dieser Methoden.
+
+| Methode | Wofür |
+| --- | --- |
+| **MCP** | KI-Assistenten und Coding-Tools wie Claude, ChatGPT, Cursor oder VS Code. |
+| **SDK** | Ihre eigenen Apps in JavaScript oder TypeScript. |
+| **API** | Jedes andere System. Sie exportieren Guardrails und senden Ereignisse zurück. |
+| **Browser Shield** | KI-Websites, die in Chrome oder Edge geöffnet werden. |
+
+## MCP
+
+1. Gehen Sie zu **Entwickler** > **Verbinden** und wählen Sie **MCP**.
+2. Wählen Sie Ihren Client: **Cursor**, **VS Code**, **Claude Code**, **Claude Desktop**, **Codex CLI**, **Gemini CLI**, **Windsurf**, **ChatGPT** oder **Other**.
+3. Folgen Sie dem angezeigten Schritt für diesen Client:
+   - Wählen Sie **Zu** und den Client-Namen **hinzufügen**, zum Beispiel **Zu Cursor hinzufügen**, um mit einem Klick zu installieren, oder
+   - **Befehl kopieren** und in einem Terminal ausführen, oder
+   - **Konfiguration kopieren** und in die MCP-Einstellungen des Clients einfügen.
+
+Öffnet die Schaltfläche Ihren Client nicht, wählen Sie **MCP-URL kopieren** und fügen Sie sie manuell hinzu.
+
+Bei der ersten Nutzung fragt der Client, ob er sich mit DocsOrb verbinden soll. Sie melden sich im Browser an und bestätigen die Berechtigungen. Einen API-Schlüssel brauchen Sie nicht.
+
+Verbundene Clients sehen und entfernen Sie unter **Entwickler** > **Apps**. Mit **Zugriff widerrufen** trennen Sie einen Client.
+
+## SDK
+
+1. Gehen Sie zu **Entwickler** > **Verbinden** und wählen Sie **SDK**.
+2. Wählen Sie **API-Schlüssel erstellen**. Der Schlüssel erhält den nötigen Scope.
+3. Installieren Sie das Paket und erstellen Sie einen Client. Kopieren Sie den Code aus der App, damit die Adresse für Ihren Arbeitsbereich stimmt.
+
+```bash
+pnpm add @docsorb/sdk
+```
+
+```ts
+import { createClient } from "@docsorb/sdk"
+
+const docsorb = createClient("https://sdk.docsorb.com", key)
+```
+
+## API
+
+1. Gehen Sie zu **Entwickler** > **Verbinden** und wählen Sie **API**.
+2. Wählen Sie **API-Schlüssel erstellen**. Der Schlüssel erhält die Scopes `guardrails.read` und `guardrails.events.write`.
+3. Exportieren Sie über die API aktive Guardrails und senden Sie Ereignisse zurück. Siehe [Guardrails und Browser Shield API](/de/api/guardrails-and-shield).
+
+## Browser Shield
+
+Wählen Sie **Browser Shield**, um die Erweiterung herunterzuladen und mit diesem Arbeitsbereich zu verbinden. Siehe [Browser Shield](/de/control/browser-shield).

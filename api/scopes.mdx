@@ -35,17 +35,25 @@ DocsOrb API keys are company-scoped and scope-based. Assign only the scopes your
 | `guardrails.read` | Export active guardrails |
 | `guardrails.events.write` | Record guardrail enforcement events |
 | `shield.read` | Read the Browser Shield enforcement bundle |
-| `shield.evaluate` | Evaluate content against guardrails |
-| `shield.discoveries.write` | Report AI tool discoveries to AI Radar |
+| `shield.evaluate` | Evaluate, sanitize and anonymize content against guardrails |
+| `shield.discoveries.write` | Report AI tool discoveries to AI Radar (**Discovery**) |
 
 > **Note:** Guardrails and Browser Shield endpoints also require an active DocsOrb subscription. The `shield.*` and `guardrails.*` scopes are used primarily by the Browser Shield extension and custom enforcement integrations.
 
+## Training scopes
+
+| Scope | Used for |
+|-------|----------|
+| `training.read` | Read training packs, assignments, learner progress and evidence. See [Training API](/api/training). |
+| `training.learn` | Answer quiz questions from assigned AI literacy packs through the DocsOrb training MCP server. Answers count toward the learner's progress. |
+
 ## API key presets
 
-During API key creation, DocsOrb provides these presets:
+When you create a key in **Developers** > **Create API key**, DocsOrb offers these presets:
 
 | Preset | Behavior |
 |--------|----------|
+| `DocsOrb SDK` | Selects `shield.evaluate`, for evaluate, sanitize and anonymize calls through the SDK |
 | `Read-only` | Preselects all `.read` scopes |
 | `Read-write` | Preselects all `.read` and `.write` scopes (excludes delete, publish, and evaluate scopes) |
 | `Full access` | Preselects every available scope |

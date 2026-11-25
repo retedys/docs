@@ -1,0 +1,69 @@
+---
+title: "Compliance"
+description: "Die für Sie geltenden Frameworks wählen, ihre Kontrollen verfolgen und Nachweise verknüpfen."
+---
+
+**In der App:** **Compliance** in der Seitenleiste. Nur für Admins.
+
+Compliance zeigt, wie Ihr Unternehmen KI-Vorschriften und -Standards wie den EU AI Act erfüllt. Ein **Framework** ist eine Vorschrift oder ein Standard. Seine **Anforderungen** sind **Kontrollen** zugeordnet: den Maßnahmen, mit denen Ihr Unternehmen sie erfüllt. Zu jeder Kontrolle verknüpfen Sie **Nachweise**.
+
+Die Seite hat drei Tabs: **Kontrollen**, **Frameworks** und **Kontext**.
+
+## 1. Unternehmenskontext festlegen
+
+Beginnen Sie hier. Ihre Antworten bestimmen, welche Kontrollen für Sie gelten.
+
+1. Gehen Sie zu **Compliance** > **Kontext**.
+2. Beantworten Sie die Fragen, zum Beispiel wie Ihr Unternehmen KI nutzt (**Wir nutzen KI anderer Unternehmen**, **Wir entwickeln oder trainieren eigene** oder **Beides**), ob Sie in der EU tätig sind und ob die KI personenbezogene Daten verarbeitet.
+3. Mit **Antworten aktualisieren** ändern Sie die Antworten später.
+
+Die **Erklärung zur Anwendbarkeit** darunter listet jede KI-Kontrolle, ob sie **Gilt**, und die **Begründung**. Um eine Kontrolle abweichend festzulegen, wählen Sie sie aus, markieren sie und speichern. Mit **Abgeleiteten Wert verwenden** kehren Sie zum automatischen Wert zurück.
+
+## 2. Framework übernehmen
+
+1. Gehen Sie zu **Compliance** > **Frameworks**.
+2. Suchen Sie das Framework. Nutzen Sie die Suche und die Filter für Status und Rechtsraum.
+3. Öffnen Sie sein Menü und wählen Sie **Framework übernehmen**. Oder wählen Sie zuerst **Abdeckung anzeigen** und dann **Übernehmen**.
+
+Die KI-Kontrollen des Frameworks erscheinen im Tab **Kontrollen**. Frameworks mit **Lizenz erforderlich** benötigen eine zusätzliche Lizenz. Mit **Freischalten** fragen Sie sie an.
+
+Auf der Seite des Frameworks können Sie:
+
+- jede **Anforderung** mit ihrem Status sehen: **Abgedeckt**, **Umgesetzt**, **In Bearbeitung**, **Lücke** oder **Außerhalb des KI-Bereichs**
+- eine nicht zutreffende Anforderung **Ausschließen** oder wieder **Einbeziehen**
+- mit **Restliche übernehmen** noch nicht übernommene Kontrollen hinzufügen
+- mit **Übernahme aufheben** das Framework entfernen. Kontrollen, die nur dieses Framework nutzt, werden samt Nachweisen und Fortschritt gelöscht. Kontrollen, die andere übernommene Frameworks auch nutzen, bleiben.
+
+## 3. An Kontrollen arbeiten
+
+Gehen Sie zu **Compliance** > **Kontrollen**. Jede Zeile zeigt **Wirksamkeit**, **Kontrolle**, **Bereich**, **Regulierungen** und **Status**. Die Zeile über der Tabelle zeigt, wie viele KI-Kontrollen noch offen sind.
+
+Mit **Nicht-KI-Kontrollen anzeigen** sehen Sie auch Kontrollen, die DocsOrb nicht abbildet, für das vollständige Bild einer Vorschrift.
+
+Öffnen Sie eine Kontrolle und legen Sie fest:
+
+| Feld | Werte |
+| --- | --- |
+| Status | **Nicht umgesetzt**, **Teilweise**, **Umgesetzt**, **Verifiziert** |
+| **Durchsetzung** | **Dokumentiert**, **Kommuniziert**, **Überwacht**, **Durchgesetzt**, **Verifiziert** |
+| **Inhaber** | Eine Person in Ihrem Unternehmen |
+| **Überprüfungsintervall** | Wie oft geprüft wird |
+| **Reifegrad** und **Notizen** | Freie Beschreibung |
+
+**Zugeordnete Anforderungen** zeigt, welche Framework-Anforderungen diese Kontrolle abdeckt.
+
+## 4. Nachweise verknüpfen
+
+1. Öffnen Sie eine Kontrolle.
+2. Wählen Sie unter **Nachweise** die Option **Nachweis hinzufügen**.
+3. Wählen Sie den **Nachweistyp**: **Richtlinie**, **Bestätigungskampagne**, **Schulung**, **Guardrail**, **Guardrail-Erkennung** oder **Manuelle Datei / Link**.
+4. Wählen Sie die **Quelle**, oder geben Sie bei einer manuellen Datei den **Dateiname** und optional **Link** und **Beschreibung** ein.
+5. Speichern Sie.
+
+Verknüpfte Richtlinien, Kampagnen, Schulungen und Guardrails aktualisieren sich live. **Berechnete Wirksamkeit** zeigt, wie viele Nachweisquellen in gutem Zustand sind, zum Beispiel wenn eine Kampagne eine hohe Unterschriftenquote hat.
+
+Guardrails, die **aus einem Framework** erstellt wurden, sind automatisch mit Kontrollen verknüpft. Siehe [Guardrails](/de/control/guardrails).
+
+## Export für ein Audit
+
+Gehen Sie zu [Berichte](/de/prove/reports) und laden Sie das **Audit-Paket** herunter.

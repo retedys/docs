@@ -1,0 +1,94 @@
+---
+title: "Rate Limits und Fehler"
+description: "Standard-Rate-Limits, Antwort-Header und typische Fehlerantworten."
+---
+
+DocsOrb begrenzt die Anfragerate für die gesamte externe Schnittstelle `/api/v1`.
+
+## Standard-Rate-Limits
+
+| Zeitfenster | Standardgrenze |
+|-------------|----------------|
+| Pro Minute | `300` Anfragen |
+| Pro Stunde | `5.000` Anfragen |
+| Pro Tag | `25.000` Anfragen |
+
+> **Hinweis:** Die Grenzen werden auf Unternehmensebene festgelegt, gezählt wird pro API-Schlüssel. Abweichende Grenzen pro Schlüssel sind möglich. Wenden Sie sich an DocsOrb, wenn Ihre Integration höhere Grenzen braucht.
+
+## Antworten bei Überschreitung
+
+Überschreitet eine Anfrage eine Grenze, antwortet DocsOrb mit `429 Too Many Requests`.
+
+### Antwort-Header
+
+Authentifizierte Anfragen enthalten Rate-Limit-Header:
+
+| Header | Beschreibung |
+|--------|--------------|
+| `x-ratelimit-limit` | Grenze im aktuellen Zeitfenster |
+| `x-ratelimit-remaining` | Verbleibende Anfragen im aktuellen Zeitfenster |
+| `x-ratelimit-reset` | Sekunden bis zum Zurücksetzen des Zeitfensters |
+| `retry-after` | Sekunden bis zum nächsten Versuch (bei `429`-Antworten) |
+
+### Beispiel `429 Too Many Requests`
+
+```json
+{
+  "status": 429,
+  "message": "Rate limit exceeded",
+  "data": {
+    "requestId": "req_123",
+    "retryAfterSeconds": 18
+  }
+}
+```
+
+## Fehlermodell
+
+DocsOrb nutzt die üblichen HTTP-Statuscodes. Fehlerantworten enthalten auf oberster Ebene `status` und `message`. Manche Antworten enthalten zusätzlich ein Objekt `data` mit maschinenlesbaren Details.
+
+Bei Authentifizierungs-, Abonnement- und Rate-Limit-Fehlern kann die Antwort diese Felder enthalten:
+
+| Feld | Beschreibung |
+|------|--------------|
+| `requestId` | Anfrage-ID für Support und Fehlersuche |
+| `errorCode` | Maschinenlesbarer Fehlercode |
+| `requiredScope` | Fehlender Scope bei Berechtigungsfehlern |
+| `retryAfterSeconds` | Empfohlene Wartezeit bei gedrosselten Anfragen |
+
+## Häufige Statuscodes
+
+| Status | Bedeutung |
+|--------|-----------|
+| `200 OK` | Anfrage erfolgreich |
+| `201 Created` | Ressource erstellt |
+| `400 Bad Request` | Anfragetext oder Parameter ungültig |
+| `401 Unauthorized` | API-Schlüssel fehlt, ist ungültig oder abgelaufen |
+| `403 Forbidden` | Gültiger Schlüssel, aber Scope fehlt, oder ein aktives Abonnement ist erforderlich |
+| `404 Not Found` | Ressource nicht gefunden |
+| `429 Too Many Requests` | Rate Limit überschritten |
+| `500 Internal Server Error` | Unerwarteter Serverfehler |
+
+## Endpunkte mit Abonnementpflicht
+
+Guardrails- und Browser-Shield-Endpunkte erfordern ein aktives DocsOrb-Abonnement. Ohne Abonnement antworten sie mit `403 Forbidden` und dem Fehlercode `subscription_required`.
+
+```json
+{
+  "status": 403,
+  "message": "Active subscription required",
+  "data": {
+    "requestId": "req_123",
+    "errorCode": "subscription_required"
+  }
+}
+```
+
+### Beispiel `400 Bad Request`
+
+```json
+{
+  "status": 400,
+  "message": "No valid update fields were provided"
+}
+```

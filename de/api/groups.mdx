@@ -1,0 +1,191 @@
+---
+title: "Gruppen-API"
+description: "Gruppen und Mitgliedschaften über die DocsOrb-API verwalten."
+---
+
+Gruppen sind Personengruppen eines Unternehmens, etwa für Zielgruppen und Abläufe. Beim Löschen einer Gruppe werden die Gruppe und ihre Mitgliedschaften entfernt.
+
+## Gruppen auflisten
+
+`GET /groups`
+
+Erforderlicher Scope: `groups.read`
+
+Gibt die Gruppen des aufrufenden Unternehmens mit `member_count` zurück.
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/groups" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "groups": [
+    {
+      "id": "group_59c93452-4e60-4113-bd03-f2bce9e82542",
+      "name": "People Ops",
+      "description": "People Operations team",
+      "type": "department",
+      "member_count": 12
+    }
+  ]
+}
+```
+
+## Gruppe erstellen
+
+`POST /groups`
+
+Erforderlicher Scope: `groups.write`
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `name` | string | Ja | Name der Gruppe |
+| `description` | string | Nein | Beschreibung der Gruppe |
+| `type` | string | Nein | `department`, `team`, `location` oder `custom`; Standard: `custom` |
+| `member_ids` | string[] | Nein | Vollständige Liste der ersten Mitglieder |
+
+### Beispielanfrage
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/groups" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "People Ops",
+    "description": "People Operations team",
+    "type": "department",
+    "member_ids": [
+      "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3"
+    ]
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "group": {
+    "id": "group_59c93452-4e60-4113-bd03-f2bce9e82542",
+    "name": "People Ops",
+    "description": "People Operations team",
+    "type": "department",
+    "member_ids": [
+      "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3"
+    ]
+  }
+}
+```
+
+## Gruppe abrufen
+
+`GET /groups/{groupId}`
+
+Erforderlicher Scope: `groups.read`
+
+Gibt die Gruppe mit `member_ids` zurück.
+
+### Pfadparameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `groupId` | string | Ja | Gruppen-ID |
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/groups/group_59c93452-4e60-4113-bd03-f2bce9e82542" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "group": {
+    "id": "group_59c93452-4e60-4113-bd03-f2bce9e82542",
+    "name": "People Ops",
+    "description": "People Operations team",
+    "type": "department",
+    "member_ids": [
+      "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3"
+    ]
+  }
+}
+```
+
+## Gruppe ändern
+
+`PATCH /groups/{groupId}`
+
+Erforderlicher Scope: `groups.write`
+
+Unterstützt Teiländerungen. `member_ids` ersetzt die Mitgliederliste vollständig.
+
+### Erlaubte Felder
+
+| Feld |
+|-------|
+| `name` |
+| `description` |
+| `type` |
+| `member_ids` |
+
+### Beispielanfrage
+
+```bash
+curl -X PATCH "https://api.docsorb.com/api/v1/groups/group_59c93452-4e60-4113-bd03-f2bce9e82542" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "description": "People Operations and compliance team",
+    "member_ids": [
+      "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+      "member_7965f8d0-0da5-49ee-bdd7-ecfdb910b980"
+    ]
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "group": {
+    "id": "group_59c93452-4e60-4113-bd03-f2bce9e82542",
+    "description": "People Operations and compliance team",
+    "member_ids": [
+      "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+      "member_7965f8d0-0da5-49ee-bdd7-ecfdb910b980"
+    ]
+  }
+}
+```
+
+## Gruppe löschen
+
+`DELETE /groups/{groupId}`
+
+Erforderlicher Scope: `groups.write`
+
+Löscht die Gruppe und ihre Mitgliedschaften.
+
+### Beispielanfrage
+
+```bash
+curl -X DELETE "https://api.docsorb.com/api/v1/groups/group_59c93452-4e60-4113-bd03-f2bce9e82542" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "success": true
+}
+```

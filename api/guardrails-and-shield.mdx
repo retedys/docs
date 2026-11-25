@@ -1,9 +1,9 @@
 ---
 title: "Guardrails & Browser Shield API"
-description: "Export guardrails, evaluate content, and report AI discoveries."
+description: "Export guardrails, evaluate, sanitize and anonymize content, and report AI discoveries."
 ---
 
-These endpoints power [AI Guardrails](/ai/guardrails) enforcement and [AI Radar](/ai/radar) discovery. They are used primarily by the DocsOrb Browser Shield extension, and can also be used by custom enforcement integrations.
+These endpoints power [Guardrails](/control/guardrails) enforcement and AI Radar in [Discovery](/control/discovery). They are used primarily by the DocsOrb Browser Shield extension, and can also be used by custom enforcement integrations.
 
 > **Important:** All endpoints on this page require an **active DocsOrb subscription**. Without one they return `403 Forbidden` with the error code `subscription_required`.
 
@@ -46,7 +46,7 @@ curl -X GET "https://api.docsorb.com/api/v1/guardrails" \
 
 Required scope: `guardrails.events.write`
 
-Records an enforcement event for [AI Analytics](/ai/analytics). Field names are accepted in camelCase or snake_case.
+Records an enforcement event. Events appear in **Guardrails** > **Logs**. Field names are accepted in camelCase or snake_case.
 
 ### Request body
 
@@ -99,6 +99,38 @@ Evaluates a piece of content against the company's active guardrails and returns
 }
 ```
 
+## Sanitize or anonymize content
+
+`POST /guardrails/sanitize`
+
+`POST /guardrails/anonymize`
+
+Required scope: `shield.evaluate`
+
+Both endpoints evaluate the content like `POST /guardrails/evaluate` and also return a rewritten copy with sensitive data removed. The British spellings `/guardrails/sanitise` and `/guardrails/anonymise` work too.
+
+| Endpoint | Replacement |
+|----------|-------------|
+| `sanitize` | Each match is replaced by its type, for example `[EMAIL]`. |
+| `anonymize` | Each value is replaced by a numbered token. The same value gets the same token. A `mapping` lists each token and its original value, so you can restore the text later. |
+
+### Request body
+
+Same fields as `POST /guardrails/evaluate`.
+
+### Response
+
+The evaluation fields, plus:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `text` | string | The rewritten content |
+| `changed` | boolean | `true` if anything was replaced |
+| `replacements` | array | Each replacement with `type`, `replacement`, `start` and `end` |
+| `mapping` | array | `anonymize` only: each `token` with its `type` and `original` value. Empty for `sanitize`. |
+
+> **Important:** The `mapping` contains the original sensitive values. Store it securely or discard it.
+
 ## Get the Shield enforcement bundle
 
 `GET /shield/enforcement-bundle`
@@ -126,7 +158,7 @@ Returns everything a Browser Shield client needs to enforce locally: tools, guar
 
 Required scope: `shield.discoveries.write`
 
-Reports observed AI tool usage to [AI Radar](/ai/radar). Accepts up to 200 discoveries per request and returns `202 Accepted`.
+Reports observed AI tool usage to AI Radar in [Discovery](/control/discovery). Accepts up to 200 discoveries per request and returns `202 Accepted`.
 
 ### Request body
 

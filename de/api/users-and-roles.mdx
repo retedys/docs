@@ -1,0 +1,301 @@
+---
+title: "Benutzer- und Rollen-API"
+description: "Benutzer, Einladungen und Rollen über die DocsOrb-API verwalten."
+---
+
+Benutzer gehören in der DocsOrb-API zu einem Unternehmen. Neue Benutzer entstehen über Einladungen, nicht durch direktes Anlegen eines Kontos.
+
+> **Wichtig:** Nutzen Sie `POST /users/invitations`, um einer neuen Person über die externe API Zugang zu geben.
+
+## Benutzer auflisten
+
+`GET /users`
+
+Erforderlicher Scope: `users.read`
+
+Gibt die Mitglieder des Unternehmens mit zugewiesenen Rollen und Gruppennamen zurück.
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/users" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "users": [
+    {
+      "id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+      "email": "sarah.chen@example.com",
+      "display_name": "Sarah Chen",
+      "department": "People Ops",
+      "job_title": "People Operations Lead",
+      "manager_id": null,
+      "status": "active",
+      "avatar_url": null,
+      "presets": ["Org Admin"],
+      "group_names": ["People Ops", "San Francisco"]
+    }
+  ]
+}
+```
+
+## Benutzereinladung erstellen
+
+`POST /users/invitations`
+
+Erforderlicher Scope: `users.write`
+
+Erstellt eine Einladung und gibt die Einladungsdaten und das Token zurück.
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `email` | string | Ja | E-Mail-Adresse der eingeladenen Person |
+| `role` | string | Ja | Kennung der Rolle |
+| `preset_name` | string | Nein | Name der Rolle |
+| `expires_at` | string | Nein | Ablauf der Einladung; Standard: 7 Tage nach Erstellung |
+
+### Beispielanfrage
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/users/invitations" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "sarah.chen@example.com",
+    "role": "employee",
+    "preset_name": "Employee",
+    "expires_at": "2026-05-01T00:00:00.000Z"
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "invitation": {
+    "email": "sarah.chen@example.com",
+    "role": "employee",
+    "preset_name": "Employee",
+    "expires_at": "2026-05-01T00:00:00.000Z"
+  },
+  "token": "invite_token_placeholder"
+}
+```
+
+## Benutzer ändern
+
+`PATCH /users/{orgMemberId}`
+
+Erforderlicher Scope: `users.write`
+
+Unterstützt Teiländerungen.
+
+### Erlaubte Felder
+
+| Feld |
+|-------|
+| `display_name` |
+| `department` |
+| `job_title` |
+| `manager_id` |
+| `status` |
+| `avatar_url` |
+| `preset_ids` |
+
+`preset_ids` ersetzt die Liste der zugewiesenen Rollen vollständig.
+
+### Beispielanfrage
+
+```bash
+curl -X PATCH "https://api.docsorb.com/api/v1/users/member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "job_title": "Senior People Operations Lead",
+    "preset_ids": ["preset_1", "preset_2"]
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "user": {
+    "id": "member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3",
+    "job_title": "Senior People Operations Lead",
+    "preset_ids": ["preset_1", "preset_2"]
+  }
+}
+```
+
+## Benutzer löschen
+
+`DELETE /users/{orgMemberId}`
+
+Erforderlicher Scope: `users.write`
+
+Entfernt das Mitglied und abhängige Datensätze.
+
+### Beispielanfrage
+
+```bash
+curl -X DELETE "https://api.docsorb.com/api/v1/users/member_2f7615c1-ae00-4c0e-b675-6d6a5c9578d3" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "success": true
+}
+```
+
+## Rollen auflisten
+
+`GET /roles`
+
+Erforderlicher Scope: `users.read`
+
+Gibt Rollen und Berechtigungsdefinitionen zurück.
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/roles" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "roles": [
+    {
+      "id": "preset_1",
+      "name": "Compliance Manager",
+      "description": "Manages compliance workflows",
+      "permission_ids": ["perm_1", "perm_2"]
+    }
+  ],
+  "permissions": [
+    {
+      "id": "perm_1"
+    },
+    {
+      "id": "perm_2"
+    }
+  ]
+}
+```
+
+## Rolle erstellen
+
+`POST /roles`
+
+Erforderlicher Scope: `users.write`
+
+Erstellt eine eigene Rolle.
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `name` | string | Ja | Name der Rolle |
+| `description` | string | Nein | Beschreibung der Rolle |
+| `permission_ids` | string[] | Nein | Vollständige Liste der Berechtigungen |
+
+### Beispielanfrage
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/roles" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Compliance Manager",
+    "description": "Manages compliance workflows",
+    "permission_ids": ["perm_1", "perm_2"]
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "role": {
+    "id": "preset_1",
+    "name": "Compliance Manager",
+    "description": "Manages compliance workflows",
+    "permission_ids": ["perm_1", "perm_2"]
+  }
+}
+```
+
+## Rolle ändern
+
+`PATCH /roles/{presetId}`
+
+Erforderlicher Scope: `users.write`
+
+Unterstützt Teiländerungen. `permission_ids` ersetzt die Berechtigungen vollständig.
+
+### Erlaubte Felder
+
+| Feld |
+|-------|
+| `name` |
+| `description` |
+| `permission_ids` |
+
+### Beispielanfrage
+
+```bash
+curl -X PATCH "https://api.docsorb.com/api/v1/roles/preset_1" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "description": "Manages compliance workflows and policy operations",
+    "permission_ids": ["perm_1", "perm_2", "perm_3"]
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "role": {
+    "id": "preset_1",
+    "description": "Manages compliance workflows and policy operations",
+    "permission_ids": ["perm_1", "perm_2", "perm_3"]
+  }
+}
+```
+
+## Rolle löschen
+
+`DELETE /roles/{presetId}`
+
+Erforderlicher Scope: `users.write`
+
+Löscht eine eigene Rolle. Systemrollen lassen sich nicht löschen.
+
+### Beispielanfrage
+
+```bash
+curl -X DELETE "https://api.docsorb.com/api/v1/roles/preset_1" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "success": true
+}
+```

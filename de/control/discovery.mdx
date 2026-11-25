@@ -1,0 +1,51 @@
+---
+title: "Erkennung"
+description: "Genutzte KI-Tools finden und sie ins Inventar aufnehmen, blockieren oder ignorieren."
+---
+
+**In der App:** **Erkennung** in der Seitenleiste. Nur für Admins.
+
+Die Erkennung sammelt KI-Tools, die genutzt werden, aber noch nicht in Ihrem [Inventar](/de/control/tools) stehen. Das wird oft Schatten-KI genannt. Sie entscheiden, was mit jedem Tool passiert.
+
+Die Seite hat zwei Tabs: **AI Radar** und **Blockiert**. Das Abzeichen **Live** neben dem Titel bedeutet, dass mindestens eine Quelle Daten sendet.
+
+## Quellen
+
+Oben im Tab **AI Radar** sehen Sie, woher die Funde kommen.
+
+| Quelle | Wie sie KI-Tools findet | Einrichtung |
+| --- | --- | --- |
+| **Browser** | Browser Shield sieht, welche KI-Websites geöffnet werden. | Browser Shield installieren. Siehe [Browser Shield](/de/control/browser-shield). |
+| **Code** | Durchsucht GitHub- oder GitLab-Repositorys nach KI-Bibliotheken und -Diensten. | Karte **Code** wählen, dann **Mit GitHub verbinden** oder **Mit GitLab verbinden**. |
+
+### Code-Repositorys scannen
+
+1. Gehen Sie zu **Erkennung** > **AI Radar** und wählen Sie die Karte **Code**.
+2. Wählen Sie **Mit GitHub verbinden** oder **Mit GitLab verbinden** und melden Sie sich an. DocsOrb erhält nur Lesezugriff.
+3. Wählen Sie die Repositorys aus. Die Liste zeigt die 100 zuletzt aktualisierten.
+4. Wählen Sie **Jetzt scannen**. Lassen Sie das Fenster geöffnet, bis der Scan abgeschlossen ist.
+
+Mit **Auto-Scan aktivieren** wird alle 7 Tage erneut gescannt. Um das Scannen zu beenden, wählen Sie **Trennen**. Ergebnisse früherer Scans bleiben erhalten.
+
+## Funde sichten
+
+Unter **AI Radar** zeigt jede Zeile **Tool**, **Besuche**, **Zuletzt gesehen** und **Quellen**. Wählen Sie einen Tool-Namen, um zu sehen, wofür es dient, die typische Nutzung, seine öffentlichen Richtlinien und eine Risikobewertung.
+
+Wählen Sie für jedes Tool eine Aktion:
+
+| Aktion | Was passiert |
+| --- | --- |
+| **Zum Inventar hinzufügen** | Das Tool wird zur Prüfung und Freigabe in **Tools** angelegt. |
+| **Blockieren** | Browser Shield verhindert, dass die Website des Tools geöffnet wird. Das Tool wandert in den Tab **Blockiert**. |
+| **Ignorieren** | Das Tool erscheint nicht mehr im AI Radar. |
+
+Nach einer Aktion können Sie in der Meldung **Rückgängig** wählen, falls Sie sich vertan haben.
+
+Die Weltkarte zeigt, wo die erkannten Tools ihren Sitz haben, im Vergleich zu Ihrem Hauptsitz.
+
+## Tool entsperren
+
+1. Gehen Sie zu **Erkennung** > **Blockiert**.
+2. Wählen Sie beim Tool **Entsperren**.
+
+Browser Shield erlaubt die Website wieder, und das Tool kehrt zur Sichtung ins AI Radar zurück.

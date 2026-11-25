@@ -1,0 +1,279 @@
+---
+title: "Bestätigungs-API"
+description: "Bestätigungskampagnen und -nachweise über die DocsOrb-API verwalten."
+---
+
+DocsOrb bildet Bestätigungen als Kampagnen eines Unternehmens ab. Das Löschen einer Kampagne archiviert sie, statt sie endgültig zu entfernen.
+
+## Bestätigungskampagnen auflisten
+
+`GET /acknowledgments`
+
+Erforderlicher Scope: `acknowledgments.read`
+
+Gibt die Bestätigungskampagnen des aufrufenden Unternehmens mit Kennzahlen zurück.
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/acknowledgments" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "campaigns": [
+    {
+      "id": "campaign_30fc1ef3-1f75-4731-8720-7957a52be484",
+      "name": "Annual Security Acknowledgment",
+      "description": "Annual sign-off for security and privacy policies",
+      "frequency": "recurring",
+      "recurrence_config": {},
+      "grace_period_days": 7,
+      "status": "active",
+      "start_date": "2026-05-01T00:00:00.000Z",
+      "board_count": 2,
+      "audience_count": 3,
+      "ack_count": 148
+    }
+  ]
+}
+```
+
+## Bestätigungskampagne erstellen
+
+`POST /acknowledgments`
+
+Erforderlicher Scope: `acknowledgments.write`
+
+### Anfragetext
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|--------------|--------------|
+| `name` | string | Ja | Name der Kampagne |
+| `description` | string | Nein | Beschreibung der Kampagne |
+| `frequency` | string | Ja | `one_time`, `per_version` oder `recurring` |
+| `recurrence_config` | JSON | Nein | Regeln für die Wiederholung |
+| `grace_period_days` | number | Nein | Nachfrist in Tagen; Standard: `30` |
+| `status` | string | Nein | Kampagnenstatus; Standard: `active` |
+| `start_date` | string | Nein | Beginn (Datum/Uhrzeit); Standard: jetzt |
+| `board_ids` | string[] | Ja | Nicht leere Liste der Board-IDs der Kampagne |
+| `audience` | array | Ja | Nicht leere Liste von `{ target_type, target_id }` |
+
+Antwortet mit `201 Created`.
+
+### Beispielanfrage
+
+```bash
+curl -X POST "https://api.docsorb.com/api/v1/acknowledgments" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Annual Security Acknowledgment",
+    "description": "Annual sign-off for security and privacy policies",
+    "frequency": "recurring",
+    "recurrence_config": {},
+    "grace_period_days": 7,
+    "status": "active",
+    "start_date": "2026-05-01T00:00:00.000Z",
+    "board_ids": [
+      "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb"
+    ],
+    "audience": [
+      {
+        "target_type": "group",
+        "target_id": "group_59c93452-4e60-4113-bd03-f2bce9e82542"
+      }
+    ]
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "campaign": {
+    "id": "campaign_30fc1ef3-1f75-4731-8720-7957a52be484",
+    "name": "Annual Security Acknowledgment",
+    "description": "Annual sign-off for security and privacy policies",
+    "frequency": "recurring",
+    "recurrence_config": {},
+    "grace_period_days": 7,
+    "status": "active",
+    "start_date": "2026-05-01T00:00:00.000Z",
+    "board_ids": [
+      "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb"
+    ],
+    "audience": [
+      {
+        "target_type": "group",
+        "target_id": "group_59c93452-4e60-4113-bd03-f2bce9e82542"
+      }
+    ]
+  }
+}
+```
+
+## Bestätigungskampagne abrufen
+
+`GET /acknowledgments/{campaignId}`
+
+Erforderlicher Scope: `acknowledgments.read`
+
+### Pfadparameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `campaignId` | string | Ja | Kampagnen-ID |
+
+### Query-Parameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `period` | string | Nein | Filter für den Berichtszeitraum; Standard: `all` |
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/acknowledgments/campaign_30fc1ef3-1f75-4731-8720-7957a52be484?period=2026-Q2" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "campaign": {
+    "id": "campaign_30fc1ef3-1f75-4731-8720-7957a52be484",
+    "name": "Annual Security Acknowledgment",
+    "frequency": "recurring",
+    "status": "active"
+  },
+  "boards": [
+    "board_8a58d7aa-9807-4ad7-a403-e3ef4e2ce4fb"
+  ],
+  "audience": [
+    {
+      "target_type": "group",
+      "target_id": "group_59c93452-4e60-4113-bd03-f2bce9e82542"
+    }
+  ],
+  "records": [],
+  "pagination": {
+    "page": 1,
+    "per_page": 25,
+    "total": 0,
+    "total_pages": 0
+  }
+}
+```
+
+## Bestätigungskampagne ändern
+
+`PATCH /acknowledgments/{campaignId}`
+
+Erforderlicher Scope: `acknowledgments.write`
+
+Unterstützt Teiländerungen. `board_ids` und `audience` ersetzen die Listen vollständig.
+
+### Erlaubte Felder
+
+| Feld |
+|-------|
+| `name` |
+| `description` |
+| `frequency` |
+| `recurrence_config` |
+| `grace_period_days` |
+| `status` |
+| `start_date` |
+| `board_ids` |
+| `audience` |
+
+### Beispielanfrage
+
+```bash
+curl -X PATCH "https://api.docsorb.com/api/v1/acknowledgments/campaign_30fc1ef3-1f75-4731-8720-7957a52be484" \
+  -H "Authorization: Bearer <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "grace_period_days": 10,
+    "status": "paused"
+  }'
+```
+
+### Beispielantwort
+
+```json
+{
+  "campaign": {
+    "id": "campaign_30fc1ef3-1f75-4731-8720-7957a52be484",
+    "grace_period_days": 10,
+    "status": "paused"
+  }
+}
+```
+
+## Bestätigungskampagne löschen
+
+`DELETE /acknowledgments/{campaignId}`
+
+Erforderlicher Scope: `acknowledgments.write`
+
+Archiviert die Kampagne (`status: archived`), statt sie endgültig zu löschen.
+
+### Beispielanfrage
+
+```bash
+curl -X DELETE "https://api.docsorb.com/api/v1/acknowledgments/campaign_30fc1ef3-1f75-4731-8720-7957a52be484" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "success": true
+}
+```
+
+## Bestätigungsnachweise auflisten
+
+`GET /acknowledgments/{campaignId}/records`
+
+Erforderlicher Scope: `acknowledgments.read`
+
+Gibt Bestätigungsnachweise seitenweise mit Angaben zur Seitennummerierung zurück.
+
+### Query-Parameter
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|------|----------|-------------|
+| `page` | number | Nein | Seitennummer; Standard: `1` |
+| `per_page` | number | Nein | Einträge pro Seite; Standard: `25`, höchstens `100` |
+| `policy_id` | string | Nein | Nach Richtlinien-ID filtern |
+| `user_id` | string | Nein | Nach Benutzer-ID filtern |
+| `period` | string | Nein | Filter für den Berichtszeitraum; Standard: `all` |
+
+### Beispielanfrage
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/acknowledgments/campaign_30fc1ef3-1f75-4731-8720-7957a52be484/records?page=1&per_page=50" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+### Beispielantwort
+
+```json
+{
+  "records": [],
+  "pagination": {
+    "page": 1,
+    "per_page": 50,
+    "total": 0,
+    "total_pages": 0
+  }
+}
+```

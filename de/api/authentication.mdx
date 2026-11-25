@@ -1,0 +1,79 @@
+---
+title: "Authentifizierung"
+description: "Externe API-Anfragen mit einem unternehmensgebundenen API-Schlüssel authentifizieren."
+---
+
+Die DocsOrb-API authentifiziert Anfragen mit einem unternehmensgebundenen API-Schlüssel, den Sie in der DocsOrb-App unter **Entwickler** > **API-Schlüssel erstellen** anlegen. Schlüssel beginnen mit `do_live_`.
+
+## Anfragen authentifizieren
+
+Senden Sie Ihren API-Schlüssel im Header `Authorization`:
+
+```http
+Authorization: Bearer <api_key>
+```
+
+```bash
+curl -X GET "https://api.docsorb.com/api/v1/tasks" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+## Verhalten der Schlüssel
+
+| Verhalten | Details |
+|-----------|---------|
+| Schlüsseltyp | Dienstkonto-Schlüssel eines Unternehmens |
+| Erstellt unter | **Entwickler** > **API-Schlüssel erstellen** |
+| Einmalige Anzeige | Der Schlüssel wird nur einmal beim Erstellen angezeigt |
+| Ablauf | Beim Erstellen ein Datum oder **Unbegrenzt** wählen |
+| Rotation | Schlüssel unter **Entwickler** > **Schlüssel** widerrufen oder löschen |
+
+> **Wichtig:** Bewahren Sie API-Schlüssel sicher auf. Wenn Sie einen Schlüssel nach dem Erstellen verlieren, erstellen Sie einen neuen und widerrufen den alten.
+
+## Fehler bei der Authentifizierung
+
+Anfragen ohne gültigen Schlüssel erhalten `401 Unauthorized`. Abgelaufene Schlüssel ebenfalls `401`. Fehlende Scopes ergeben `403 Forbidden`.
+
+### Maschinenlesbare Fehlercodes
+
+| Fehlercode | Bedeutung |
+|------------|-----------|
+| `missing_api_key` | Die Anfrage enthielt keinen API-Schlüssel |
+| `invalid_api_key` | Der API-Schlüssel wurde nicht erkannt |
+| `expired_api_key` | Der API-Schlüssel existiert, ist aber abgelaufen |
+| `missing_scope` | Dem API-Schlüssel fehlt der nötige Scope |
+| `scope_lookup_failed` | DocsOrb konnte den nötigen Scope für die Anfrage nicht ermitteln |
+| `subscription_required` | Der Endpunkt erfordert ein aktives DocsOrb-Abonnement |
+
+### Beispiel `401 Unauthorized`
+
+```json
+{
+  "status": 401,
+  "message": "Missing or invalid API key",
+  "data": {
+    "requestId": "req_123",
+    "errorCode": "missing_api_key"
+  }
+}
+```
+
+### Beispiel `403 Forbidden`
+
+```json
+{
+  "status": 403,
+  "message": "Missing required scope",
+  "data": {
+    "requestId": "req_123",
+    "errorCode": "missing_scope",
+    "requiredScope": "tasks.write"
+  }
+}
+```
+
+## Anfragen nachverfolgen
+
+Jede erfolgreiche oder fehlgeschlagene externe API-Anfrage enthält den Antwort-Header `x-request-id`.
+
+Nennen Sie diese ID, wenn Sie den DocsOrb-Support kontaktieren. So lässt sich die Anfrage schnell finden.

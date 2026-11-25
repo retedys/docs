@@ -1,0 +1,136 @@
+---
+title: "Training API"
+description: "Read training packs, assignments, learner progress and Article 4 evidence."
+---
+
+The Training endpoints are read-only. They return the same data as **Training** in the app. Quiz answers are never returned.
+
+All endpoints need the scope `training.read`.
+
+## Common query parameters
+
+| Parameter | Used by | Description |
+|-----------|---------|-------------|
+| `locale` | packs, assignments, evidence | `en` (default) or `de`. Language of titles and summaries. |
+| `pack_id` | assignments, progress, evidence | Filter by training pack ID (UUID). |
+| `member_email` | progress, evidence | Filter by a learner's email. |
+| `page` | progress, evidence | Page number. Default `1`. |
+| `per_page` | progress, evidence | Results per page. Default `25`, maximum `100`. |
+
+Paginated responses include:
+
+```json
+"pagination": { "page": 1, "per_page": 25, "total": 120, "total_pages": 5 }
+```
+
+## List training packs
+
+`GET /training/packs`
+
+Returns the published packs in your library.
+
+### Pack object
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `id` | string | Pack ID |
+| `slug` | string | Stable pack key |
+| `stage` | number | `1`, `2` or `3` |
+| `track` | string | Track the pack belongs to |
+| `isOptional` | boolean | Optional pack |
+| `version` | number | Current version |
+| `changeType` | string | `major` or `minor` |
+| `publishedAt` | string or null | ISO datetime |
+| `estimatedMinutes` | number | Estimated duration |
+| `locale` | string | Language of the content |
+| `title` | string | Pack title |
+| `summary` | string | Short description |
+| `modules` | array | Modules with `id`, `title`, `estimatedMinutes`, `optional`, `disabled` and `blockCount` |
+
+```bash
+curl "https://api.docsorb.com/api/v1/training/packs?locale=de" \
+  -H "Authorization: Bearer <api_key>"
+```
+
+## List assignments
+
+`GET /training/assignments`
+
+Optional filter: `pack_id`.
+
+### Assignment object
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `id` | string | Assignment ID |
+| `packId` | string | Pack ID |
+| `packSlug` | string | Pack key |
+| `packStage` | number | `1`, `2` or `3` |
+| `packTitle` | string or null | Pack title |
+| `targetType` | string | `all`, `group` or `role` |
+| `targetId` | string or null | Group or role ID |
+| `targetName` | string or null | Group or role name |
+| `dueAt` | string or null | ISO datetime |
+| `reminderDays` | number[] | Days before the due date when reminders are sent |
+| `createdAt` | string | ISO datetime |
+
+Response: `{ "assignments": [ ... ] }`
+
+## List learner progress
+
+`GET /training/progress`
+
+Optional filters: `member_email`, `group_id`, `pack_id`, plus pagination.
+
+### Learner object
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `orgMemberId` | string | DocsOrb member ID |
+| `name` | string or null | Display name |
+| `email` | string or null | Email |
+| `groupIds` | string[] | Groups the learner is in |
+| `xp` | number | Experience points |
+| `level` | string | Literacy level key |
+| `packsCompleted` | number | Completed packs |
+| `lastActivityAt` | string or null | ISO datetime |
+| `packs` | array | Per pack: `packId`, `packSlug`, `assigned`, `dueAt`, `overdue`, `status` (`not_started`, `in_progress`, `completed`), `completedAt` |
+
+Response: `{ "learners": [ ... ], "pagination": { ... } }`
+
+## List evidence records
+
+`GET /training/evidence`
+
+One row per enrollment. Use it as evidence for Article 4 of the EU AI Act.
+
+Optional filters: `pack_id`, `member_email`, `from` and `to` (ISO dates, filter by start date), `locale`, plus pagination.
+
+### Evidence object
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `orgMemberId` | string | DocsOrb member ID |
+| `name` | string or null | Display name |
+| `email` | string or null | Email |
+| `packId` | string | Pack ID |
+| `packSlug` | string | Pack key |
+| `packTitle` | string or null | Pack title |
+| `packVersion` | number | Version taken |
+| `cycle` | number | Attempt cycle, for refreshers |
+| `status` | string | `in_progress`, `completed` or `superseded` |
+| `qualifies` | boolean | Completed on the latest major version or later |
+| `startedAt` | string | ISO datetime |
+| `completedAt` | string or null | ISO datetime |
+| `activeSeconds` | number | Active learning time |
+| `xp` | number | Experience points earned |
+| `attempts` | number | Number of attempts |
+| `firstTryScore` | number or null | Average first-try score, or null if nothing was graded |
+| `certificateCode` | string or null | Certificate verification code |
+
+Response: `{ "evidence": [ ... ], "pagination": { ... } }`
+
+```bash
+curl "https://api.docsorb.com/api/v1/training/evidence?from=2026-01-01&per_page=100" \
+  -H "Authorization: Bearer <api_key>"
+```

@@ -1,0 +1,89 @@
+---
+title: "Tools"
+description: "Keep a list of the AI tools your company uses, who owns them and what they may be used for."
+---
+
+**In the app:** **Tools** in the sidebar. Admins only.
+
+**Tools** is your AI inventory. Each tool has a status, an owner, rules for which data may go in, and its use cases. Employees see approved tools in the portal under **Allowed AI**.
+
+## Tabs
+
+| Tab | What it is for |
+| --- | --- |
+| **Inventory** | All active tools. |
+| **Use cases** | What each tool may be used for, with sensitivity and risk. |
+| **Archived** | Tools you no longer use. |
+| **Activity** | Changes to tools. |
+
+## Add a tool
+
+1. Go to **Tools** and select **Add AI Tool**.
+2. Choose the category:
+   - **AI apps**: standalone tools, such as ChatGPT or DeepL
+   - **AI in software**: AI features in software you already use, such as Copilot in Microsoft 365
+   - **Agents**: AI your company builds or configures, such as custom GPTs or AI steps in Zapier
+   - **Models & APIs**: models your developers use, such as the OpenAI API
+3. Enter the tool's website address and select **Fetch**, or pick a tool **from catalog**.
+4. Check the details DocsOrb filled in and save.
+
+Tools from the DocsOrb catalog come with vendor details filled in. Tools marked **Browser Shield ready** can be protected by [Browser Shield](/control/browser-shield).
+
+You can also add tools from [Discovery](/control/discovery) and from an [opportunity](/adopt/opportunities).
+
+## Status
+
+| Status | Meaning |
+| --- | --- |
+| **Unreviewed** | Added but not checked yet. |
+| **Under review** | Being checked. |
+| **Approved** | Allowed for use. Shown to employees under **Allowed AI**. |
+| **Restricted** | Allowed with limits. |
+| **Blocked** | Not allowed. Browser Shield blocks the website. |
+| **Retired** | No longer used. |
+
+## Tool details
+
+Select a tool to open it. The **General** tab holds the main fields:
+
+- **Owner** and the **RACI** roles: **Responsible**, **Accountable**, **Consulted**, **Informed**. You can assign a person or a group.
+- **Allowed data**: the most sensitive data people may put in: **None**, **Internal**, **Personal** or **Sensitive**.
+- **Data processing agreement (AVV/DPA)**: **In place**, **Not needed**, **Missing** or **Unknown**. Upload the **DPA document**.
+- **Data location**: **EU**, **Outside the EU** or **Unknown**.
+- **Vendor trains on data**, **EU AI Act role**, **Linked training** and **Next review**.
+
+The second tab has fields for the tool's category, for example plan type and SSO for AI apps, or autonomy and human review for agents.
+
+### Gaps
+
+DocsOrb flags tools with **No owner**, **No AVV / DPA**, **Data outside EU** or **Data location unknown**. Use the **Gap** filter on the **Inventory** tab to find them. They also show on the [Dashboard](/start/dashboard).
+
+## Risk classification (EU AI Act)
+
+Each tool gets a risk class from a short set of questions:
+
+1. Could the use case manipulate people, exploit weaknesses, score people socially or use biometrics in a prohibited way?
+2. Is the AI used for decisions about people, such as hiring, credit, education or access to essential services?
+3. Does a chatbot talk to people outside the company, or is AI content published externally?
+
+The result is **Prohibited**, **High**, **Transparency**, **Minimal** or **Needs legal review**. For **High**, DocsOrb shows a **High-risk obligations** checklist with fields such as **Oversight person**, **Log retention (months)**, **Workers informed on** and **Data protection impact assessment (DPIA)**. If the result is **Prohibited**, DocsOrb suggests **Set tool to blocked**.
+
+## Use cases
+
+Use cases describe what a tool may be used for.
+
+1. Go to **Tools** > **Use cases** and select **Add use case**. You can also add one from the **Use cases** tab of a tool.
+2. Choose the **AI tool**.
+3. Pick a **Catalog use case** to prefill sensitivity and risk, or choose **Custom (no catalog)**.
+4. Set **Data sensitivity** and risk, then select **Save use case**.
+
+Use cases can be **Pending**, **Approved** or **Rejected**. Employees see approved use cases next to each tool in the portal. Select **Export** to download the filtered list.
+
+## Archive or delete a tool
+
+- **Archive**: open the row menu on the **Inventory** tab and select **Archive**. The history is kept.
+- **Restore** or **Delete permanently**: go to the **Archived** tab and use the row menu. Deleting removes the tool and its history and cannot be undone.
+
+## Models: evaluations and reports
+
+For tools in **Models & APIs**, admins can connect an API key on the tool page. Two extra tabs then appear: **Evaluations** and **Reports**. See [Evaluations](/control/evaluations).
