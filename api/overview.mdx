@@ -3,7 +3,7 @@ title: "API Overview"
 description: "Build integrations and automations with the DocsOrb external API."
 ---
 
-The DocsOrb API is the external API for company-level integrations and automations. It is separate from DocsOrb's internal session-auth routes and is designed for technical teams building against your DocsOrb workspace.
+The DocsOrb API is the external API for company-level integrations and automations. It is designed for technical teams building against your DocsOrb workspace.
 
 ## Base URL
 
@@ -31,7 +31,7 @@ The public `/api/v1` surface includes these resource families:
 | Guardrails & Browser Shield | Live (active subscription required) |
 | Training | Live (read-only) |
 
-> **Important:** Do not assume support for OAuth, webhooks, or idempotency keys on the REST API. Those behaviors are not documented because they are not currently implemented.
+> **Note:** The REST API authenticates with API keys. OAuth, webhooks and idempotency keys are not available.
 
 ## API keys
 
