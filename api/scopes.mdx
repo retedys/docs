@@ -55,8 +55,10 @@ When you create a key in **Developers** > **Create API key**, DocsOrb offers the
 |--------|----------|
 | `DocsOrb SDK` | Selects `shield.evaluate`, for evaluate, sanitize and anonymize calls through the SDK |
 | `Read-only` | Preselects all `.read` scopes |
-| `Read-write` | Preselects all `.read` and `.write` scopes (excludes delete, publish, and evaluate scopes) |
+| `Read-write` | Preselects all `.read` and `.write` scopes (excludes the separate delete, publish, and evaluate scopes) |
 | `Full access` | Preselects every available scope |
+
+> **Important:** `Read-write` keys can still delete some data. `users.write`, `groups.write`, `policy_boards.write` and `policies.write` also cover the delete endpoints for those resources, and `users.write` covers roles too. If your integration should not delete this data, open **Advanced** and leave these scopes out.
 
 ## Scope errors
 

@@ -30,6 +30,12 @@ curl -X GET "https://api.docsorb.com/api/v1/tasks" \
 
 > **Important:** Store API keys securely. If you lose the key value after creation, create a new key and revoke the old one.
 
+### Choose an expiry and scopes
+
+- Set an expiry date on every key. Avoid **Unlimited** for production integrations.
+- Before a key expires, create a new one, switch your integration to it, then revoke the old key.
+- Use a separate key for each integration, with only the [scopes](/api/scopes) it needs.
+
 ## Auth failures
 
 Requests without a valid key return `401 Unauthorized`. Expired keys also return `401`. Missing scopes return `403 Forbidden`.

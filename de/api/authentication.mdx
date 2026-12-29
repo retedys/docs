@@ -30,6 +30,12 @@ curl -X GET "https://api.docsorb.com/api/v1/tasks" \
 
 > **Wichtig:** Bewahren Sie API-Schlüssel sicher auf. Wenn Sie einen Schlüssel nach dem Erstellen verlieren, erstellen Sie einen neuen und widerrufen den alten.
 
+### Ablauf und Scopes wählen
+
+- Legen Sie für jeden Schlüssel ein Ablaufdatum fest. Vermeiden Sie **Unbegrenzt** für produktive Integrationen.
+- Erstellen Sie vor dem Ablauf einen neuen Schlüssel, stellen Sie Ihre Integration darauf um und widerrufen Sie dann den alten.
+- Nutzen Sie für jede Integration einen eigenen Schlüssel, nur mit den [Scopes](/de/api/scopes), die sie braucht.
+
 ## Fehler bei der Authentifizierung
 
 Anfragen ohne gültigen Schlüssel erhalten `401 Unauthorized`. Abgelaufene Schlüssel ebenfalls `401`. Fehlende Scopes ergeben `403 Forbidden`.

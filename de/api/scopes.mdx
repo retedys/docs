@@ -55,8 +55,10 @@ Wenn Sie unter **Entwickler** > **API-Schlüssel erstellen** einen Schlüssel an
 |---------|-----------|
 | **DocsOrb SDK** | Wählt `shield.evaluate` für Prüfen, Bereinigen und Anonymisieren über das SDK |
 | **Nur lesen** | Wählt alle `.read`-Scopes vor |
-| **Lesen und schreiben** | Wählt alle `.read`- und `.write`-Scopes vor (ohne Lösch-, Veröffentlichungs- und Prüf-Scopes) |
+| **Lesen und schreiben** | Wählt alle `.read`- und `.write`-Scopes vor (ohne die separaten Lösch-, Veröffentlichungs- und Prüf-Scopes) |
 | **Vollzugriff** | Wählt alle verfügbaren Scopes vor |
+
+> **Wichtig:** Schlüssel mit **Lesen und schreiben** können trotzdem einige Daten löschen. `users.write`, `groups.write`, `policy_boards.write` und `policies.write` gelten auch für die Lösch-Endpunkte dieser Ressourcen, `users.write` zusätzlich für Rollen. Soll Ihre Integration diese Daten nicht löschen, öffnen Sie **Erweitert** und lassen Sie diese Scopes weg.
 
 ## Fehler bei Scopes
 
